@@ -1,6 +1,5 @@
 package com.github.xpenatan.box2d.sample.shared.samples;
 
-import com.github.xpenatan.box2d.B2;
 import com.github.xpenatan.box2d.B2Body;
 import com.github.xpenatan.box2d.B2Polygon;
 import com.github.xpenatan.box2d.B2Rot;
@@ -78,7 +77,7 @@ public final class LargeWorldSample extends AbstractBox2DSample {
                 xShape = 0.0f;
             }
 
-            int yCount = Math.round(4.0f * B2.Cos(omega * xBody)) + 12;
+            int yCount = Math.round(4.0f * (float)Math.cos(omega * xBody)) + 12;
             float y = 0.0f;
             for(int j = 0; j < yCount; j++) {
                 center.Set(xShape, y);

@@ -45,8 +45,8 @@ final class DonutAssembly {
         for(int i = 0; i < SIDE_COUNT; i++) {
             B2BodyDef bodyDef = new B2BodyDef();
             B2Vec2 position = new B2Vec2(
-                    radius * B2.Cos(angle) + x,
-                    radius * B2.Sin(angle) + y);
+                    radius * (float)Math.cos(angle) + x,
+                    radius * (float)Math.sin(angle) + y);
             bodyDef.SetType(B2.DynamicBody());
             bodyDef.SetPosition(position);
             bodyDef.SetAngle(angle);

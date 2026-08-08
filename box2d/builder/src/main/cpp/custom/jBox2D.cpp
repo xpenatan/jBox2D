@@ -1652,8 +1652,6 @@ long long B2::DefaultMaskBits() { return static_cast<long long>(b2DefaultFilter(
 int B2::VersionMajor() { return b2GetVersion().major; }
 int B2::VersionMinor() { return b2GetVersion().minor; }
 int B2::VersionRevision() { return b2GetVersion().revision; }
-float B2::Cos(float radians) { return cosf(radians); }
-float B2::Sin(float radians) { return sinf(radians); }
 void B2::SetLengthUnitsPerMeter(float units) { b2SetLengthUnitsPerMeter(units); }
 float B2::GetLengthUnitsPerMeter() { return b2GetLengthUnitsPerMeter(); }
 

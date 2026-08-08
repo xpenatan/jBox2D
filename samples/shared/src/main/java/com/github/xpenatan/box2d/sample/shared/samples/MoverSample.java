@@ -199,7 +199,7 @@ public final class MoverSample extends AbstractBox2DSample {
 
     @Override
     protected void beforeStep(float deltaSeconds) {
-        float y = ELEVATOR_AMPLITUDE * B2.Cos(time + PI) + ELEVATOR_Y;
+        float y = ELEVATOR_AMPLITUDE * (float)Math.cos(time + PI) + ELEVATOR_Y;
         B2Vec2 position = new B2Vec2(ELEVATOR_X, y);
         B2Rot rotation = new B2Rot(0.0f);
         B2Transform target = new B2Transform(position, rotation);

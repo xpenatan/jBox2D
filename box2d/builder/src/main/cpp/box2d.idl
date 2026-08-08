@@ -1171,8 +1171,6 @@ interface B2 {
     static long VersionMajor();
     static long VersionMinor();
     static long VersionRevision();
-    static float Cos(float radians);
-    static float Sin(float radians);
     static void SetLengthUnitsPerMeter(float lengthUnits);
     static float GetLengthUnitsPerMeter();
 };

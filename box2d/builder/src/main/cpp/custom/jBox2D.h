@@ -1418,8 +1418,6 @@ public:
     static int VersionMajor();
     static int VersionMinor();
     static int VersionRevision();
-    static float Cos(float radians);
-    static float Sin(float radians);
     static void SetLengthUnitsPerMeter(float lengthUnits);
     static float GetLengthUnitsPerMeter();
 };

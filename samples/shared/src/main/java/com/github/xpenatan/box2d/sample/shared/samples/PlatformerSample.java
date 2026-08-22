@@ -3,6 +3,9 @@ package com.github.xpenatan.box2d.sample.shared.samples;
 import com.github.xpenatan.box2d.B2;
 import com.github.xpenatan.box2d.B2Body;
 import com.github.xpenatan.box2d.B2BodyDef;
+import com.github.xpenatan.box2d.B2ContactDataItem;
+import com.github.xpenatan.box2d.B2ContactDataResult;
+import com.github.xpenatan.box2d.B2Manifold;
 import com.github.xpenatan.box2d.B2Shape;
 import com.github.xpenatan.box2d.B2Vec2;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleControl;
@@ -24,6 +27,8 @@ public final class PlatformerSample extends AbstractBox2DSample {
     private boolean jump;
     private boolean jumping;
     private boolean canJump;
+    private int platformContactCount;
+    private int platformPointCount;
 
     public PlatformerSample() {
         addGroundSegment(-20.0f, 0.0f, 20.0f, 0.0f);
@@ -79,6 +84,16 @@ public final class PlatformerSample extends AbstractBox2DSample {
 
     @Override
     protected void afterStep(float deltaSeconds) {
+        B2ContactDataResult contactData = movingPlatform.GetContactData(1);
+        platformContactCount = contactData.GetCount();
+        platformPointCount = 0;
+        if(platformContactCount > 0) {
+            B2ContactDataItem item = contactData.GetContact(0);
+            B2Manifold manifold = item.GetManifold();
+            platformPointCount = manifold.GetPointCount();
+            release(manifold, item);
+        }
+        release(contactData);
         jumpDelay = Math.max(0.0f, jumpDelay - deltaSeconds);
     }
 
@@ -96,6 +111,8 @@ public final class PlatformerSample extends AbstractBox2DSample {
         return Arrays.asList(
                 Box2DSampleControl.slider("force", 0.0f, 50.0f, 0.1f, () -> force, value -> force = value),
                 Box2DSampleControl.slider("impulse", 0.0f, 50.0f, 0.1f, () -> impulse, value -> impulse = value),
+                Box2DSampleControl.dynamicText(() -> "Platform contact count = " + platformContactCount
+                        + ", point count = " + platformPointCount),
                 Box2DSampleControl.dynamicText(() -> "Movement: A/D/Space"),
                 Box2DSampleControl.dynamicText(() -> "Can jump = " + canJump));
     }

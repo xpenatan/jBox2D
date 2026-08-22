@@ -42,6 +42,7 @@ public final class ManifoldSample extends AbstractBox2DSample {
     private static final class ShapeSnapshot {
         int type, color;
         float radius;
+        float axisX = 1.0f, axisY;
         float[] points;
     }
 
@@ -182,13 +183,23 @@ public final class ManifoldSample extends AbstractBox2DSample {
         final B2ChainSegment chain2 = chain(3,1, 2,1, 1,1, -1,0);
         final B2Polygon rounded = B2Polygon.CreateRoundedBox(0.5f - round, 0.5f - round, round);
         at(2, 5, (a,b) -> B2Collision.CollideChainSegmentAndPolygon(chain1,a,rounded,b,roundedCache1),
-                (a,b) -> { addChainRightGhost(chain1,a); addPolygon(rounded,b,COLOR_B); });
+                (a,b) -> {
+                    addChainRightGhost(chain1,a); addPolygon(rounded,b,COLOR_B);
+                    B2Vec2 centroid = rounded.GetCentroid();
+                    addLocalPoint(b, centroid, 5.0f, 0xDCDCDCFF);
+                    release(centroid);
+                });
         at(2, 5, (a,b) -> B2Collision.CollideChainSegmentAndPolygon(chain2,a,rounded,b,roundedCache2),
                 (a,b) -> addChainLeftGhost(chain2,a));
 
         final B2Capsule capsule = capsule(-0.5f,0,0.5f,0,0.25f);
         at(10, 5, (a,b) -> B2Collision.CollideChainSegmentAndCapsule(chain1,a,capsule,b,capsuleCache1),
-                (a,b) -> { addChainRightGhost(chain1,a); addCapsule(capsule,b,COLOR_B); });
+                (a,b) -> {
+                    addChainRightGhost(chain1,a); addCapsule(capsule,b,COLOR_B);
+                    B2Vec2 midpoint = new B2Vec2(0.0f, 0.0f);
+                    addLocalPoint(b, midpoint, 5.0f, 0xDCDCDCFF);
+                    release(midpoint);
+                });
         at(10, 5, (a,b) -> B2Collision.CollideChainSegmentAndCapsule(chain2,a,capsule,b,capsuleCache2),
                 (a,b) -> addChainLeftGhost(chain2,a));
 
@@ -226,8 +237,12 @@ public final class ManifoldSample extends AbstractBox2DSample {
     private void addCircle(B2Circle circle, B2Transform transform, int color) {
         B2Vec2 local = circle.GetCenter();
         B2Vec2 center = transform.TransformPoint(local);
-        addShape(CIRCLE, color, circle.GetRadius(), new float[] {center.GetX(), center.GetY()});
-        release(center, local);
+        ShapeSnapshot shape = addShape(CIRCLE, color, circle.GetRadius(),
+                new float[] {center.GetX(), center.GetY()});
+        B2Rot rotation = transform.GetRotation();
+        shape.axisX = rotation.GetCosine();
+        shape.axisY = rotation.GetSine();
+        release(rotation, center, local);
     }
 
     private void addCapsule(B2Capsule capsule, B2Transform transform, int color) {
@@ -257,10 +272,11 @@ public final class ManifoldSample extends AbstractBox2DSample {
         addShape(POLYGON, color, polygon.GetRadius(), vertices);
     }
 
-    private void addShape(int type, int color, float radius, float[] vertices) {
+    private ShapeSnapshot addShape(int type, int color, float radius, float[] vertices) {
         ShapeSnapshot shape = new ShapeSnapshot();
         shape.type = type; shape.color = color; shape.radius = radius; shape.points = vertices;
         shapes.add(shape);
+        return shape;
     }
 
     private void addFullChain(B2ChainSegment chain, B2Transform transform) {
@@ -343,7 +359,7 @@ public final class ManifoldSample extends AbstractBox2DSample {
         if(button != 0) return;
         startX=px; startY=py;
         if(modifiers == 0 && !rotating) { dragging=true; baseX=x; baseY=y; }
-        else if((modifiers & 1) != 0 && !dragging) { rotating=true; baseAngle=angle; }
+        else if(modifiers == 1 && !dragging) { rotating=true; baseAngle=angle; }
     }
 
     @Override
@@ -361,23 +377,19 @@ public final class ManifoldSample extends AbstractBox2DSample {
     public void draw(Box2DSampleDraw draw) {
         for(ShapeSnapshot shape : shapes) {
             if(shape.type == CIRCLE) {
-                draw.circle(shape.points[0],shape.points[1],shape.radius,shape.color);
+                draw.solidCircle(shape.points[0],shape.points[1],shape.radius,
+                        shape.axisX,shape.axisY,shape.color);
             }
             else if(shape.type == CAPSULE) {
-                draw.segment(shape.points[0],shape.points[1],shape.points[2],shape.points[3],shape.color);
-                draw.circle(shape.points[0],shape.points[1],shape.radius,shape.color);
-                draw.circle(shape.points[2],shape.points[3],shape.radius,shape.color);
+                draw.solidCapsule(shape.points[0],shape.points[1],shape.points[2],shape.points[3],
+                        shape.radius,shape.color);
             }
             else if(shape.type == SEGMENT) {
                 draw.segment(shape.points[0],shape.points[1],shape.points[2],shape.points[3],shape.color);
             }
             else {
                 int count = shape.points.length / 2;
-                for(int i=0;i<count;i++) {
-                    int j=(i+1)%count;
-                    draw.segment(shape.points[2*i],shape.points[2*i+1],shape.points[2*j],shape.points[2*j+1],shape.color);
-                    if(shape.radius>0) draw.circle(shape.points[2*i],shape.points[2*i+1],shape.radius,shape.color);
-                }
+                draw.solidPolygon(shape.points,count,shape.radius,shape.color);
             }
         }
         for(LineSnapshot line : lines) draw.segment(line.x1,line.y1,line.x2,line.y2,line.color);

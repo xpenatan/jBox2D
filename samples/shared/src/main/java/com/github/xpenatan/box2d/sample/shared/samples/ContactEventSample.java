@@ -4,6 +4,8 @@ import com.github.xpenatan.box2d.B2;
 import com.github.xpenatan.box2d.B2Body;
 import com.github.xpenatan.box2d.B2BodyDef;
 import com.github.xpenatan.box2d.B2ContactBeginTouchEvent;
+import com.github.xpenatan.box2d.B2ContactDataItem;
+import com.github.xpenatan.box2d.B2ContactDataResult;
 import com.github.xpenatan.box2d.B2ContactEvents;
 import com.github.xpenatan.box2d.B2Capsule;
 import com.github.xpenatan.box2d.B2Circle;
@@ -25,13 +27,17 @@ import java.util.Map;
 
 /** Java port of Box2D 3.1.1's Events / Contact sample. */
 public final class ContactEventSample extends AbstractBox2DSample {
+    private static final class ContactPointSnapshot {
+        float x, y, impulseX, impulseY;
+        int color;
+    }
     private final B2Body player;
     private final long coreShapeId;
     private final B2Body[] debrisBodies = new B2Body[20];
     private final B2Shape[] debrisShapes = new B2Shape[20];
     private final Map<Long, Integer> debrisByShape = new HashMap<Long, Integer>();
     private final Map<Long, B2Shape> attachedShapes = new HashMap<Long, B2Shape>();
-    private final List<float[]> contactPoints = new ArrayList<float[]>();
+    private final List<ContactPointSnapshot> contactPoints = new ArrayList<ContactPointSnapshot>();
     private float force = 200.0f;
     private float wait = 0.5f;
     private boolean left, right, up, down;
@@ -102,18 +108,9 @@ public final class ContactEventSample extends AbstractBox2DSample {
         B2ContactEvents events = world().GetContactEvents();
         for(int i = 0; i < events.GetBeginCount(); i++) {
             B2ContactBeginTouchEvent event = events.GetBeginEvent(i);
-            B2Manifold manifold = event.GetManifold();
-            B2Vec2 normal = manifold.GetNormal();
-            for(int p = 0; p < manifold.GetPointCount(); p++) {
-                B2ManifoldPoint point = manifold.GetPoint(p);
-                B2Vec2 position = point.GetPoint();
-                contactPoints.add(new float[] { position.GetX(), position.GetY(),
-                        point.GetTotalNormalImpulse() * normal.GetX(),
-                        point.GetTotalNormalImpulse() * normal.GetY() });
-                release(position, point);
-            }
             long shapeA = event.GetShapeIdA();
             long shapeB = event.GetShapeIdB();
+            captureFinalContactData(shapeA, shapeB);
             boolean playerA = shapeA == coreShapeId || attachedShapes.containsKey(shapeA);
             boolean playerB = shapeB == coreShapeId || attachedShapes.containsKey(shapeB);
             if(playerA || playerB) {
@@ -123,7 +120,7 @@ public final class ContactEventSample extends AbstractBox2DSample {
                 if(debrisIndex != null) attach[debrisIndex.intValue()] = true;
                 else if(playerShapeId != coreShapeId) destroy.add(playerShapeId);
             }
-            release(normal, manifold, event);
+            release(event);
         }
         release(events);
         for(int i = 0; i < attach.length; i++) if(attach[i]) attachDebris(i);
@@ -131,6 +128,40 @@ public final class ContactEventSample extends AbstractBox2DSample {
         if(!destroy.isEmpty()) player.ApplyMassFromShapes();
         wait -= deltaSeconds;
         if(wait < 0) { spawnDebris(); wait += .5f; }
+    }
+
+    private void captureFinalContactData(long shapeIdA, long shapeIdB) {
+        B2Shape shapeA = new B2Shape(shapeIdA);
+        B2Shape shapeB = new B2Shape(shapeIdB);
+        int capacityA = shapeA.GetContactCapacity();
+        int capacityB = shapeB.GetContactCapacity();
+        boolean useA = capacityA < capacityB;
+        B2Shape source = useA ? shapeA : shapeB;
+        long targetId = useA ? shapeIdB : shapeIdA;
+        int color = useA ? 0x8A2BE2FF : 0x9ACD32FF;
+        B2ContactDataResult data = source.GetContactData(useA ? capacityA : capacityB);
+        for(int i = 0; i < data.GetCount(); i++) {
+            B2ContactDataItem item = data.GetContact(i);
+            if(item.GetShapeIdA() == targetId || item.GetShapeIdB() == targetId) {
+                B2Manifold manifold = item.GetManifold();
+                B2Vec2 normal = manifold.GetNormal();
+                for(int p = 0; p < manifold.GetPointCount(); p++) {
+                    B2ManifoldPoint point = manifold.GetPoint(p);
+                    B2Vec2 position = point.GetPoint();
+                    ContactPointSnapshot snapshot = new ContactPointSnapshot();
+                    snapshot.x = position.GetX();
+                    snapshot.y = position.GetY();
+                    snapshot.impulseX = point.GetTotalNormalImpulse() * normal.GetX();
+                    snapshot.impulseY = point.GetTotalNormalImpulse() * normal.GetY();
+                    snapshot.color = color;
+                    contactPoints.add(snapshot);
+                    release(position, point);
+                }
+                release(normal, manifold);
+            }
+            release(item);
+        }
+        release(data, shapeB, shapeA);
     }
 
     private void attachDebris(int index) {
@@ -205,9 +236,9 @@ public final class ContactEventSample extends AbstractBox2DSample {
     }
 
     @Override public void draw(Box2DSampleDraw draw) {
-        for(float[] p : contactPoints) {
-            draw.point(p[0], p[1], 10, 0xFFFFFFFF);
-            draw.segment(p[0], p[1], p[0] + p[2], p[1] + p[3], 0x8A2BE2FF);
+        for(ContactPointSnapshot p : contactPoints) {
+            draw.point(p.x, p.y, 10, 0xFFFFFFFF);
+            draw.segment(p.x, p.y, p.x + p.impulseX, p.y + p.impulseY, p.color);
         }
     }
 

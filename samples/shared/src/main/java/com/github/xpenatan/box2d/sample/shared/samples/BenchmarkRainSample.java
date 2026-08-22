@@ -5,6 +5,8 @@ import com.github.xpenatan.box2d.B2Shape;
 
 /** Java port of Box2D 3.1.1's Benchmark / Rain sample. */
 public final class BenchmarkRainSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean forceDefaultDrawJointsOnRestart() { return true; }
     private final int rowCount = BenchmarkSampleSupport.DEBUG_SIZE ? 3 : 5;
     private final int columnCapacity = BenchmarkSampleSupport.DEBUG_SIZE ? 10 : 40;
     private final int groupSize = BenchmarkSampleSupport.DEBUG_SIZE ? 2 : 5;
@@ -16,6 +18,7 @@ public final class BenchmarkRainSample extends AbstractBox2DSample {
     private int stepCount;
 
     public BenchmarkRainSample() {
+        setInitialSleepEnabled(true);
         groups = new HumanRagdoll[rowCount][columnCapacity][groupSize];
         B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
         for(int row = 0; row < rowCount; row++) {

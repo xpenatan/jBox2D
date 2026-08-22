@@ -66,6 +66,12 @@ final public class JNI_B2World {
 
     public static native int internal_native_GetAwakeBodyCount(long this_addr);
 
+    public static native long internal_native_GetProfile_addr(long this_addr);
+
+    public static native long internal_native_GetCounters_addr(long this_addr);
+
+    public static native void internal_native_DumpMemoryStats(long this_addr);
+
     public static native long internal_native_CreateBody_addr(long this_addr, long def_addr);
 
     public static native long internal_native_CreateDistanceJoint_addr(long this_addr, long def_addr);

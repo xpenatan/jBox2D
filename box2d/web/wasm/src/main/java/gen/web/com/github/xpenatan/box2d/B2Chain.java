@@ -70,6 +70,13 @@ public final class B2Chain extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Chain);jsObj.Destroy();")
     public static native void internal_native_Destroy(int this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Chain);var returnedJSObj = jsObj.GetWorldId();return returnedJSObj;")
+    public static native long internal_native_GetWorldId(int this_addr);
+
     public int GetSegmentCount() {
         return internal_native_GetSegmentCount(native_address);
     }
@@ -116,4 +123,18 @@ public final class B2Chain extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "restitution"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Chain);jsObj.SetRestitution(restitution);")
     public static native void internal_native_SetRestitution(int this_addr, float restitution);
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Chain);var returnedJSObj = jsObj.GetMaterial();return returnedJSObj;")
+    public static native int internal_native_GetMaterial(int this_addr);
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "material"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Chain);jsObj.SetMaterial(material);")
+    public static native void internal_native_SetMaterial(int this_addr, int material);
 }

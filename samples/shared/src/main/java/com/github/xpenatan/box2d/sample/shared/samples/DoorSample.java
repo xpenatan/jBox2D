@@ -50,7 +50,7 @@ public final class DoorSample extends AbstractBox2DSample {
 
     @Override public void draw(Box2DSampleDraw draw) {
         draw.point(tipX, tipY, 5, 0xBDB76BFF);
-        draw.segment(0, 0, 1, 0, 0xFF0000FF); draw.segment(0, 0, 0, 1, 0x00FF00FF);
+        draw.segment(0, 0, .2f, 0, 0xFF0000FF); draw.segment(0, 0, 0, .2f, 0x00FF00FF);
     }
 
     @Override public List<Box2DSampleControl> controls() {

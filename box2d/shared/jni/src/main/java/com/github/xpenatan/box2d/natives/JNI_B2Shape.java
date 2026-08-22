@@ -26,6 +26,8 @@ final public class JNI_B2Shape {
 
     public static native long internal_native_GetBodyId(long this_addr);
 
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public static native boolean internal_native_IsSensor(long this_addr);
 
     public static native float internal_native_GetDensity(long this_addr);
@@ -39,6 +41,10 @@ final public class JNI_B2Shape {
     public static native float internal_native_GetRestitution(long this_addr);
 
     public static native void internal_native_SetRestitution(long this_addr, float restitution);
+
+    public static native int internal_native_GetMaterial(long this_addr);
+
+    public static native void internal_native_SetMaterial(long this_addr, int material);
 
     public static native long internal_native_GetSurfaceMaterial_addr(long this_addr);
 
@@ -80,6 +86,10 @@ final public class JNI_B2Shape {
 
     public static native void internal_native_SetSegment(long this_addr, long segment_addr);
 
+    public static native long internal_native_GetChainSegment_addr(long this_addr);
+
+    public static native long internal_native_GetParentChainId(long this_addr);
+
     public static native long internal_native_GetPolygon_addr(long this_addr);
 
     public static native void internal_native_SetPolygon(long this_addr, long polygon_addr);
@@ -87,6 +97,10 @@ final public class JNI_B2Shape {
     public static native void internal_native_Scale(long this_addr, float ratio);
 
     public static native long internal_native_GetSensorOverlaps_addr(long this_addr);
+
+    public static native int internal_native_GetContactCapacity(long this_addr);
+
+    public static native long internal_native_GetContactData_addr(long this_addr, int capacity);
 
     public static native long internal_native_GetAABB_addr(long this_addr);
 

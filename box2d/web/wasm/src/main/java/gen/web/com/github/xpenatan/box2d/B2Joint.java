@@ -16,6 +16,14 @@ public final class B2Joint extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_2;
 
+    private B2ConstraintTuning B2ConstraintTuning_TEMP_GEN_0;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_3;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_4;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_5;
+
     static public final B2Joint NULL = B2Joint.native_new();
 
     public B2Joint() {
@@ -97,6 +105,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.GetBodyIdB();return returnedJSObj;")
     public static native long internal_native_GetBodyIdB(int this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.GetWorldId();return returnedJSObj;")
+    public static native long internal_native_GetWorldId(int this_addr);
+
     public B2Vec2 GetLocalAnchorA() {
         int addr = internal_native_GetLocalAnchorA_addr(native_address);
         if (addr == 0)
@@ -137,6 +152,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "anchor_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.SetLocalAnchorB(anchor_addr);")
     public static native void internal_native_SetLocalAnchorB(int this_addr, int anchor_addr);
 
+    public B2Vec2 GetLocalAxisA() {
+        int addr = internal_native_GetLocalAxisA_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_2 == null)
+            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_2;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.GetLocalAxisA();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetLocalAxisA_addr(int this_addr);
+
+    public void SetLocalAxisA(B2Vec2 axis) {
+        internal_native_SetLocalAxisA(native_address, axis.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "axis_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.SetLocalAxisA(axis_addr);")
+    public static native void internal_native_SetLocalAxisA(int this_addr, int axis_addr);
+
     public float GetReferenceAngle() {
         return internal_native_GetReferenceAngle(native_address);
     }
@@ -150,6 +185,19 @@ public final class B2Joint extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "angle"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.SetReferenceAngle(angle);")
     public static native void internal_native_SetReferenceAngle(int this_addr, float angle);
+
+    public B2ConstraintTuning GetConstraintTuning() {
+        int addr = internal_native_GetConstraintTuning_addr(native_address);
+        if (addr == 0)
+            return B2ConstraintTuning.NULL;
+        if (B2ConstraintTuning_TEMP_GEN_0 == null)
+            B2ConstraintTuning_TEMP_GEN_0 = B2ConstraintTuning.native_new();
+        B2ConstraintTuning_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ConstraintTuning_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.GetConstraintTuning();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetConstraintTuning_addr(int this_addr);
 
     public void SetConstraintTuning(float hertz, float dampingRatio) {
         internal_native_SetConstraintTuning(native_address, hertz, dampingRatio);
@@ -183,10 +231,10 @@ public final class B2Joint extends NativeObject {
         int addr = internal_native_GetConstraintForce_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_2 == null)
-            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_2;
+        if (B2Vec2_TEMP_GEN_3 == null)
+            B2Vec2_TEMP_GEN_3 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_3.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_3;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.GetConstraintForce();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -227,12 +275,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetLength();return returnedJSObj;")
     public static native float internal_native_DistanceGetLength(int this_addr);
 
+    public float DistanceGetCurrentLength() {
+        return internal_native_DistanceGetCurrentLength(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetCurrentLength();return returnedJSObj;")
+    public static native float internal_native_DistanceGetCurrentLength(int this_addr);
+
     public void DistanceEnableSpring(boolean enabled) {
         internal_native_DistanceEnableSpring(native_address, enabled);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceEnableSpring(enabled);")
     public static native void internal_native_DistanceEnableSpring(int this_addr, boolean enabled);
+
+    public boolean DistanceIsSpringEnabled() {
+        return internal_native_DistanceIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceIsSpringEnabled();return returnedJSObj;")
+    public static native boolean internal_native_DistanceIsSpringEnabled(int this_addr);
 
     public void DistanceSetSpringHertz(float hertz) {
         internal_native_DistanceSetSpringHertz(native_address, hertz);
@@ -241,12 +303,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceSetSpringHertz(hertz);")
     public static native void internal_native_DistanceSetSpringHertz(int this_addr, float hertz);
 
+    public float DistanceGetSpringHertz() {
+        return internal_native_DistanceGetSpringHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetSpringHertz();return returnedJSObj;")
+    public static native float internal_native_DistanceGetSpringHertz(int this_addr);
+
     public void DistanceSetSpringDampingRatio(float ratio) {
         internal_native_DistanceSetSpringDampingRatio(native_address, ratio);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceSetSpringDampingRatio(ratio);")
     public static native void internal_native_DistanceSetSpringDampingRatio(int this_addr, float ratio);
+
+    public float DistanceGetSpringDampingRatio() {
+        return internal_native_DistanceGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetSpringDampingRatio();return returnedJSObj;")
+    public static native float internal_native_DistanceGetSpringDampingRatio(int this_addr);
 
     public void DistanceEnableLimit(boolean enabled) {
         internal_native_DistanceEnableLimit(native_address, enabled);
@@ -255,12 +331,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceEnableLimit(enabled);")
     public static native void internal_native_DistanceEnableLimit(int this_addr, boolean enabled);
 
+    public boolean DistanceIsLimitEnabled() {
+        return internal_native_DistanceIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceIsLimitEnabled();return returnedJSObj;")
+    public static native boolean internal_native_DistanceIsLimitEnabled(int this_addr);
+
     public void DistanceSetLengthRange(float minLength, float maxLength) {
         internal_native_DistanceSetLengthRange(native_address, minLength, maxLength);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "minLength", "maxLength"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceSetLengthRange(minLength, maxLength);")
     public static native void internal_native_DistanceSetLengthRange(int this_addr, float minLength, float maxLength);
+
+    public float DistanceGetMinLength() {
+        return internal_native_DistanceGetMinLength(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetMinLength();return returnedJSObj;")
+    public static native float internal_native_DistanceGetMinLength(int this_addr);
+
+    public float DistanceGetMaxLength() {
+        return internal_native_DistanceGetMaxLength(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetMaxLength();return returnedJSObj;")
+    public static native float internal_native_DistanceGetMaxLength(int this_addr);
 
     public void DistanceEnableMotor(boolean enabled) {
         internal_native_DistanceEnableMotor(native_address, enabled);
@@ -269,12 +366,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceEnableMotor(enabled);")
     public static native void internal_native_DistanceEnableMotor(int this_addr, boolean enabled);
 
+    public boolean DistanceIsMotorEnabled() {
+        return internal_native_DistanceIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceIsMotorEnabled();return returnedJSObj;")
+    public static native boolean internal_native_DistanceIsMotorEnabled(int this_addr);
+
     public void DistanceSetMotorSpeed(float speed) {
         internal_native_DistanceSetMotorSpeed(native_address, speed);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "speed"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceSetMotorSpeed(speed);")
     public static native void internal_native_DistanceSetMotorSpeed(int this_addr, float speed);
+
+    public float DistanceGetMotorSpeed() {
+        return internal_native_DistanceGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetMotorSpeed();return returnedJSObj;")
+    public static native float internal_native_DistanceGetMotorSpeed(int this_addr);
 
     public void DistanceSetMaxMotorForce(float force) {
         internal_native_DistanceSetMaxMotorForce(native_address, force);
@@ -283,12 +394,39 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "force"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.DistanceSetMaxMotorForce(force);")
     public static native void internal_native_DistanceSetMaxMotorForce(int this_addr, float force);
 
+    public float DistanceGetMaxMotorForce() {
+        return internal_native_DistanceGetMaxMotorForce(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetMaxMotorForce();return returnedJSObj;")
+    public static native float internal_native_DistanceGetMaxMotorForce(int this_addr);
+
+    public float DistanceGetMotorForce() {
+        return internal_native_DistanceGetMotorForce(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.DistanceGetMotorForce();return returnedJSObj;")
+    public static native float internal_native_DistanceGetMotorForce(int this_addr);
+
     public void MotorSetLinearOffset(B2Vec2 offset) {
         internal_native_MotorSetLinearOffset(native_address, offset.native_address);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "offset_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MotorSetLinearOffset(offset_addr);")
     public static native void internal_native_MotorSetLinearOffset(int this_addr, int offset_addr);
+
+    public B2Vec2 MotorGetLinearOffset() {
+        int addr = internal_native_MotorGetLinearOffset_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_4 == null)
+            B2Vec2_TEMP_GEN_4 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_4.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_4;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MotorGetLinearOffset();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_MotorGetLinearOffset_addr(int this_addr);
 
     public void MotorSetAngularOffset(float offset) {
         internal_native_MotorSetAngularOffset(native_address, offset);
@@ -297,12 +435,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "offset"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MotorSetAngularOffset(offset);")
     public static native void internal_native_MotorSetAngularOffset(int this_addr, float offset);
 
+    public float MotorGetAngularOffset() {
+        return internal_native_MotorGetAngularOffset(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MotorGetAngularOffset();return returnedJSObj;")
+    public static native float internal_native_MotorGetAngularOffset(int this_addr);
+
     public void MotorSetMaxForce(float force) {
         internal_native_MotorSetMaxForce(native_address, force);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "force"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MotorSetMaxForce(force);")
     public static native void internal_native_MotorSetMaxForce(int this_addr, float force);
+
+    public float MotorGetMaxForce() {
+        return internal_native_MotorGetMaxForce(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MotorGetMaxForce();return returnedJSObj;")
+    public static native float internal_native_MotorGetMaxForce(int this_addr);
 
     public void MotorSetMaxTorque(float torque) {
         internal_native_MotorSetMaxTorque(native_address, torque);
@@ -311,12 +463,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "torque"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MotorSetMaxTorque(torque);")
     public static native void internal_native_MotorSetMaxTorque(int this_addr, float torque);
 
+    public float MotorGetMaxTorque() {
+        return internal_native_MotorGetMaxTorque(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MotorGetMaxTorque();return returnedJSObj;")
+    public static native float internal_native_MotorGetMaxTorque(int this_addr);
+
     public void MotorSetCorrectionFactor(float factor) {
         internal_native_MotorSetCorrectionFactor(native_address, factor);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "factor"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MotorSetCorrectionFactor(factor);")
     public static native void internal_native_MotorSetCorrectionFactor(int this_addr, float factor);
+
+    public float MotorGetCorrectionFactor() {
+        return internal_native_MotorGetCorrectionFactor(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MotorGetCorrectionFactor();return returnedJSObj;")
+    public static native float internal_native_MotorGetCorrectionFactor(int this_addr);
 
     public void MouseSetTarget(B2Vec2 target) {
         internal_native_MouseSetTarget(native_address, target.native_address);
@@ -325,12 +491,32 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "target_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MouseSetTarget(target_addr);")
     public static native void internal_native_MouseSetTarget(int this_addr, int target_addr);
 
+    public B2Vec2 MouseGetTarget() {
+        int addr = internal_native_MouseGetTarget_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_5 == null)
+            B2Vec2_TEMP_GEN_5 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_5.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_5;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MouseGetTarget();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_MouseGetTarget_addr(int this_addr);
+
     public void MouseSetSpringHertz(float hertz) {
         internal_native_MouseSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MouseSetSpringHertz(hertz);")
     public static native void internal_native_MouseSetSpringHertz(int this_addr, float hertz);
+
+    public float MouseGetSpringHertz() {
+        return internal_native_MouseGetSpringHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MouseGetSpringHertz();return returnedJSObj;")
+    public static native float internal_native_MouseGetSpringHertz(int this_addr);
 
     public void MouseSetSpringDampingRatio(float ratio) {
         internal_native_MouseSetSpringDampingRatio(native_address, ratio);
@@ -339,12 +525,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MouseSetSpringDampingRatio(ratio);")
     public static native void internal_native_MouseSetSpringDampingRatio(int this_addr, float ratio);
 
+    public float MouseGetSpringDampingRatio() {
+        return internal_native_MouseGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MouseGetSpringDampingRatio();return returnedJSObj;")
+    public static native float internal_native_MouseGetSpringDampingRatio(int this_addr);
+
     public void MouseSetMaxForce(float force) {
         internal_native_MouseSetMaxForce(native_address, force);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "force"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.MouseSetMaxForce(force);")
     public static native void internal_native_MouseSetMaxForce(int this_addr, float force);
+
+    public float MouseGetMaxForce() {
+        return internal_native_MouseGetMaxForce(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.MouseGetMaxForce();return returnedJSObj;")
+    public static native float internal_native_MouseGetMaxForce(int this_addr);
 
     public void PrismaticEnableSpring(boolean enabled) {
         internal_native_PrismaticEnableSpring(native_address, enabled);
@@ -353,12 +553,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticEnableSpring(enabled);")
     public static native void internal_native_PrismaticEnableSpring(int this_addr, boolean enabled);
 
+    public boolean PrismaticIsSpringEnabled() {
+        return internal_native_PrismaticIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticIsSpringEnabled();return returnedJSObj;")
+    public static native boolean internal_native_PrismaticIsSpringEnabled(int this_addr);
+
     public void PrismaticSetSpringHertz(float hertz) {
         internal_native_PrismaticSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetSpringHertz(hertz);")
     public static native void internal_native_PrismaticSetSpringHertz(int this_addr, float hertz);
+
+    public float PrismaticGetSpringHertz() {
+        return internal_native_PrismaticGetSpringHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetSpringHertz();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetSpringHertz(int this_addr);
 
     public void PrismaticSetSpringDampingRatio(float ratio) {
         internal_native_PrismaticSetSpringDampingRatio(native_address, ratio);
@@ -367,12 +581,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetSpringDampingRatio(ratio);")
     public static native void internal_native_PrismaticSetSpringDampingRatio(int this_addr, float ratio);
 
+    public float PrismaticGetSpringDampingRatio() {
+        return internal_native_PrismaticGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetSpringDampingRatio();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetSpringDampingRatio(int this_addr);
+
     public void PrismaticSetTargetTranslation(float translation) {
         internal_native_PrismaticSetTargetTranslation(native_address, translation);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "translation"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetTargetTranslation(translation);")
     public static native void internal_native_PrismaticSetTargetTranslation(int this_addr, float translation);
+
+    public float PrismaticGetTargetTranslation() {
+        return internal_native_PrismaticGetTargetTranslation(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetTargetTranslation();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetTargetTranslation(int this_addr);
 
     public void PrismaticEnableLimit(boolean enabled) {
         internal_native_PrismaticEnableLimit(native_address, enabled);
@@ -381,12 +609,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticEnableLimit(enabled);")
     public static native void internal_native_PrismaticEnableLimit(int this_addr, boolean enabled);
 
+    public boolean PrismaticIsLimitEnabled() {
+        return internal_native_PrismaticIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticIsLimitEnabled();return returnedJSObj;")
+    public static native boolean internal_native_PrismaticIsLimitEnabled(int this_addr);
+
     public void PrismaticSetLimits(float lower, float upper) {
         internal_native_PrismaticSetLimits(native_address, lower, upper);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "lower", "upper"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetLimits(lower, upper);")
     public static native void internal_native_PrismaticSetLimits(int this_addr, float lower, float upper);
+
+    public float PrismaticGetLowerLimit() {
+        return internal_native_PrismaticGetLowerLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetLowerLimit();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetLowerLimit(int this_addr);
+
+    public float PrismaticGetUpperLimit() {
+        return internal_native_PrismaticGetUpperLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetUpperLimit();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetUpperLimit(int this_addr);
 
     public void PrismaticEnableMotor(boolean enabled) {
         internal_native_PrismaticEnableMotor(native_address, enabled);
@@ -395,6 +644,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticEnableMotor(enabled);")
     public static native void internal_native_PrismaticEnableMotor(int this_addr, boolean enabled);
 
+    public boolean PrismaticIsMotorEnabled() {
+        return internal_native_PrismaticIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticIsMotorEnabled();return returnedJSObj;")
+    public static native boolean internal_native_PrismaticIsMotorEnabled(int this_addr);
+
     public void PrismaticSetMotorSpeed(float speed) {
         internal_native_PrismaticSetMotorSpeed(native_address, speed);
     }
@@ -402,12 +658,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "speed"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetMotorSpeed(speed);")
     public static native void internal_native_PrismaticSetMotorSpeed(int this_addr, float speed);
 
+    public float PrismaticGetMotorSpeed() {
+        return internal_native_PrismaticGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetMotorSpeed();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetMotorSpeed(int this_addr);
+
     public void PrismaticSetMaxMotorForce(float force) {
         internal_native_PrismaticSetMaxMotorForce(native_address, force);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "force"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.PrismaticSetMaxMotorForce(force);")
     public static native void internal_native_PrismaticSetMaxMotorForce(int this_addr, float force);
+
+    public float PrismaticGetMaxMotorForce() {
+        return internal_native_PrismaticGetMaxMotorForce(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.PrismaticGetMaxMotorForce();return returnedJSObj;")
+    public static native float internal_native_PrismaticGetMaxMotorForce(int this_addr);
 
     public float PrismaticGetMotorForce() {
         return internal_native_PrismaticGetMotorForce(native_address);
@@ -437,12 +707,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteEnableSpring(enabled);")
     public static native void internal_native_RevoluteEnableSpring(int this_addr, boolean enabled);
 
+    public boolean RevoluteIsSpringEnabled() {
+        return internal_native_RevoluteIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteIsSpringEnabled();return returnedJSObj;")
+    public static native boolean internal_native_RevoluteIsSpringEnabled(int this_addr);
+
     public void RevoluteSetSpringHertz(float hertz) {
         internal_native_RevoluteSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetSpringHertz(hertz);")
     public static native void internal_native_RevoluteSetSpringHertz(int this_addr, float hertz);
+
+    public float RevoluteGetSpringHertz() {
+        return internal_native_RevoluteGetSpringHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetSpringHertz();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetSpringHertz(int this_addr);
 
     public void RevoluteSetSpringDampingRatio(float ratio) {
         internal_native_RevoluteSetSpringDampingRatio(native_address, ratio);
@@ -451,12 +735,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetSpringDampingRatio(ratio);")
     public static native void internal_native_RevoluteSetSpringDampingRatio(int this_addr, float ratio);
 
+    public float RevoluteGetSpringDampingRatio() {
+        return internal_native_RevoluteGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetSpringDampingRatio();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetSpringDampingRatio(int this_addr);
+
     public void RevoluteSetTargetAngle(float angle) {
         internal_native_RevoluteSetTargetAngle(native_address, angle);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "angle"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetTargetAngle(angle);")
     public static native void internal_native_RevoluteSetTargetAngle(int this_addr, float angle);
+
+    public float RevoluteGetTargetAngle() {
+        return internal_native_RevoluteGetTargetAngle(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetTargetAngle();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetTargetAngle(int this_addr);
 
     public void RevoluteEnableLimit(boolean enabled) {
         internal_native_RevoluteEnableLimit(native_address, enabled);
@@ -465,12 +763,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteEnableLimit(enabled);")
     public static native void internal_native_RevoluteEnableLimit(int this_addr, boolean enabled);
 
+    public boolean RevoluteIsLimitEnabled() {
+        return internal_native_RevoluteIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteIsLimitEnabled();return returnedJSObj;")
+    public static native boolean internal_native_RevoluteIsLimitEnabled(int this_addr);
+
     public void RevoluteSetLimits(float lower, float upper) {
         internal_native_RevoluteSetLimits(native_address, lower, upper);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "lower", "upper"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetLimits(lower, upper);")
     public static native void internal_native_RevoluteSetLimits(int this_addr, float lower, float upper);
+
+    public float RevoluteGetLowerLimit() {
+        return internal_native_RevoluteGetLowerLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetLowerLimit();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetLowerLimit(int this_addr);
+
+    public float RevoluteGetUpperLimit() {
+        return internal_native_RevoluteGetUpperLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetUpperLimit();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetUpperLimit(int this_addr);
 
     public void RevoluteEnableMotor(boolean enabled) {
         internal_native_RevoluteEnableMotor(native_address, enabled);
@@ -479,6 +798,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteEnableMotor(enabled);")
     public static native void internal_native_RevoluteEnableMotor(int this_addr, boolean enabled);
 
+    public boolean RevoluteIsMotorEnabled() {
+        return internal_native_RevoluteIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteIsMotorEnabled();return returnedJSObj;")
+    public static native boolean internal_native_RevoluteIsMotorEnabled(int this_addr);
+
     public void RevoluteSetMotorSpeed(float speed) {
         internal_native_RevoluteSetMotorSpeed(native_address, speed);
     }
@@ -486,12 +812,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "speed"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetMotorSpeed(speed);")
     public static native void internal_native_RevoluteSetMotorSpeed(int this_addr, float speed);
 
+    public float RevoluteGetMotorSpeed() {
+        return internal_native_RevoluteGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetMotorSpeed();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetMotorSpeed(int this_addr);
+
     public void RevoluteSetMaxMotorTorque(float torque) {
         internal_native_RevoluteSetMaxMotorTorque(native_address, torque);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "torque"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.RevoluteSetMaxMotorTorque(torque);")
     public static native void internal_native_RevoluteSetMaxMotorTorque(int this_addr, float torque);
+
+    public float RevoluteGetMaxMotorTorque() {
+        return internal_native_RevoluteGetMaxMotorTorque(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.RevoluteGetMaxMotorTorque();return returnedJSObj;")
+    public static native float internal_native_RevoluteGetMaxMotorTorque(int this_addr);
 
     public float RevoluteGetMotorTorque() {
         return internal_native_RevoluteGetMotorTorque(native_address);
@@ -514,12 +854,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WeldSetLinearHertz(hertz);")
     public static native void internal_native_WeldSetLinearHertz(int this_addr, float hertz);
 
+    public float WeldGetLinearHertz() {
+        return internal_native_WeldGetLinearHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WeldGetLinearHertz();return returnedJSObj;")
+    public static native float internal_native_WeldGetLinearHertz(int this_addr);
+
     public void WeldSetLinearDampingRatio(float ratio) {
         internal_native_WeldSetLinearDampingRatio(native_address, ratio);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WeldSetLinearDampingRatio(ratio);")
     public static native void internal_native_WeldSetLinearDampingRatio(int this_addr, float ratio);
+
+    public float WeldGetLinearDampingRatio() {
+        return internal_native_WeldGetLinearDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WeldGetLinearDampingRatio();return returnedJSObj;")
+    public static native float internal_native_WeldGetLinearDampingRatio(int this_addr);
 
     public void WeldSetAngularHertz(float hertz) {
         internal_native_WeldSetAngularHertz(native_address, hertz);
@@ -528,12 +882,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WeldSetAngularHertz(hertz);")
     public static native void internal_native_WeldSetAngularHertz(int this_addr, float hertz);
 
+    public float WeldGetAngularHertz() {
+        return internal_native_WeldGetAngularHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WeldGetAngularHertz();return returnedJSObj;")
+    public static native float internal_native_WeldGetAngularHertz(int this_addr);
+
     public void WeldSetAngularDampingRatio(float ratio) {
         internal_native_WeldSetAngularDampingRatio(native_address, ratio);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WeldSetAngularDampingRatio(ratio);")
     public static native void internal_native_WeldSetAngularDampingRatio(int this_addr, float ratio);
+
+    public float WeldGetAngularDampingRatio() {
+        return internal_native_WeldGetAngularDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WeldGetAngularDampingRatio();return returnedJSObj;")
+    public static native float internal_native_WeldGetAngularDampingRatio(int this_addr);
 
     public void WheelEnableSpring(boolean enabled) {
         internal_native_WheelEnableSpring(native_address, enabled);
@@ -542,12 +910,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelEnableSpring(enabled);")
     public static native void internal_native_WheelEnableSpring(int this_addr, boolean enabled);
 
+    public boolean WheelIsSpringEnabled() {
+        return internal_native_WheelIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelIsSpringEnabled();return returnedJSObj;")
+    public static native boolean internal_native_WheelIsSpringEnabled(int this_addr);
+
     public void WheelSetSpringHertz(float hertz) {
         internal_native_WheelSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "hertz"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelSetSpringHertz(hertz);")
     public static native void internal_native_WheelSetSpringHertz(int this_addr, float hertz);
+
+    public float WheelGetSpringHertz() {
+        return internal_native_WheelGetSpringHertz(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetSpringHertz();return returnedJSObj;")
+    public static native float internal_native_WheelGetSpringHertz(int this_addr);
 
     public void WheelSetSpringDampingRatio(float ratio) {
         internal_native_WheelSetSpringDampingRatio(native_address, ratio);
@@ -556,12 +938,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "ratio"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelSetSpringDampingRatio(ratio);")
     public static native void internal_native_WheelSetSpringDampingRatio(int this_addr, float ratio);
 
+    public float WheelGetSpringDampingRatio() {
+        return internal_native_WheelGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetSpringDampingRatio();return returnedJSObj;")
+    public static native float internal_native_WheelGetSpringDampingRatio(int this_addr);
+
     public void WheelEnableLimit(boolean enabled) {
         internal_native_WheelEnableLimit(native_address, enabled);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelEnableLimit(enabled);")
     public static native void internal_native_WheelEnableLimit(int this_addr, boolean enabled);
+
+    public boolean WheelIsLimitEnabled() {
+        return internal_native_WheelIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelIsLimitEnabled();return returnedJSObj;")
+    public static native boolean internal_native_WheelIsLimitEnabled(int this_addr);
 
     public void WheelSetLimits(float lower, float upper) {
         internal_native_WheelSetLimits(native_address, lower, upper);
@@ -570,12 +966,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "lower", "upper"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelSetLimits(lower, upper);")
     public static native void internal_native_WheelSetLimits(int this_addr, float lower, float upper);
 
+    public float WheelGetLowerLimit() {
+        return internal_native_WheelGetLowerLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetLowerLimit();return returnedJSObj;")
+    public static native float internal_native_WheelGetLowerLimit(int this_addr);
+
+    public float WheelGetUpperLimit() {
+        return internal_native_WheelGetUpperLimit(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetUpperLimit();return returnedJSObj;")
+    public static native float internal_native_WheelGetUpperLimit(int this_addr);
+
     public void WheelEnableMotor(boolean enabled) {
         internal_native_WheelEnableMotor(native_address, enabled);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelEnableMotor(enabled);")
     public static native void internal_native_WheelEnableMotor(int this_addr, boolean enabled);
+
+    public boolean WheelIsMotorEnabled() {
+        return internal_native_WheelIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelIsMotorEnabled();return returnedJSObj;")
+    public static native boolean internal_native_WheelIsMotorEnabled(int this_addr);
 
     public void WheelSetMotorSpeed(float speed) {
         internal_native_WheelSetMotorSpeed(native_address, speed);
@@ -584,12 +1001,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "speed"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelSetMotorSpeed(speed);")
     public static native void internal_native_WheelSetMotorSpeed(int this_addr, float speed);
 
+    public float WheelGetMotorSpeed() {
+        return internal_native_WheelGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetMotorSpeed();return returnedJSObj;")
+    public static native float internal_native_WheelGetMotorSpeed(int this_addr);
+
     public void WheelSetMaxMotorTorque(float torque) {
         internal_native_WheelSetMaxMotorTorque(native_address, torque);
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr", "torque"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);jsObj.WheelSetMaxMotorTorque(torque);")
     public static native void internal_native_WheelSetMaxMotorTorque(int this_addr, float torque);
+
+    public float WheelGetMaxMotorTorque() {
+        return internal_native_WheelGetMaxMotorTorque(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Joint);var returnedJSObj = jsObj.WheelGetMaxMotorTorque();return returnedJSObj;")
+    public static native float internal_native_WheelGetMaxMotorTorque(int this_addr);
 
     public float WheelGetMotorTorque() {
         return internal_native_WheelGetMotorTorque(native_address);

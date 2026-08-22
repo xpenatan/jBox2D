@@ -58,4 +58,20 @@ public final class B2SimplexCache extends NativeObject {
     public static int internal_native_GetCount(long this_addr) {
         return com.github.xpenatan.box2d.natives.JNI_B2SimplexCache.internal_native_GetCount(this_addr);
     }
+
+    public int GetIndexA(int index) {
+        return internal_native_GetIndexA(native_address, index);
+    }
+
+    public static int internal_native_GetIndexA(long this_addr, int index) {
+        return com.github.xpenatan.box2d.natives.JNI_B2SimplexCache.internal_native_GetIndexA(this_addr, index);
+    }
+
+    public int GetIndexB(int index) {
+        return internal_native_GetIndexB(native_address, index);
+    }
+
+    public static int internal_native_GetIndexB(long this_addr, int index) {
+        return com.github.xpenatan.box2d.natives.JNI_B2SimplexCache.internal_native_GetIndexB(this_addr, index);
+    }
 }

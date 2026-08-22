@@ -31,7 +31,11 @@ public final class BreakableJointSample extends AbstractBox2DSample {
             B2Vec2 force = joint.GetConstraintForce();
             float fx = force.GetX(), fy = force.GetY();
             if(fx * fx + fy * fy > breakForce * breakForce) destroyJoint(joint);
-            else forceLabels.add(new float[] {-12.5f + 5.0f * i, 13.0f, fx, fy});
+            else {
+                B2Vec2 point = joint.GetLocalAnchorA();
+                forceLabels.add(new float[] {point.GetX(), point.GetY(), fx, fy});
+                release(point);
+            }
             release(force);
         }
     }

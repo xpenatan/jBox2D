@@ -35,4 +35,12 @@ public final class B2SimplexCache extends NativeObject {
     public int GetCount() {
         return 0;
     }
+
+    public int GetIndexA(int index) {
+        return 0;
+    }
+
+    public int GetIndexB(int index) {
+        return 0;
+    }
 }

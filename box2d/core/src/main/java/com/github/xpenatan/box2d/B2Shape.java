@@ -51,6 +51,10 @@ public final class B2Shape extends NativeObject {
         return 0;
     }
 
+    public long GetWorldId() {
+        return 0;
+    }
+
     public boolean IsSensor() {
         return false;
     }
@@ -74,6 +78,13 @@ public final class B2Shape extends NativeObject {
     }
 
     public void SetRestitution(float restitution) {
+    }
+
+    public int GetMaterial() {
+        return 0;
+    }
+
+    public void SetMaterial(int material) {
     }
 
     public B2SurfaceMaterial GetSurfaceMaterial() {
@@ -147,6 +158,14 @@ public final class B2Shape extends NativeObject {
     public void SetSegment(B2Segment segment) {
     }
 
+    public B2ChainSegment GetChainSegment() {
+        return null;
+    }
+
+    public long GetParentChainId() {
+        return 0;
+    }
+
     public B2Polygon GetPolygon() {
         return null;
     }
@@ -158,6 +177,14 @@ public final class B2Shape extends NativeObject {
     }
 
     public B2WorldOverlapResult GetSensorOverlaps() {
+        return null;
+    }
+
+    public int GetContactCapacity() {
+        return 0;
+    }
+
+    public B2ContactDataResult GetContactData(int capacity) {
         return null;
     }
 

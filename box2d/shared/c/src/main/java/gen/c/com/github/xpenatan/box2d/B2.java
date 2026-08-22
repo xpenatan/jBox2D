@@ -7,8 +7,13 @@
 package gen.c.com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeByteArray;
 
 public final class B2 extends NativeObject {
+
+    static private B2CosSin B2CosSin_TEMP_STATIC_GEN_0;
+
+    static private B2Rot B2Rot_TEMP_STATIC_GEN_0;
 
     static public final B2 NULL = B2.native_new();
 
@@ -200,4 +205,86 @@ public final class B2 extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_getlengthunitspermeter")
     public static native float internal_native_GetLengthUnitsPerMeter();
+
+    public static int GetByteCount() {
+        return internal_native_GetByteCount();
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_getbytecount")
+    public static native int internal_native_GetByteCount();
+
+    public static long GetTicks() {
+        return internal_native_GetTicks();
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_getticks")
+    public static native long internal_native_GetTicks();
+
+    public static float GetMilliseconds(long ticks) {
+        return internal_native_GetMilliseconds(ticks);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_getmilliseconds")
+    public static native float internal_native_GetMilliseconds(long ticks);
+
+    public static void Yield() {
+        internal_native_Yield();
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_yield")
+    public static native void internal_native_Yield();
+
+    public static int HashInit() {
+        return internal_native_HashInit();
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_hashinit")
+    public static native int internal_native_HashInit();
+
+    public static int Hash(int hash, NativeByteArray data, int count) {
+        return internal_native_Hash(hash, data.native_void_address, count);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_hash")
+    public static native int internal_native_Hash(int hash, long data_addr, int count);
+
+    public static boolean IsValidFloat(float value) {
+        return internal_native_IsValidFloat(value);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_isvalidfloat")
+    public static native boolean internal_native_IsValidFloat(float value);
+
+    public static float Atan2(float y, float x) {
+        return internal_native_Atan2(y, x);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_atan2")
+    public static native float internal_native_Atan2(float y, float x);
+
+    public static B2CosSin ComputeCosSin(float radians) {
+        long addr = internal_native_ComputeCosSin_addr(radians);
+        if (addr == 0)
+            return B2CosSin.NULL;
+        if (B2CosSin_TEMP_STATIC_GEN_0 == null)
+            B2CosSin_TEMP_STATIC_GEN_0 = B2CosSin.native_new();
+        B2CosSin_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2CosSin_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_computecossin_addr")
+    public static native long internal_native_ComputeCosSin_addr(float radians);
+
+    public static B2Rot ComputeRotationBetweenUnitVectors(B2Vec2 first, B2Vec2 second) {
+        long addr = internal_native_ComputeRotationBetweenUnitVectors_addr(first.native_address, second.native_address);
+        if (addr == 0)
+            return B2Rot.NULL;
+        if (B2Rot_TEMP_STATIC_GEN_0 == null)
+            B2Rot_TEMP_STATIC_GEN_0 = B2Rot.native_new();
+        B2Rot_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2Rot_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2_computerotationbetweenunitvectors_addr")
+    public static native long internal_native_ComputeRotationBetweenUnitVectors_addr(long first_addr, long second_addr);
 }

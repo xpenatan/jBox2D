@@ -117,6 +117,17 @@ public final class B2World extends NativeObject {
         return 0;
     }
 
+    public B2Profile GetProfile() {
+        return null;
+    }
+
+    public B2Counters GetCounters() {
+        return null;
+    }
+
+    public void DumpMemoryStats() {
+    }
+
     public B2Body CreateBody(B2BodyDef def) {
         return null;
     }

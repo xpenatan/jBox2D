@@ -26,6 +26,12 @@ final public class JNI_B2Body {
 
     public static native void internal_native_SetType(long this_addr, int type);
 
+    public static native void internal_native_SetName(long this_addr, String name);
+
+    public static native long internal_native_GetName_addr(long this_addr);
+
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public static native long internal_native_GetPosition_addr(long this_addr);
 
     public static native long internal_native_GetRotation_addr(long this_addr);
@@ -51,6 +57,10 @@ final public class JNI_B2Body {
     public static native float internal_native_GetAngularVelocity(long this_addr);
 
     public static native void internal_native_SetAngularVelocity(long this_addr, float velocity);
+
+    public static native long internal_native_GetLocalPointVelocity_addr(long this_addr, long localPoint_addr);
+
+    public static native long internal_native_GetWorldPointVelocity_addr(long this_addr, long worldPoint_addr);
 
     public static native void internal_native_ApplyForce(long this_addr, long force_addr, long point_addr, boolean wake);
 
@@ -94,6 +104,10 @@ final public class JNI_B2Body {
 
     public static native void internal_native_SetSleepThreshold(long this_addr, float threshold);
 
+    public static native int internal_native_GetContactCapacity(long this_addr);
+
+    public static native long internal_native_GetContactData_addr(long this_addr, int capacity);
+
     public static native boolean internal_native_HasSupportingContact(long this_addr, float minimumNormalY, int capacity);
 
     public static native boolean internal_native_IsAwake(long this_addr);
@@ -117,6 +131,10 @@ final public class JNI_B2Body {
     public static native boolean internal_native_IsBullet(long this_addr);
 
     public static native void internal_native_SetBullet(long this_addr, boolean bullet);
+
+    public static native void internal_native_EnableContactEvents(long this_addr, boolean enabled);
+
+    public static native void internal_native_EnableHitEvents(long this_addr, boolean enabled);
 
     public static native int internal_native_GetShapeCount(long this_addr);
 

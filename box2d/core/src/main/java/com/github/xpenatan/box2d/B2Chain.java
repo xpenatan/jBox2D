@@ -43,6 +43,10 @@ public final class B2Chain extends NativeObject {
     public void Destroy() {
     }
 
+    public long GetWorldId() {
+        return 0;
+    }
+
     public int GetSegmentCount() {
         return 0;
     }
@@ -63,5 +67,12 @@ public final class B2Chain extends NativeObject {
     }
 
     public void SetRestitution(float restitution) {
+    }
+
+    public int GetMaterial() {
+        return 0;
+    }
+
+    public void SetMaterial(int material) {
     }
 }

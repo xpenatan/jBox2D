@@ -22,6 +22,8 @@ final public class JNI_B2Chain {
 
     public static native void internal_native_Destroy(long this_addr);
 
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public static native int internal_native_GetSegmentCount(long this_addr);
 
     public static native long internal_native_GetSegment_addr(long this_addr, int index);
@@ -33,4 +35,8 @@ final public class JNI_B2Chain {
     public static native float internal_native_GetRestitution(long this_addr);
 
     public static native void internal_native_SetRestitution(long this_addr, float restitution);
+
+    public static native int internal_native_GetMaterial(long this_addr);
+
+    public static native void internal_native_SetMaterial(long this_addr, int material);
 }

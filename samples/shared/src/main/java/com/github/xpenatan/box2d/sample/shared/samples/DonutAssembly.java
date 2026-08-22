@@ -66,8 +66,8 @@ final class DonutAssembly {
         B2Body previous = bodies[SIDE_COUNT - 1];
         for(int i = 0; i < SIDE_COUNT; i++) {
             B2Body current = bodies[i];
-            B2Rot rotationA = previous.GetRotation();
-            B2Rot rotationB = current.GetRotation();
+            B2Rot rotationA = AbstractBox2DSample.copyRotation(previous);
+            B2Rot rotationB = AbstractBox2DSample.copyRotation(current);
             weldDef.SetBodyIdA(previous.GetId());
             weldDef.SetBodyIdB(current.GetId());
             weldDef.SetReferenceAngle(rotationB.RelativeAngle(rotationA));

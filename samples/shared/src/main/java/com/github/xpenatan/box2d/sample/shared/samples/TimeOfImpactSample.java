@@ -67,9 +67,9 @@ public final class TimeOfImpactSample extends AbstractBox2DSample {
 
     @Override public void draw(Box2DSampleDraw draw){
         for(int i=0;i<4;i++){int n=(i+1)%4;draw.segment(a[2*i],a[2*i+1],a[2*n],a[2*n+1],0x808080FF);}
-        draw.segment(b0[0],b0[1],b0[2],b0[3],0x00FF00FF);draw.circle(b0[0],b0[1],0.03f,0x00FF00FF);draw.circle(b0[2],b0[3],0.03f,0x00FF00FF);
+        draw.solidCapsule(b0[0],b0[1],b0[2],b0[3],0.03f,0x00FF00FF);
         draw.segment(bhit[0],bhit[1],bhit[2],bhit[3],0xFFA500FF);
-        draw.segment(b1[0],b1[1],b1[2],b1[3],0xFF0000FF);draw.circle(b1[0],b1[1],0.03f,0xFF0000FF);draw.circle(b1[2],b1[3],0.03f,0xFF0000FF);
+        draw.solidCapsule(b1[0],b1[1],b1[2],b1[3],0.03f,0xFF0000FF);
     }
     @Override public List<Box2DSampleControl> controls(){return Arrays.asList(
             Box2DSampleControl.dynamicText(()->String.format("toi = %.8f, state = %d, distance = %.8f",fraction,state,distance)));}

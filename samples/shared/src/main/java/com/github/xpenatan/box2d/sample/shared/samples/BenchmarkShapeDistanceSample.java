@@ -92,6 +92,7 @@ public final class BenchmarkShapeDistanceSample extends AbstractBox2DSample {
                 drawNormalX = normal.GetX();
                 drawNormalY = normal.GetY();
                 drawDistance = output.GetDistance();
+                release(normal, pointB, pointA);
             }
             release(output, cache, input, transformB, transformA);
         }
@@ -101,9 +102,9 @@ public final class BenchmarkShapeDistanceSample extends AbstractBox2DSample {
     @Override
     public void draw(Box2DSampleDraw draw) {
         CollisionSampleSupport.drawProxy(draw, proxyA, ax[drawIndex], ay[drawIndex], aa[drawIndex],
-                0x63B35DFF, false);
+                0x8CC924FF, false);
         CollisionSampleSupport.drawProxy(draw, proxyB, bx[drawIndex], by[drawIndex], ba[drawIndex],
-                0x2E86ABFF, false);
+                0x30AEBFFF, false);
         draw.segment(drawPointAX, drawPointAY, drawPointBX, drawPointBY, 0x696969FF);
         draw.point(drawPointAX, drawPointAY, 10.0f, 0xFFFFFFFF);
         draw.point(drawPointBX, drawPointBY, 10.0f, 0xFFFFFFFF);

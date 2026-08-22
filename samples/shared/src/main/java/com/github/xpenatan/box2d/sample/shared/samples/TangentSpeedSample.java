@@ -10,16 +10,10 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's Shapes / Tangent Speed multi-material chain sample. */
 public final class TangentSpeedSample extends AbstractBox2DSample {
-    private static final float[] PATH = {
-            113.29167938f, -37.09166718f, 104.82500458f, -37.09166718f,
-            97.41666412f, -37.09166718f, 90.53749847f, -37.09166718f,
-            84.71666718f, -36.56250000f, 79.42500305f, -34.97500229f,
-            74.13333130f, -32.32916641f, 69.37083435f, -28.09583473f,
-            66.72499847f, -28.09583473f, 66.72499847f, -37.09166718f,
-            4.28334141f, -37.09166718f, 4.28334141f, -0.05000000f,
-            0.04999924f, -0.05000000f, 0.04999924f, -41.32500076f,
-            113.29167938f, -41.32499695f
-    };
+    private static final String PATH =
+            "m 613.8334,185.20833 -42.33338,0 h -37.04166 l -34.39581,0 -29.10417,-2.64583 "
+            + "-26.45834,-7.9375 -26.45833,-13.22917 -23.81251,-21.16666 h -13.22916 v 44.97916 "
+            + "H 68.791712 V 0 h -21.16671 v 206.375 l 566.208398,-1e-5 z";
     private static final int[] COLORS = {
             0x00008B, 0x008B8B, 0xB8860B, 0xA9A9A9, 0x006400, 0xBDB76B, 0x8B008B
     };
@@ -30,7 +24,8 @@ public final class TangentSpeedSample extends AbstractBox2DSample {
 
     public TangentSpeedSample() {
         B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
-        int materialCount = PATH.length / 2;
+        float[] points = SampleSvgPath.parse(PATH, -47.375002f, 0.25f, 0.2f);
+        int materialCount = points.length / 2;
         B2SurfaceMaterial[] materials = new B2SurfaceMaterial[materialCount];
         for(int i = 0; i < materialCount; i++) {
             B2SurfaceMaterial material = new B2SurfaceMaterial();
@@ -41,7 +36,7 @@ public final class TangentSpeedSample extends AbstractBox2DSample {
             }
             materials[i] = material;
         }
-        B2Chain chain = addChain(ground, PATH, true, materials);
+        B2Chain chain = addChain(ground, points, true, materials);
         discardHandle(chain);
         release(materials);
     }

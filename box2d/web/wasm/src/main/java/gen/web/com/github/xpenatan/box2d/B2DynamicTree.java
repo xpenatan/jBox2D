@@ -169,6 +169,13 @@ public final class B2DynamicTree extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2DynamicTree);jsObj.Validate();")
     public static native void internal_native_Validate(int this_addr);
 
+    public void ValidateNoEnlarged() {
+        internal_native_ValidateNoEnlarged(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2DynamicTree);jsObj.ValidateNoEnlarged();")
+    public static native void internal_native_ValidateNoEnlarged(int this_addr);
+
     public B2TreeResult Query(B2AABB aabb, long maskBits) {
         int addr = internal_native_Query_addr(native_address, aabb.native_address, maskBits);
         if (addr == 0)

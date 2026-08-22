@@ -10,6 +10,7 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's Continuous / Drop sample. */
 public final class DropSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
     private B2Body ground; private final List<B2Body> objects=new ArrayList<B2Body>();
     private HumanRagdoll human; private int scene=1; private boolean continuous=true; private boolean speculative=true;
     private int frameSkip; private int frameCount; private boolean stepThisFrame=true;
@@ -20,7 +21,7 @@ public final class DropSample extends AbstractBox2DSample {
     private void tiledGround(){ground=createStaticBody(0,0,0);for(int i=0;i<=40;i++)addOffsetBoxShape(ground,.125f,.05f,-5+.25f*i,0,0,0,.6f,0,0);}
     private void scene1(){clear();scene=1;tiledGround();B2Body b=addDynamicCircle(0,4,.125f);setLinearVelocity(b,0,-100);objects.add(b);frameCount=1;}
     private void scene2(){clear();scene=2;segmentGround(false);B2Body b=addDynamicBox(0,4,.75f,.01f,.5f*PI);b.SetAngularVelocity(-.5f);objects.add(b);frameCount=1;}
-    private void scene3(){clear();scene=3;tiledGround();human=new HumanRagdoll(this,0,40,1,.03f,1,.5f);frameCount=1;}
+    private void scene3(){clear();scene=3;tiledGround();human=new HumanRagdoll(this,0,40,1,.03f,1,.5f,1,true);frameCount=1;}
     private void scene4(){clear();scene=4;segmentGround(true);for(int i=0;i<5;i++){float shift=i%2==0?-.01f:.01f;objects.add(addDynamicBox(2.5f+shift,.25f+.5f*i,.25f,.25f));}
         B2BodyDef def=new B2BodyDef();B2Vec2 p=vector(-7.7f,1.9f),v=vector(200,0);def.SetType(B2.DynamicBody());def.SetPosition(p);def.SetLinearVelocity(v);def.SetIsBullet(true);B2Body b=createBody(def);addCircleShape(b,0,0,.125f,4,.6f,0,0);objects.add(b);release(v,p,def);frameCount=1;}
     @Override protected void beforeStep(float dt){world().EnableContinuous(continuous);stepThisFrame=frameSkip==0||frameCount%frameSkip==0;frameCount++;}

@@ -55,6 +55,10 @@ public final class B2Joint extends NativeObject {
         return 0;
     }
 
+    public long GetWorldId() {
+        return 0;
+    }
+
     public B2Vec2 GetLocalAnchorA() {
         return null;
     }
@@ -69,11 +73,22 @@ public final class B2Joint extends NativeObject {
     public void SetLocalAnchorB(B2Vec2 anchor) {
     }
 
+    public B2Vec2 GetLocalAxisA() {
+        return null;
+    }
+
+    public void SetLocalAxisA(B2Vec2 axis) {
+    }
+
     public float GetReferenceAngle() {
         return 0;
     }
 
     public void SetReferenceAngle(float angle) {
+    }
+
+    public B2ConstraintTuning GetConstraintTuning() {
+        return null;
     }
 
     public void SetConstraintTuning(float hertz, float dampingRatio) {
@@ -112,82 +127,202 @@ public final class B2Joint extends NativeObject {
         return 0;
     }
 
+    public float DistanceGetCurrentLength() {
+        return 0;
+    }
+
     public void DistanceEnableSpring(boolean enabled) {
+    }
+
+    public boolean DistanceIsSpringEnabled() {
+        return false;
     }
 
     public void DistanceSetSpringHertz(float hertz) {
     }
 
+    public float DistanceGetSpringHertz() {
+        return 0;
+    }
+
     public void DistanceSetSpringDampingRatio(float ratio) {
+    }
+
+    public float DistanceGetSpringDampingRatio() {
+        return 0;
     }
 
     public void DistanceEnableLimit(boolean enabled) {
     }
 
+    public boolean DistanceIsLimitEnabled() {
+        return false;
+    }
+
     public void DistanceSetLengthRange(float minLength, float maxLength) {
+    }
+
+    public float DistanceGetMinLength() {
+        return 0;
+    }
+
+    public float DistanceGetMaxLength() {
+        return 0;
     }
 
     public void DistanceEnableMotor(boolean enabled) {
     }
 
+    public boolean DistanceIsMotorEnabled() {
+        return false;
+    }
+
     public void DistanceSetMotorSpeed(float speed) {
+    }
+
+    public float DistanceGetMotorSpeed() {
+        return 0;
     }
 
     public void DistanceSetMaxMotorForce(float force) {
     }
 
+    public float DistanceGetMaxMotorForce() {
+        return 0;
+    }
+
+    public float DistanceGetMotorForce() {
+        return 0;
+    }
+
     public void MotorSetLinearOffset(B2Vec2 offset) {
+    }
+
+    public B2Vec2 MotorGetLinearOffset() {
+        return null;
     }
 
     public void MotorSetAngularOffset(float offset) {
     }
 
+    public float MotorGetAngularOffset() {
+        return 0;
+    }
+
     public void MotorSetMaxForce(float force) {
+    }
+
+    public float MotorGetMaxForce() {
+        return 0;
     }
 
     public void MotorSetMaxTorque(float torque) {
     }
 
+    public float MotorGetMaxTorque() {
+        return 0;
+    }
+
     public void MotorSetCorrectionFactor(float factor) {
+    }
+
+    public float MotorGetCorrectionFactor() {
+        return 0;
     }
 
     public void MouseSetTarget(B2Vec2 target) {
     }
 
+    public B2Vec2 MouseGetTarget() {
+        return null;
+    }
+
     public void MouseSetSpringHertz(float hertz) {
+    }
+
+    public float MouseGetSpringHertz() {
+        return 0;
     }
 
     public void MouseSetSpringDampingRatio(float ratio) {
     }
 
+    public float MouseGetSpringDampingRatio() {
+        return 0;
+    }
+
     public void MouseSetMaxForce(float force) {
+    }
+
+    public float MouseGetMaxForce() {
+        return 0;
     }
 
     public void PrismaticEnableSpring(boolean enabled) {
     }
 
+    public boolean PrismaticIsSpringEnabled() {
+        return false;
+    }
+
     public void PrismaticSetSpringHertz(float hertz) {
+    }
+
+    public float PrismaticGetSpringHertz() {
+        return 0;
     }
 
     public void PrismaticSetSpringDampingRatio(float ratio) {
     }
 
+    public float PrismaticGetSpringDampingRatio() {
+        return 0;
+    }
+
     public void PrismaticSetTargetTranslation(float translation) {
+    }
+
+    public float PrismaticGetTargetTranslation() {
+        return 0;
     }
 
     public void PrismaticEnableLimit(boolean enabled) {
     }
 
+    public boolean PrismaticIsLimitEnabled() {
+        return false;
+    }
+
     public void PrismaticSetLimits(float lower, float upper) {
+    }
+
+    public float PrismaticGetLowerLimit() {
+        return 0;
+    }
+
+    public float PrismaticGetUpperLimit() {
+        return 0;
     }
 
     public void PrismaticEnableMotor(boolean enabled) {
     }
 
+    public boolean PrismaticIsMotorEnabled() {
+        return false;
+    }
+
     public void PrismaticSetMotorSpeed(float speed) {
     }
 
+    public float PrismaticGetMotorSpeed() {
+        return 0;
+    }
+
     public void PrismaticSetMaxMotorForce(float force) {
+    }
+
+    public float PrismaticGetMaxMotorForce() {
+        return 0;
     }
 
     public float PrismaticGetMotorForce() {
@@ -205,28 +340,68 @@ public final class B2Joint extends NativeObject {
     public void RevoluteEnableSpring(boolean enabled) {
     }
 
+    public boolean RevoluteIsSpringEnabled() {
+        return false;
+    }
+
     public void RevoluteSetSpringHertz(float hertz) {
+    }
+
+    public float RevoluteGetSpringHertz() {
+        return 0;
     }
 
     public void RevoluteSetSpringDampingRatio(float ratio) {
     }
 
+    public float RevoluteGetSpringDampingRatio() {
+        return 0;
+    }
+
     public void RevoluteSetTargetAngle(float angle) {
+    }
+
+    public float RevoluteGetTargetAngle() {
+        return 0;
     }
 
     public void RevoluteEnableLimit(boolean enabled) {
     }
 
+    public boolean RevoluteIsLimitEnabled() {
+        return false;
+    }
+
     public void RevoluteSetLimits(float lower, float upper) {
+    }
+
+    public float RevoluteGetLowerLimit() {
+        return 0;
+    }
+
+    public float RevoluteGetUpperLimit() {
+        return 0;
     }
 
     public void RevoluteEnableMotor(boolean enabled) {
     }
 
+    public boolean RevoluteIsMotorEnabled() {
+        return false;
+    }
+
     public void RevoluteSetMotorSpeed(float speed) {
     }
 
+    public float RevoluteGetMotorSpeed() {
+        return 0;
+    }
+
     public void RevoluteSetMaxMotorTorque(float torque) {
+    }
+
+    public float RevoluteGetMaxMotorTorque() {
+        return 0;
     }
 
     public float RevoluteGetMotorTorque() {
@@ -240,37 +415,89 @@ public final class B2Joint extends NativeObject {
     public void WeldSetLinearHertz(float hertz) {
     }
 
+    public float WeldGetLinearHertz() {
+        return 0;
+    }
+
     public void WeldSetLinearDampingRatio(float ratio) {
+    }
+
+    public float WeldGetLinearDampingRatio() {
+        return 0;
     }
 
     public void WeldSetAngularHertz(float hertz) {
     }
 
+    public float WeldGetAngularHertz() {
+        return 0;
+    }
+
     public void WeldSetAngularDampingRatio(float ratio) {
+    }
+
+    public float WeldGetAngularDampingRatio() {
+        return 0;
     }
 
     public void WheelEnableSpring(boolean enabled) {
     }
 
+    public boolean WheelIsSpringEnabled() {
+        return false;
+    }
+
     public void WheelSetSpringHertz(float hertz) {
+    }
+
+    public float WheelGetSpringHertz() {
+        return 0;
     }
 
     public void WheelSetSpringDampingRatio(float ratio) {
     }
 
+    public float WheelGetSpringDampingRatio() {
+        return 0;
+    }
+
     public void WheelEnableLimit(boolean enabled) {
+    }
+
+    public boolean WheelIsLimitEnabled() {
+        return false;
     }
 
     public void WheelSetLimits(float lower, float upper) {
     }
 
+    public float WheelGetLowerLimit() {
+        return 0;
+    }
+
+    public float WheelGetUpperLimit() {
+        return 0;
+    }
+
     public void WheelEnableMotor(boolean enabled) {
+    }
+
+    public boolean WheelIsMotorEnabled() {
+        return false;
     }
 
     public void WheelSetMotorSpeed(float speed) {
     }
 
+    public float WheelGetMotorSpeed() {
+        return 0;
+    }
+
     public void WheelSetMaxMotorTorque(float torque) {
+    }
+
+    public float WheelGetMaxMotorTorque() {
+        return 0;
     }
 
     public float WheelGetMotorTorque() {

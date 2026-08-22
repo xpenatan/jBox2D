@@ -84,7 +84,8 @@ public final class SmoothManifoldSample extends AbstractBox2DSample {
 
     @Override public void mouseDown(float px,float py,int button,int modifiers) {
         if(button!=0)return; startX=px;startY=py;
-        if((modifiers&1)!=0){rotating=true;baseAngle=angle;}else{dragging=true;baseX=x;baseY=y;}
+        if(modifiers==0&&!rotating){dragging=true;baseX=x;baseY=y;}
+        else if(modifiers==1&&!dragging){rotating=true;baseAngle=angle;}
     }
     @Override public void mouseMove(float px,float py){
         if(dragging){x=baseX+px-startX;y=baseY+py-startY;}else if(rotating)angle=CollisionSampleSupport.clamp(baseAngle+px-startX,-PI,PI);
@@ -106,10 +107,10 @@ public final class SmoothManifoldSample extends AbstractBox2DSample {
             release(proxy,polygon);
         }
         for(float[] p:contacts) {
-            draw.point(p[0],p[1],showAnchors?7:5,0x00FF00FF);
+            draw.point(p[0],p[1],5,0x00FF00FF);
             draw.segment(p[0],p[1],p[0]+0.5f*p[2],p[1]+0.5f*p[3],0xFFFFFFFF);
-            if(showIds)draw.worldText(p[0]+0.04f,p[1]-0.04f,"0x"+Integer.toHexString((int)p[4]),0xFFFFFFFF);
-            if(showSeparation)draw.worldText(p[0]+0.04f,p[1]+0.04f,String.format("%.3f",p[5]),0xFFFFFFFF);
+            if(showIds)draw.worldText(p[0]+0.05f,p[1]-0.02f,String.format("0x%04x",(int)p[4]),0xFFFFFFFF);
+            if(showSeparation)draw.worldText(p[0]+0.05f,p[1]+0.03f,String.format("%.3f",p[5]),0xFFFFFFFF);
         }
     }
 
@@ -124,6 +125,5 @@ public final class SmoothManifoldSample extends AbstractBox2DSample {
             Box2DSampleControl.checkbox("Show Separation",()->showSeparation?1:0,v->showSeparation=v!=0),
             Box2DSampleControl.checkbox("Show Anchors",()->showAnchors?1:0,v->showAnchors=v!=0),
             Box2DSampleControl.button("Reset",this::reset),
-            Box2DSampleControl.dynamicText(()->"contacts = "+contacts.size()),
             Box2DSampleControl.text("mouse 1: drag; shift + mouse 1: rotate"));}
 }

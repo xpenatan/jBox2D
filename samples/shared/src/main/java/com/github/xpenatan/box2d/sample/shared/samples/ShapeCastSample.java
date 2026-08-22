@@ -53,9 +53,9 @@ public final class ShapeCastSample extends AbstractBox2DSample {
 
     @Override public void mouseDown(float px,float py,int button,int modifiers){
         if(button!=0)return;startX=px;startY=py;
-        if((modifiers&1)!=0){rotating=true;baseAngle=angle;}
-        else if((modifiers&2)!=0){sweeping=true;}
-        else{dragging=true;baseX=x;baseY=y;}
+        if(modifiers==0){dragging=true;sweeping=false;rotating=false;baseX=x;baseY=y;}
+        else if(modifiers==1){dragging=false;sweeping=false;rotating=true;baseAngle=angle;}
+        else if(modifiers==2){dragging=false;sweeping=true;rotating=false;}
     }
     @Override public void mouseMove(float px,float py){
         if(dragging){x=baseX+0.5f*(px-startX);y=baseY+0.5f*(py-startY);}
@@ -70,7 +70,7 @@ public final class ShapeCastSample extends AbstractBox2DSample {
         CollisionSampleSupport.drawProxy(draw,proxyB,x+translationX,y+translationY,angle,0xCD5C5CFF,false);
         if(hit){
             CollisionSampleSupport.drawProxy(draw,proxyB,x+fraction*translationX,y+fraction*translationY,angle,0xDDA0DDFF,false);
-            draw.point(hitX,hitY,6,fraction>0?0xFFFFFFFF:0xCD853FFF);
+            draw.point(hitX,hitY,5,fraction>0?0xFFFFFFFF:0xCD853FFF);
             if(fraction>0)draw.segment(hitX,hitY,hitX+0.5f*normalX,hitY+0.5f*normalY,0xFFFF00FF);
         }
     }

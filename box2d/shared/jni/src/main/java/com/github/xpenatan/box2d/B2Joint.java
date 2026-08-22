@@ -16,6 +16,14 @@ public final class B2Joint extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_2;
 
+    private B2ConstraintTuning B2ConstraintTuning_TEMP_GEN_0;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_3;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_4;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_5;
+
     static public final B2Joint NULL = B2Joint.native_new();
 
     public B2Joint() {
@@ -106,6 +114,14 @@ public final class B2Joint extends NativeObject {
         return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_GetBodyIdB(this_addr);
     }
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_GetWorldId(this_addr);
+    }
+
     public B2Vec2 GetLocalAnchorA() {
         long addr = internal_native_GetLocalAnchorA_addr(native_address);
         if (addr == 0)
@@ -150,6 +166,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_SetLocalAnchorB(this_addr, anchor_addr);
     }
 
+    public B2Vec2 GetLocalAxisA() {
+        long addr = internal_native_GetLocalAxisA_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_2 == null)
+            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_2;
+    }
+
+    public static long internal_native_GetLocalAxisA_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_GetLocalAxisA_addr(this_addr);
+    }
+
+    public void SetLocalAxisA(B2Vec2 axis) {
+        internal_native_SetLocalAxisA(native_address, axis.native_address);
+    }
+
+    public static void internal_native_SetLocalAxisA(long this_addr, long axis_addr) {
+        com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_SetLocalAxisA(this_addr, axis_addr);
+    }
+
     public float GetReferenceAngle() {
         return internal_native_GetReferenceAngle(native_address);
     }
@@ -164,6 +202,20 @@ public final class B2Joint extends NativeObject {
 
     public static void internal_native_SetReferenceAngle(long this_addr, float angle) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_SetReferenceAngle(this_addr, angle);
+    }
+
+    public B2ConstraintTuning GetConstraintTuning() {
+        long addr = internal_native_GetConstraintTuning_addr(native_address);
+        if (addr == 0)
+            return B2ConstraintTuning.NULL;
+        if (B2ConstraintTuning_TEMP_GEN_0 == null)
+            B2ConstraintTuning_TEMP_GEN_0 = B2ConstraintTuning.native_new();
+        B2ConstraintTuning_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ConstraintTuning_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetConstraintTuning_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_GetConstraintTuning_addr(this_addr);
     }
 
     public void SetConstraintTuning(float hertz, float dampingRatio) {
@@ -202,10 +254,10 @@ public final class B2Joint extends NativeObject {
         long addr = internal_native_GetConstraintForce_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_2 == null)
-            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_2;
+        if (B2Vec2_TEMP_GEN_3 == null)
+            B2Vec2_TEMP_GEN_3 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_3.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_3;
     }
 
     public static long internal_native_GetConstraintForce_addr(long this_addr) {
@@ -252,12 +304,28 @@ public final class B2Joint extends NativeObject {
         return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetLength(this_addr);
     }
 
+    public float DistanceGetCurrentLength() {
+        return internal_native_DistanceGetCurrentLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetCurrentLength(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetCurrentLength(this_addr);
+    }
+
     public void DistanceEnableSpring(boolean enabled) {
         internal_native_DistanceEnableSpring(native_address, enabled);
     }
 
     public static void internal_native_DistanceEnableSpring(long this_addr, boolean enabled) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceEnableSpring(this_addr, enabled);
+    }
+
+    public boolean DistanceIsSpringEnabled() {
+        return internal_native_DistanceIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsSpringEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceIsSpringEnabled(this_addr);
     }
 
     public void DistanceSetSpringHertz(float hertz) {
@@ -268,12 +336,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceSetSpringHertz(this_addr, hertz);
     }
 
+    public float DistanceGetSpringHertz() {
+        return internal_native_DistanceGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_DistanceGetSpringHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetSpringHertz(this_addr);
+    }
+
     public void DistanceSetSpringDampingRatio(float ratio) {
         internal_native_DistanceSetSpringDampingRatio(native_address, ratio);
     }
 
     public static void internal_native_DistanceSetSpringDampingRatio(long this_addr, float ratio) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceSetSpringDampingRatio(this_addr, ratio);
+    }
+
+    public float DistanceGetSpringDampingRatio() {
+        return internal_native_DistanceGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_DistanceGetSpringDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetSpringDampingRatio(this_addr);
     }
 
     public void DistanceEnableLimit(boolean enabled) {
@@ -284,12 +368,36 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceEnableLimit(this_addr, enabled);
     }
 
+    public boolean DistanceIsLimitEnabled() {
+        return internal_native_DistanceIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsLimitEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceIsLimitEnabled(this_addr);
+    }
+
     public void DistanceSetLengthRange(float minLength, float maxLength) {
         internal_native_DistanceSetLengthRange(native_address, minLength, maxLength);
     }
 
     public static void internal_native_DistanceSetLengthRange(long this_addr, float minLength, float maxLength) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceSetLengthRange(this_addr, minLength, maxLength);
+    }
+
+    public float DistanceGetMinLength() {
+        return internal_native_DistanceGetMinLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetMinLength(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetMinLength(this_addr);
+    }
+
+    public float DistanceGetMaxLength() {
+        return internal_native_DistanceGetMaxLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetMaxLength(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetMaxLength(this_addr);
     }
 
     public void DistanceEnableMotor(boolean enabled) {
@@ -300,12 +408,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceEnableMotor(this_addr, enabled);
     }
 
+    public boolean DistanceIsMotorEnabled() {
+        return internal_native_DistanceIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsMotorEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceIsMotorEnabled(this_addr);
+    }
+
     public void DistanceSetMotorSpeed(float speed) {
         internal_native_DistanceSetMotorSpeed(native_address, speed);
     }
 
     public static void internal_native_DistanceSetMotorSpeed(long this_addr, float speed) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceSetMotorSpeed(this_addr, speed);
+    }
+
+    public float DistanceGetMotorSpeed() {
+        return internal_native_DistanceGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_DistanceGetMotorSpeed(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetMotorSpeed(this_addr);
     }
 
     public void DistanceSetMaxMotorForce(float force) {
@@ -316,12 +440,42 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceSetMaxMotorForce(this_addr, force);
     }
 
+    public float DistanceGetMaxMotorForce() {
+        return internal_native_DistanceGetMaxMotorForce(native_address);
+    }
+
+    public static float internal_native_DistanceGetMaxMotorForce(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetMaxMotorForce(this_addr);
+    }
+
+    public float DistanceGetMotorForce() {
+        return internal_native_DistanceGetMotorForce(native_address);
+    }
+
+    public static float internal_native_DistanceGetMotorForce(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_DistanceGetMotorForce(this_addr);
+    }
+
     public void MotorSetLinearOffset(B2Vec2 offset) {
         internal_native_MotorSetLinearOffset(native_address, offset.native_address);
     }
 
     public static void internal_native_MotorSetLinearOffset(long this_addr, long offset_addr) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorSetLinearOffset(this_addr, offset_addr);
+    }
+
+    public B2Vec2 MotorGetLinearOffset() {
+        long addr = internal_native_MotorGetLinearOffset_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_4 == null)
+            B2Vec2_TEMP_GEN_4 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_4.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_4;
+    }
+
+    public static long internal_native_MotorGetLinearOffset_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorGetLinearOffset_addr(this_addr);
     }
 
     public void MotorSetAngularOffset(float offset) {
@@ -332,12 +486,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorSetAngularOffset(this_addr, offset);
     }
 
+    public float MotorGetAngularOffset() {
+        return internal_native_MotorGetAngularOffset(native_address);
+    }
+
+    public static float internal_native_MotorGetAngularOffset(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorGetAngularOffset(this_addr);
+    }
+
     public void MotorSetMaxForce(float force) {
         internal_native_MotorSetMaxForce(native_address, force);
     }
 
     public static void internal_native_MotorSetMaxForce(long this_addr, float force) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorSetMaxForce(this_addr, force);
+    }
+
+    public float MotorGetMaxForce() {
+        return internal_native_MotorGetMaxForce(native_address);
+    }
+
+    public static float internal_native_MotorGetMaxForce(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorGetMaxForce(this_addr);
     }
 
     public void MotorSetMaxTorque(float torque) {
@@ -348,12 +518,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorSetMaxTorque(this_addr, torque);
     }
 
+    public float MotorGetMaxTorque() {
+        return internal_native_MotorGetMaxTorque(native_address);
+    }
+
+    public static float internal_native_MotorGetMaxTorque(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorGetMaxTorque(this_addr);
+    }
+
     public void MotorSetCorrectionFactor(float factor) {
         internal_native_MotorSetCorrectionFactor(native_address, factor);
     }
 
     public static void internal_native_MotorSetCorrectionFactor(long this_addr, float factor) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorSetCorrectionFactor(this_addr, factor);
+    }
+
+    public float MotorGetCorrectionFactor() {
+        return internal_native_MotorGetCorrectionFactor(native_address);
+    }
+
+    public static float internal_native_MotorGetCorrectionFactor(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MotorGetCorrectionFactor(this_addr);
     }
 
     public void MouseSetTarget(B2Vec2 target) {
@@ -364,12 +550,34 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseSetTarget(this_addr, target_addr);
     }
 
+    public B2Vec2 MouseGetTarget() {
+        long addr = internal_native_MouseGetTarget_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_5 == null)
+            B2Vec2_TEMP_GEN_5 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_5.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_5;
+    }
+
+    public static long internal_native_MouseGetTarget_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseGetTarget_addr(this_addr);
+    }
+
     public void MouseSetSpringHertz(float hertz) {
         internal_native_MouseSetSpringHertz(native_address, hertz);
     }
 
     public static void internal_native_MouseSetSpringHertz(long this_addr, float hertz) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseSetSpringHertz(this_addr, hertz);
+    }
+
+    public float MouseGetSpringHertz() {
+        return internal_native_MouseGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_MouseGetSpringHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseGetSpringHertz(this_addr);
     }
 
     public void MouseSetSpringDampingRatio(float ratio) {
@@ -380,12 +588,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseSetSpringDampingRatio(this_addr, ratio);
     }
 
+    public float MouseGetSpringDampingRatio() {
+        return internal_native_MouseGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_MouseGetSpringDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseGetSpringDampingRatio(this_addr);
+    }
+
     public void MouseSetMaxForce(float force) {
         internal_native_MouseSetMaxForce(native_address, force);
     }
 
     public static void internal_native_MouseSetMaxForce(long this_addr, float force) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseSetMaxForce(this_addr, force);
+    }
+
+    public float MouseGetMaxForce() {
+        return internal_native_MouseGetMaxForce(native_address);
+    }
+
+    public static float internal_native_MouseGetMaxForce(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_MouseGetMaxForce(this_addr);
     }
 
     public void PrismaticEnableSpring(boolean enabled) {
@@ -396,12 +620,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticEnableSpring(this_addr, enabled);
     }
 
+    public boolean PrismaticIsSpringEnabled() {
+        return internal_native_PrismaticIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsSpringEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticIsSpringEnabled(this_addr);
+    }
+
     public void PrismaticSetSpringHertz(float hertz) {
         internal_native_PrismaticSetSpringHertz(native_address, hertz);
     }
 
     public static void internal_native_PrismaticSetSpringHertz(long this_addr, float hertz) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetSpringHertz(this_addr, hertz);
+    }
+
+    public float PrismaticGetSpringHertz() {
+        return internal_native_PrismaticGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_PrismaticGetSpringHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetSpringHertz(this_addr);
     }
 
     public void PrismaticSetSpringDampingRatio(float ratio) {
@@ -412,12 +652,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetSpringDampingRatio(this_addr, ratio);
     }
 
+    public float PrismaticGetSpringDampingRatio() {
+        return internal_native_PrismaticGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_PrismaticGetSpringDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetSpringDampingRatio(this_addr);
+    }
+
     public void PrismaticSetTargetTranslation(float translation) {
         internal_native_PrismaticSetTargetTranslation(native_address, translation);
     }
 
     public static void internal_native_PrismaticSetTargetTranslation(long this_addr, float translation) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetTargetTranslation(this_addr, translation);
+    }
+
+    public float PrismaticGetTargetTranslation() {
+        return internal_native_PrismaticGetTargetTranslation(native_address);
+    }
+
+    public static float internal_native_PrismaticGetTargetTranslation(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetTargetTranslation(this_addr);
     }
 
     public void PrismaticEnableLimit(boolean enabled) {
@@ -428,12 +684,36 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticEnableLimit(this_addr, enabled);
     }
 
+    public boolean PrismaticIsLimitEnabled() {
+        return internal_native_PrismaticIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsLimitEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticIsLimitEnabled(this_addr);
+    }
+
     public void PrismaticSetLimits(float lower, float upper) {
         internal_native_PrismaticSetLimits(native_address, lower, upper);
     }
 
     public static void internal_native_PrismaticSetLimits(long this_addr, float lower, float upper) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetLimits(this_addr, lower, upper);
+    }
+
+    public float PrismaticGetLowerLimit() {
+        return internal_native_PrismaticGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_PrismaticGetLowerLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetLowerLimit(this_addr);
+    }
+
+    public float PrismaticGetUpperLimit() {
+        return internal_native_PrismaticGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_PrismaticGetUpperLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetUpperLimit(this_addr);
     }
 
     public void PrismaticEnableMotor(boolean enabled) {
@@ -444,6 +724,14 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticEnableMotor(this_addr, enabled);
     }
 
+    public boolean PrismaticIsMotorEnabled() {
+        return internal_native_PrismaticIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsMotorEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticIsMotorEnabled(this_addr);
+    }
+
     public void PrismaticSetMotorSpeed(float speed) {
         internal_native_PrismaticSetMotorSpeed(native_address, speed);
     }
@@ -452,12 +740,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetMotorSpeed(this_addr, speed);
     }
 
+    public float PrismaticGetMotorSpeed() {
+        return internal_native_PrismaticGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_PrismaticGetMotorSpeed(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetMotorSpeed(this_addr);
+    }
+
     public void PrismaticSetMaxMotorForce(float force) {
         internal_native_PrismaticSetMaxMotorForce(native_address, force);
     }
 
     public static void internal_native_PrismaticSetMaxMotorForce(long this_addr, float force) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticSetMaxMotorForce(this_addr, force);
+    }
+
+    public float PrismaticGetMaxMotorForce() {
+        return internal_native_PrismaticGetMaxMotorForce(native_address);
+    }
+
+    public static float internal_native_PrismaticGetMaxMotorForce(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_PrismaticGetMaxMotorForce(this_addr);
     }
 
     public float PrismaticGetMotorForce() {
@@ -492,12 +796,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteEnableSpring(this_addr, enabled);
     }
 
+    public boolean RevoluteIsSpringEnabled() {
+        return internal_native_RevoluteIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsSpringEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteIsSpringEnabled(this_addr);
+    }
+
     public void RevoluteSetSpringHertz(float hertz) {
         internal_native_RevoluteSetSpringHertz(native_address, hertz);
     }
 
     public static void internal_native_RevoluteSetSpringHertz(long this_addr, float hertz) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetSpringHertz(this_addr, hertz);
+    }
+
+    public float RevoluteGetSpringHertz() {
+        return internal_native_RevoluteGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_RevoluteGetSpringHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetSpringHertz(this_addr);
     }
 
     public void RevoluteSetSpringDampingRatio(float ratio) {
@@ -508,12 +828,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetSpringDampingRatio(this_addr, ratio);
     }
 
+    public float RevoluteGetSpringDampingRatio() {
+        return internal_native_RevoluteGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_RevoluteGetSpringDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetSpringDampingRatio(this_addr);
+    }
+
     public void RevoluteSetTargetAngle(float angle) {
         internal_native_RevoluteSetTargetAngle(native_address, angle);
     }
 
     public static void internal_native_RevoluteSetTargetAngle(long this_addr, float angle) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetTargetAngle(this_addr, angle);
+    }
+
+    public float RevoluteGetTargetAngle() {
+        return internal_native_RevoluteGetTargetAngle(native_address);
+    }
+
+    public static float internal_native_RevoluteGetTargetAngle(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetTargetAngle(this_addr);
     }
 
     public void RevoluteEnableLimit(boolean enabled) {
@@ -524,12 +860,36 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteEnableLimit(this_addr, enabled);
     }
 
+    public boolean RevoluteIsLimitEnabled() {
+        return internal_native_RevoluteIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsLimitEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteIsLimitEnabled(this_addr);
+    }
+
     public void RevoluteSetLimits(float lower, float upper) {
         internal_native_RevoluteSetLimits(native_address, lower, upper);
     }
 
     public static void internal_native_RevoluteSetLimits(long this_addr, float lower, float upper) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetLimits(this_addr, lower, upper);
+    }
+
+    public float RevoluteGetLowerLimit() {
+        return internal_native_RevoluteGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_RevoluteGetLowerLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetLowerLimit(this_addr);
+    }
+
+    public float RevoluteGetUpperLimit() {
+        return internal_native_RevoluteGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_RevoluteGetUpperLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetUpperLimit(this_addr);
     }
 
     public void RevoluteEnableMotor(boolean enabled) {
@@ -540,6 +900,14 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteEnableMotor(this_addr, enabled);
     }
 
+    public boolean RevoluteIsMotorEnabled() {
+        return internal_native_RevoluteIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsMotorEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteIsMotorEnabled(this_addr);
+    }
+
     public void RevoluteSetMotorSpeed(float speed) {
         internal_native_RevoluteSetMotorSpeed(native_address, speed);
     }
@@ -548,12 +916,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetMotorSpeed(this_addr, speed);
     }
 
+    public float RevoluteGetMotorSpeed() {
+        return internal_native_RevoluteGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_RevoluteGetMotorSpeed(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetMotorSpeed(this_addr);
+    }
+
     public void RevoluteSetMaxMotorTorque(float torque) {
         internal_native_RevoluteSetMaxMotorTorque(native_address, torque);
     }
 
     public static void internal_native_RevoluteSetMaxMotorTorque(long this_addr, float torque) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteSetMaxMotorTorque(this_addr, torque);
+    }
+
+    public float RevoluteGetMaxMotorTorque() {
+        return internal_native_RevoluteGetMaxMotorTorque(native_address);
+    }
+
+    public static float internal_native_RevoluteGetMaxMotorTorque(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_RevoluteGetMaxMotorTorque(this_addr);
     }
 
     public float RevoluteGetMotorTorque() {
@@ -580,12 +964,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldSetLinearHertz(this_addr, hertz);
     }
 
+    public float WeldGetLinearHertz() {
+        return internal_native_WeldGetLinearHertz(native_address);
+    }
+
+    public static float internal_native_WeldGetLinearHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldGetLinearHertz(this_addr);
+    }
+
     public void WeldSetLinearDampingRatio(float ratio) {
         internal_native_WeldSetLinearDampingRatio(native_address, ratio);
     }
 
     public static void internal_native_WeldSetLinearDampingRatio(long this_addr, float ratio) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldSetLinearDampingRatio(this_addr, ratio);
+    }
+
+    public float WeldGetLinearDampingRatio() {
+        return internal_native_WeldGetLinearDampingRatio(native_address);
+    }
+
+    public static float internal_native_WeldGetLinearDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldGetLinearDampingRatio(this_addr);
     }
 
     public void WeldSetAngularHertz(float hertz) {
@@ -596,12 +996,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldSetAngularHertz(this_addr, hertz);
     }
 
+    public float WeldGetAngularHertz() {
+        return internal_native_WeldGetAngularHertz(native_address);
+    }
+
+    public static float internal_native_WeldGetAngularHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldGetAngularHertz(this_addr);
+    }
+
     public void WeldSetAngularDampingRatio(float ratio) {
         internal_native_WeldSetAngularDampingRatio(native_address, ratio);
     }
 
     public static void internal_native_WeldSetAngularDampingRatio(long this_addr, float ratio) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldSetAngularDampingRatio(this_addr, ratio);
+    }
+
+    public float WeldGetAngularDampingRatio() {
+        return internal_native_WeldGetAngularDampingRatio(native_address);
+    }
+
+    public static float internal_native_WeldGetAngularDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WeldGetAngularDampingRatio(this_addr);
     }
 
     public void WheelEnableSpring(boolean enabled) {
@@ -612,12 +1028,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelEnableSpring(this_addr, enabled);
     }
 
+    public boolean WheelIsSpringEnabled() {
+        return internal_native_WheelIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsSpringEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelIsSpringEnabled(this_addr);
+    }
+
     public void WheelSetSpringHertz(float hertz) {
         internal_native_WheelSetSpringHertz(native_address, hertz);
     }
 
     public static void internal_native_WheelSetSpringHertz(long this_addr, float hertz) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelSetSpringHertz(this_addr, hertz);
+    }
+
+    public float WheelGetSpringHertz() {
+        return internal_native_WheelGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_WheelGetSpringHertz(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetSpringHertz(this_addr);
     }
 
     public void WheelSetSpringDampingRatio(float ratio) {
@@ -628,12 +1060,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelSetSpringDampingRatio(this_addr, ratio);
     }
 
+    public float WheelGetSpringDampingRatio() {
+        return internal_native_WheelGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_WheelGetSpringDampingRatio(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetSpringDampingRatio(this_addr);
+    }
+
     public void WheelEnableLimit(boolean enabled) {
         internal_native_WheelEnableLimit(native_address, enabled);
     }
 
     public static void internal_native_WheelEnableLimit(long this_addr, boolean enabled) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelEnableLimit(this_addr, enabled);
+    }
+
+    public boolean WheelIsLimitEnabled() {
+        return internal_native_WheelIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsLimitEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelIsLimitEnabled(this_addr);
     }
 
     public void WheelSetLimits(float lower, float upper) {
@@ -644,12 +1092,36 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelSetLimits(this_addr, lower, upper);
     }
 
+    public float WheelGetLowerLimit() {
+        return internal_native_WheelGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_WheelGetLowerLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetLowerLimit(this_addr);
+    }
+
+    public float WheelGetUpperLimit() {
+        return internal_native_WheelGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_WheelGetUpperLimit(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetUpperLimit(this_addr);
+    }
+
     public void WheelEnableMotor(boolean enabled) {
         internal_native_WheelEnableMotor(native_address, enabled);
     }
 
     public static void internal_native_WheelEnableMotor(long this_addr, boolean enabled) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelEnableMotor(this_addr, enabled);
+    }
+
+    public boolean WheelIsMotorEnabled() {
+        return internal_native_WheelIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsMotorEnabled(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelIsMotorEnabled(this_addr);
     }
 
     public void WheelSetMotorSpeed(float speed) {
@@ -660,12 +1132,28 @@ public final class B2Joint extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelSetMotorSpeed(this_addr, speed);
     }
 
+    public float WheelGetMotorSpeed() {
+        return internal_native_WheelGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_WheelGetMotorSpeed(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetMotorSpeed(this_addr);
+    }
+
     public void WheelSetMaxMotorTorque(float torque) {
         internal_native_WheelSetMaxMotorTorque(native_address, torque);
     }
 
     public static void internal_native_WheelSetMaxMotorTorque(long this_addr, float torque) {
         com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelSetMaxMotorTorque(this_addr, torque);
+    }
+
+    public float WheelGetMaxMotorTorque() {
+        return internal_native_WheelGetMaxMotorTorque(native_address);
+    }
+
+    public static float internal_native_WheelGetMaxMotorTorque(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Joint.internal_native_WheelGetMaxMotorTorque(this_addr);
     }
 
     public float WheelGetMotorTorque() {

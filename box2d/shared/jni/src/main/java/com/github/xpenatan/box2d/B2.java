@@ -7,8 +7,13 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeByteArray;
 
 public final class B2 extends NativeObject {
+
+    static private B2CosSin B2CosSin_TEMP_STATIC_GEN_0;
+
+    static private B2Rot B2Rot_TEMP_STATIC_GEN_0;
 
     static public final B2 NULL = B2.native_new();
 
@@ -224,5 +229,97 @@ public final class B2 extends NativeObject {
 
     public static float internal_native_GetLengthUnitsPerMeter() {
         return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_GetLengthUnitsPerMeter();
+    }
+
+    public static int GetByteCount() {
+        return internal_native_GetByteCount();
+    }
+
+    public static int internal_native_GetByteCount() {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_GetByteCount();
+    }
+
+    public static long GetTicks() {
+        return internal_native_GetTicks();
+    }
+
+    public static long internal_native_GetTicks() {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_GetTicks();
+    }
+
+    public static float GetMilliseconds(long ticks) {
+        return internal_native_GetMilliseconds(ticks);
+    }
+
+    public static float internal_native_GetMilliseconds(long ticks) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_GetMilliseconds(ticks);
+    }
+
+    public static void Yield() {
+        internal_native_Yield();
+    }
+
+    public static void internal_native_Yield() {
+        com.github.xpenatan.box2d.natives.JNI_B2.internal_native_Yield();
+    }
+
+    public static int HashInit() {
+        return internal_native_HashInit();
+    }
+
+    public static int internal_native_HashInit() {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_HashInit();
+    }
+
+    public static int Hash(int hash, NativeByteArray data, int count) {
+        return internal_native_Hash(hash, data.native_void_address, count);
+    }
+
+    public static int internal_native_Hash(int hash, long data_addr, int count) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_Hash(hash, data_addr, count);
+    }
+
+    public static boolean IsValidFloat(float value) {
+        return internal_native_IsValidFloat(value);
+    }
+
+    public static boolean internal_native_IsValidFloat(float value) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_IsValidFloat(value);
+    }
+
+    public static float Atan2(float y, float x) {
+        return internal_native_Atan2(y, x);
+    }
+
+    public static float internal_native_Atan2(float y, float x) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_Atan2(y, x);
+    }
+
+    public static B2CosSin ComputeCosSin(float radians) {
+        long addr = internal_native_ComputeCosSin_addr(radians);
+        if (addr == 0)
+            return B2CosSin.NULL;
+        if (B2CosSin_TEMP_STATIC_GEN_0 == null)
+            B2CosSin_TEMP_STATIC_GEN_0 = B2CosSin.native_new();
+        B2CosSin_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2CosSin_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeCosSin_addr(float radians) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_ComputeCosSin_addr(radians);
+    }
+
+    public static B2Rot ComputeRotationBetweenUnitVectors(B2Vec2 first, B2Vec2 second) {
+        long addr = internal_native_ComputeRotationBetweenUnitVectors_addr(first.native_address, second.native_address);
+        if (addr == 0)
+            return B2Rot.NULL;
+        if (B2Rot_TEMP_STATIC_GEN_0 == null)
+            B2Rot_TEMP_STATIC_GEN_0 = B2Rot.native_new();
+        B2Rot_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2Rot_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeRotationBetweenUnitVectors_addr(long first_addr, long second_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2.internal_native_ComputeRotationBetweenUnitVectors_addr(first_addr, second_addr);
     }
 }

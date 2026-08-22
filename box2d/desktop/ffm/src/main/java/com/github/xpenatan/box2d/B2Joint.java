@@ -23,6 +23,14 @@ public final class B2Joint extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_2;
 
+    private B2ConstraintTuning B2ConstraintTuning_TEMP_GEN_0;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_3;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_4;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_5;
+
     static public final B2Joint NULL = B2Joint.native_new();
 
     public B2Joint() {
@@ -149,6 +157,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetWorldId__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public B2Vec2 GetLocalAnchorA() {
         long addr = internal_native_GetLocalAnchorA_addr(native_address);
         if (addr == 0)
@@ -209,6 +229,36 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public B2Vec2 GetLocalAxisA() {
+        long addr = internal_native_GetLocalAxisA_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_2 == null)
+            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_2;
+    }
+
+    public static long internal_native_GetLocalAxisA_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetLocalAxisA_addr__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public void SetLocalAxisA(B2Vec2 axis) {
+        internal_native_SetLocalAxisA(native_address, axis.native_address);
+    }
+
+    public static void internal_native_SetLocalAxisA(long this_addr, long axis_addr) {
+        try {
+            FFMHandles.internal_native_SetLocalAxisA__JJ.invokeExact(this_addr, axis_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public float GetReferenceAngle() {
         return internal_native_GetReferenceAngle(native_address);
     }
@@ -228,6 +278,24 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_SetReferenceAngle(long this_addr, float angle) {
         try {
             FFMHandles.internal_native_SetReferenceAngle__JF.invokeExact(this_addr, angle);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2ConstraintTuning GetConstraintTuning() {
+        long addr = internal_native_GetConstraintTuning_addr(native_address);
+        if (addr == 0)
+            return B2ConstraintTuning.NULL;
+        if (B2ConstraintTuning_TEMP_GEN_0 == null)
+            B2ConstraintTuning_TEMP_GEN_0 = B2ConstraintTuning.native_new();
+        B2ConstraintTuning_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ConstraintTuning_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetConstraintTuning_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetConstraintTuning_addr__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -285,10 +353,10 @@ public final class B2Joint extends NativeObject {
         long addr = internal_native_GetConstraintForce_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_2 == null)
-            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_2;
+        if (B2Vec2_TEMP_GEN_3 == null)
+            B2Vec2_TEMP_GEN_3 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_3.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_3;
     }
 
     public static long internal_native_GetConstraintForce_addr(long this_addr) {
@@ -359,6 +427,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float DistanceGetCurrentLength() {
+        return internal_native_DistanceGetCurrentLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetCurrentLength(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetCurrentLength__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void DistanceEnableSpring(boolean enabled) {
         internal_native_DistanceEnableSpring(native_address, enabled);
     }
@@ -366,6 +446,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_DistanceEnableSpring(long this_addr, boolean enabled) {
         try {
             FFMHandles.internal_native_DistanceEnableSpring__JZ.invokeExact(this_addr, enabled);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public boolean DistanceIsSpringEnabled() {
+        return internal_native_DistanceIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsSpringEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_DistanceIsSpringEnabled__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -383,6 +475,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float DistanceGetSpringHertz() {
+        return internal_native_DistanceGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_DistanceGetSpringHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetSpringHertz__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void DistanceSetSpringDampingRatio(float ratio) {
         internal_native_DistanceSetSpringDampingRatio(native_address, ratio);
     }
@@ -390,6 +494,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_DistanceSetSpringDampingRatio(long this_addr, float ratio) {
         try {
             FFMHandles.internal_native_DistanceSetSpringDampingRatio__JF.invokeExact(this_addr, ratio);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float DistanceGetSpringDampingRatio() {
+        return internal_native_DistanceGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_DistanceGetSpringDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetSpringDampingRatio__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -407,6 +523,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean DistanceIsLimitEnabled() {
+        return internal_native_DistanceIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsLimitEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_DistanceIsLimitEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void DistanceSetLengthRange(float minLength, float maxLength) {
         internal_native_DistanceSetLengthRange(native_address, minLength, maxLength);
     }
@@ -414,6 +542,30 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_DistanceSetLengthRange(long this_addr, float minLength, float maxLength) {
         try {
             FFMHandles.internal_native_DistanceSetLengthRange__JFF.invokeExact(this_addr, minLength, maxLength);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float DistanceGetMinLength() {
+        return internal_native_DistanceGetMinLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetMinLength(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetMinLength__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float DistanceGetMaxLength() {
+        return internal_native_DistanceGetMaxLength(native_address);
+    }
+
+    public static float internal_native_DistanceGetMaxLength(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetMaxLength__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -431,6 +583,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean DistanceIsMotorEnabled() {
+        return internal_native_DistanceIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_DistanceIsMotorEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_DistanceIsMotorEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void DistanceSetMotorSpeed(float speed) {
         internal_native_DistanceSetMotorSpeed(native_address, speed);
     }
@@ -438,6 +602,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_DistanceSetMotorSpeed(long this_addr, float speed) {
         try {
             FFMHandles.internal_native_DistanceSetMotorSpeed__JF.invokeExact(this_addr, speed);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float DistanceGetMotorSpeed() {
+        return internal_native_DistanceGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_DistanceGetMotorSpeed(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetMotorSpeed__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -455,6 +631,30 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float DistanceGetMaxMotorForce() {
+        return internal_native_DistanceGetMaxMotorForce(native_address);
+    }
+
+    public static float internal_native_DistanceGetMaxMotorForce(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetMaxMotorForce__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float DistanceGetMotorForce() {
+        return internal_native_DistanceGetMotorForce(native_address);
+    }
+
+    public static float internal_native_DistanceGetMotorForce(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_DistanceGetMotorForce__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void MotorSetLinearOffset(B2Vec2 offset) {
         internal_native_MotorSetLinearOffset(native_address, offset.native_address);
     }
@@ -462,6 +662,24 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_MotorSetLinearOffset(long this_addr, long offset_addr) {
         try {
             FFMHandles.internal_native_MotorSetLinearOffset__JJ.invokeExact(this_addr, offset_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2Vec2 MotorGetLinearOffset() {
+        long addr = internal_native_MotorGetLinearOffset_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_4 == null)
+            B2Vec2_TEMP_GEN_4 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_4.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_4;
+    }
+
+    public static long internal_native_MotorGetLinearOffset_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_MotorGetLinearOffset_addr__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -479,6 +697,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float MotorGetAngularOffset() {
+        return internal_native_MotorGetAngularOffset(native_address);
+    }
+
+    public static float internal_native_MotorGetAngularOffset(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MotorGetAngularOffset__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void MotorSetMaxForce(float force) {
         internal_native_MotorSetMaxForce(native_address, force);
     }
@@ -486,6 +716,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_MotorSetMaxForce(long this_addr, float force) {
         try {
             FFMHandles.internal_native_MotorSetMaxForce__JF.invokeExact(this_addr, force);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float MotorGetMaxForce() {
+        return internal_native_MotorGetMaxForce(native_address);
+    }
+
+    public static float internal_native_MotorGetMaxForce(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MotorGetMaxForce__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -503,6 +745,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float MotorGetMaxTorque() {
+        return internal_native_MotorGetMaxTorque(native_address);
+    }
+
+    public static float internal_native_MotorGetMaxTorque(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MotorGetMaxTorque__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void MotorSetCorrectionFactor(float factor) {
         internal_native_MotorSetCorrectionFactor(native_address, factor);
     }
@@ -510,6 +764,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_MotorSetCorrectionFactor(long this_addr, float factor) {
         try {
             FFMHandles.internal_native_MotorSetCorrectionFactor__JF.invokeExact(this_addr, factor);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float MotorGetCorrectionFactor() {
+        return internal_native_MotorGetCorrectionFactor(native_address);
+    }
+
+    public static float internal_native_MotorGetCorrectionFactor(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MotorGetCorrectionFactor__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -527,6 +793,24 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public B2Vec2 MouseGetTarget() {
+        long addr = internal_native_MouseGetTarget_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_5 == null)
+            B2Vec2_TEMP_GEN_5 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_5.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_5;
+    }
+
+    public static long internal_native_MouseGetTarget_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_MouseGetTarget_addr__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void MouseSetSpringHertz(float hertz) {
         internal_native_MouseSetSpringHertz(native_address, hertz);
     }
@@ -534,6 +818,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_MouseSetSpringHertz(long this_addr, float hertz) {
         try {
             FFMHandles.internal_native_MouseSetSpringHertz__JF.invokeExact(this_addr, hertz);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float MouseGetSpringHertz() {
+        return internal_native_MouseGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_MouseGetSpringHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MouseGetSpringHertz__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -551,6 +847,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float MouseGetSpringDampingRatio() {
+        return internal_native_MouseGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_MouseGetSpringDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MouseGetSpringDampingRatio__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void MouseSetMaxForce(float force) {
         internal_native_MouseSetMaxForce(native_address, force);
     }
@@ -558,6 +866,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_MouseSetMaxForce(long this_addr, float force) {
         try {
             FFMHandles.internal_native_MouseSetMaxForce__JF.invokeExact(this_addr, force);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float MouseGetMaxForce() {
+        return internal_native_MouseGetMaxForce(native_address);
+    }
+
+    public static float internal_native_MouseGetMaxForce(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_MouseGetMaxForce__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -575,6 +895,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean PrismaticIsSpringEnabled() {
+        return internal_native_PrismaticIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsSpringEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PrismaticIsSpringEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PrismaticSetSpringHertz(float hertz) {
         internal_native_PrismaticSetSpringHertz(native_address, hertz);
     }
@@ -582,6 +914,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_PrismaticSetSpringHertz(long this_addr, float hertz) {
         try {
             FFMHandles.internal_native_PrismaticSetSpringHertz__JF.invokeExact(this_addr, hertz);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float PrismaticGetSpringHertz() {
+        return internal_native_PrismaticGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_PrismaticGetSpringHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetSpringHertz__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -599,6 +943,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float PrismaticGetSpringDampingRatio() {
+        return internal_native_PrismaticGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_PrismaticGetSpringDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetSpringDampingRatio__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PrismaticSetTargetTranslation(float translation) {
         internal_native_PrismaticSetTargetTranslation(native_address, translation);
     }
@@ -606,6 +962,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_PrismaticSetTargetTranslation(long this_addr, float translation) {
         try {
             FFMHandles.internal_native_PrismaticSetTargetTranslation__JF.invokeExact(this_addr, translation);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float PrismaticGetTargetTranslation() {
+        return internal_native_PrismaticGetTargetTranslation(native_address);
+    }
+
+    public static float internal_native_PrismaticGetTargetTranslation(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetTargetTranslation__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -623,6 +991,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean PrismaticIsLimitEnabled() {
+        return internal_native_PrismaticIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsLimitEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PrismaticIsLimitEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PrismaticSetLimits(float lower, float upper) {
         internal_native_PrismaticSetLimits(native_address, lower, upper);
     }
@@ -630,6 +1010,30 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_PrismaticSetLimits(long this_addr, float lower, float upper) {
         try {
             FFMHandles.internal_native_PrismaticSetLimits__JFF.invokeExact(this_addr, lower, upper);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float PrismaticGetLowerLimit() {
+        return internal_native_PrismaticGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_PrismaticGetLowerLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetLowerLimit__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float PrismaticGetUpperLimit() {
+        return internal_native_PrismaticGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_PrismaticGetUpperLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetUpperLimit__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -647,6 +1051,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean PrismaticIsMotorEnabled() {
+        return internal_native_PrismaticIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_PrismaticIsMotorEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PrismaticIsMotorEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PrismaticSetMotorSpeed(float speed) {
         internal_native_PrismaticSetMotorSpeed(native_address, speed);
     }
@@ -659,6 +1075,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float PrismaticGetMotorSpeed() {
+        return internal_native_PrismaticGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_PrismaticGetMotorSpeed(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetMotorSpeed__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PrismaticSetMaxMotorForce(float force) {
         internal_native_PrismaticSetMaxMotorForce(native_address, force);
     }
@@ -666,6 +1094,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_PrismaticSetMaxMotorForce(long this_addr, float force) {
         try {
             FFMHandles.internal_native_PrismaticSetMaxMotorForce__JF.invokeExact(this_addr, force);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float PrismaticGetMaxMotorForce() {
+        return internal_native_PrismaticGetMaxMotorForce(native_address);
+    }
+
+    public static float internal_native_PrismaticGetMaxMotorForce(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_PrismaticGetMaxMotorForce__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -719,6 +1159,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean RevoluteIsSpringEnabled() {
+        return internal_native_RevoluteIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsSpringEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_RevoluteIsSpringEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void RevoluteSetSpringHertz(float hertz) {
         internal_native_RevoluteSetSpringHertz(native_address, hertz);
     }
@@ -726,6 +1178,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_RevoluteSetSpringHertz(long this_addr, float hertz) {
         try {
             FFMHandles.internal_native_RevoluteSetSpringHertz__JF.invokeExact(this_addr, hertz);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float RevoluteGetSpringHertz() {
+        return internal_native_RevoluteGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_RevoluteGetSpringHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetSpringHertz__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -743,6 +1207,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float RevoluteGetSpringDampingRatio() {
+        return internal_native_RevoluteGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_RevoluteGetSpringDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetSpringDampingRatio__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void RevoluteSetTargetAngle(float angle) {
         internal_native_RevoluteSetTargetAngle(native_address, angle);
     }
@@ -750,6 +1226,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_RevoluteSetTargetAngle(long this_addr, float angle) {
         try {
             FFMHandles.internal_native_RevoluteSetTargetAngle__JF.invokeExact(this_addr, angle);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float RevoluteGetTargetAngle() {
+        return internal_native_RevoluteGetTargetAngle(native_address);
+    }
+
+    public static float internal_native_RevoluteGetTargetAngle(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetTargetAngle__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -767,6 +1255,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean RevoluteIsLimitEnabled() {
+        return internal_native_RevoluteIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsLimitEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_RevoluteIsLimitEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void RevoluteSetLimits(float lower, float upper) {
         internal_native_RevoluteSetLimits(native_address, lower, upper);
     }
@@ -774,6 +1274,30 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_RevoluteSetLimits(long this_addr, float lower, float upper) {
         try {
             FFMHandles.internal_native_RevoluteSetLimits__JFF.invokeExact(this_addr, lower, upper);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float RevoluteGetLowerLimit() {
+        return internal_native_RevoluteGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_RevoluteGetLowerLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetLowerLimit__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float RevoluteGetUpperLimit() {
+        return internal_native_RevoluteGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_RevoluteGetUpperLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetUpperLimit__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -791,6 +1315,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean RevoluteIsMotorEnabled() {
+        return internal_native_RevoluteIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_RevoluteIsMotorEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_RevoluteIsMotorEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void RevoluteSetMotorSpeed(float speed) {
         internal_native_RevoluteSetMotorSpeed(native_address, speed);
     }
@@ -803,6 +1339,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float RevoluteGetMotorSpeed() {
+        return internal_native_RevoluteGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_RevoluteGetMotorSpeed(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetMotorSpeed__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void RevoluteSetMaxMotorTorque(float torque) {
         internal_native_RevoluteSetMaxMotorTorque(native_address, torque);
     }
@@ -810,6 +1358,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_RevoluteSetMaxMotorTorque(long this_addr, float torque) {
         try {
             FFMHandles.internal_native_RevoluteSetMaxMotorTorque__JF.invokeExact(this_addr, torque);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float RevoluteGetMaxMotorTorque() {
+        return internal_native_RevoluteGetMaxMotorTorque(native_address);
+    }
+
+    public static float internal_native_RevoluteGetMaxMotorTorque(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_RevoluteGetMaxMotorTorque__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -851,6 +1411,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float WeldGetLinearHertz() {
+        return internal_native_WeldGetLinearHertz(native_address);
+    }
+
+    public static float internal_native_WeldGetLinearHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WeldGetLinearHertz__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WeldSetLinearDampingRatio(float ratio) {
         internal_native_WeldSetLinearDampingRatio(native_address, ratio);
     }
@@ -858,6 +1430,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WeldSetLinearDampingRatio(long this_addr, float ratio) {
         try {
             FFMHandles.internal_native_WeldSetLinearDampingRatio__JF.invokeExact(this_addr, ratio);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float WeldGetLinearDampingRatio() {
+        return internal_native_WeldGetLinearDampingRatio(native_address);
+    }
+
+    public static float internal_native_WeldGetLinearDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WeldGetLinearDampingRatio__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -875,6 +1459,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float WeldGetAngularHertz() {
+        return internal_native_WeldGetAngularHertz(native_address);
+    }
+
+    public static float internal_native_WeldGetAngularHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WeldGetAngularHertz__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WeldSetAngularDampingRatio(float ratio) {
         internal_native_WeldSetAngularDampingRatio(native_address, ratio);
     }
@@ -882,6 +1478,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WeldSetAngularDampingRatio(long this_addr, float ratio) {
         try {
             FFMHandles.internal_native_WeldSetAngularDampingRatio__JF.invokeExact(this_addr, ratio);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float WeldGetAngularDampingRatio() {
+        return internal_native_WeldGetAngularDampingRatio(native_address);
+    }
+
+    public static float internal_native_WeldGetAngularDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WeldGetAngularDampingRatio__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -899,6 +1507,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public boolean WheelIsSpringEnabled() {
+        return internal_native_WheelIsSpringEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsSpringEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_WheelIsSpringEnabled__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WheelSetSpringHertz(float hertz) {
         internal_native_WheelSetSpringHertz(native_address, hertz);
     }
@@ -906,6 +1526,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WheelSetSpringHertz(long this_addr, float hertz) {
         try {
             FFMHandles.internal_native_WheelSetSpringHertz__JF.invokeExact(this_addr, hertz);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float WheelGetSpringHertz() {
+        return internal_native_WheelGetSpringHertz(native_address);
+    }
+
+    public static float internal_native_WheelGetSpringHertz(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetSpringHertz__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -923,6 +1555,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float WheelGetSpringDampingRatio() {
+        return internal_native_WheelGetSpringDampingRatio(native_address);
+    }
+
+    public static float internal_native_WheelGetSpringDampingRatio(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetSpringDampingRatio__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WheelEnableLimit(boolean enabled) {
         internal_native_WheelEnableLimit(native_address, enabled);
     }
@@ -930,6 +1574,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WheelEnableLimit(long this_addr, boolean enabled) {
         try {
             FFMHandles.internal_native_WheelEnableLimit__JZ.invokeExact(this_addr, enabled);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public boolean WheelIsLimitEnabled() {
+        return internal_native_WheelIsLimitEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsLimitEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_WheelIsLimitEnabled__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -947,6 +1603,30 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float WheelGetLowerLimit() {
+        return internal_native_WheelGetLowerLimit(native_address);
+    }
+
+    public static float internal_native_WheelGetLowerLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetLowerLimit__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float WheelGetUpperLimit() {
+        return internal_native_WheelGetUpperLimit(native_address);
+    }
+
+    public static float internal_native_WheelGetUpperLimit(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetUpperLimit__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WheelEnableMotor(boolean enabled) {
         internal_native_WheelEnableMotor(native_address, enabled);
     }
@@ -954,6 +1634,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WheelEnableMotor(long this_addr, boolean enabled) {
         try {
             FFMHandles.internal_native_WheelEnableMotor__JZ.invokeExact(this_addr, enabled);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public boolean WheelIsMotorEnabled() {
+        return internal_native_WheelIsMotorEnabled(native_address);
+    }
+
+    public static boolean internal_native_WheelIsMotorEnabled(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_WheelIsMotorEnabled__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -971,6 +1663,18 @@ public final class B2Joint extends NativeObject {
         }
     }
 
+    public float WheelGetMotorSpeed() {
+        return internal_native_WheelGetMotorSpeed(native_address);
+    }
+
+    public static float internal_native_WheelGetMotorSpeed(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetMotorSpeed__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void WheelSetMaxMotorTorque(float torque) {
         internal_native_WheelSetMaxMotorTorque(native_address, torque);
     }
@@ -978,6 +1682,18 @@ public final class B2Joint extends NativeObject {
     public static void internal_native_WheelSetMaxMotorTorque(long this_addr, float torque) {
         try {
             FFMHandles.internal_native_WheelSetMaxMotorTorque__JF.invokeExact(this_addr, torque);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public float WheelGetMaxMotorTorque() {
+        return internal_native_WheelGetMaxMotorTorque(native_address);
+    }
+
+    public static float internal_native_WheelGetMaxMotorTorque(long this_addr) {
+        try {
+            return (float) FFMHandles.internal_native_WheelGetMaxMotorTorque__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -1015,6 +1731,8 @@ public final class B2Joint extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_GetBodyIdB__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_getbodyidb", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
+        static final java.lang.invoke.MethodHandle internal_native_GetWorldId__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_getworldid", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_GetLocalAnchorA_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2joint_getlocalanchora_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_SetLocalAnchorA__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_setlocalanchora", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
@@ -1023,9 +1741,15 @@ public final class B2Joint extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_SetLocalAnchorB__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_setlocalanchorb", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
+        static final java.lang.invoke.MethodHandle internal_native_GetLocalAxisA_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2joint_getlocalaxisa_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_SetLocalAxisA__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_setlocalaxisa", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_GetReferenceAngle__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_getreferenceangle", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_SetReferenceAngle__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_setreferenceangle", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetConstraintTuning_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2joint_getconstrainttuning_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_SetConstraintTuning__JFF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_setconstrainttuning", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
 
@@ -1047,57 +1771,117 @@ public final class B2Joint extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_DistanceGetLength__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetlength", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetCurrentLength__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetcurrentlength", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_DistanceEnableSpring__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceenablespring", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceIsSpringEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceisspringenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_DistanceSetSpringHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancesetspringhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetSpringHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetspringhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_DistanceSetSpringDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancesetspringdampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetSpringDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetspringdampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_DistanceEnableLimit__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceenablelimit", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_DistanceIsLimitEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceislimitenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_DistanceSetLengthRange__JFF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancesetlengthrange", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetMinLength__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetminlength", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetMaxLength__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetmaxlength", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_DistanceEnableMotor__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceenablemotor", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_DistanceIsMotorEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distanceismotorenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_DistanceSetMotorSpeed__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancesetmotorspeed", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetMotorSpeed__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetmotorspeed", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_DistanceSetMaxMotorForce__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancesetmaxmotorforce", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetMaxMotorForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetmaxmotorforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_DistanceGetMotorForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_distancegetmotorforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_MotorSetLinearOffset__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorsetlinearoffset", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_MotorGetLinearOffset_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2joint_motorgetlinearoffset_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_MotorSetAngularOffset__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorsetangularoffset", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_MotorGetAngularOffset__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorgetangularoffset", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_MotorSetMaxForce__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorsetmaxforce", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MotorGetMaxForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorgetmaxforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_MotorSetMaxTorque__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorsetmaxtorque", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_MotorGetMaxTorque__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorgetmaxtorque", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_MotorSetCorrectionFactor__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorsetcorrectionfactor", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MotorGetCorrectionFactor__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_motorgetcorrectionfactor", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_MouseSetTarget__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousesettarget", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
+        static final java.lang.invoke.MethodHandle internal_native_MouseGetTarget_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2joint_mousegettarget_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_MouseSetSpringHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousesetspringhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MouseGetSpringHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousegetspringhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_MouseSetSpringDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousesetspringdampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_MouseGetSpringDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousegetspringdampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_MouseSetMaxForce__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousesetmaxforce", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MouseGetMaxForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_mousegetmaxforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PrismaticEnableSpring__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticenablespring", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticIsSpringEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticisspringenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetSpringHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsetspringhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetSpringHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetspringhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetSpringDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsetspringdampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetSpringDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetspringdampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetTargetTranslation__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsettargettranslation", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetTargetTranslation__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgettargettranslation", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PrismaticEnableLimit__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticenablelimit", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticIsLimitEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticislimitenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetLimits__JFF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsetlimits", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetLowerLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetlowerlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetUpperLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetupperlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PrismaticEnableMotor__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticenablemotor", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticIsMotorEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticismotorenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetMotorSpeed__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsetmotorspeed", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetMotorSpeed__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetmotorspeed", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_PrismaticSetMaxMotorForce__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticsetmaxmotorforce", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_PrismaticGetMaxMotorForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetmaxmotorforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PrismaticGetMotorForce__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_prismaticgetmotorforce", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
@@ -1107,21 +1891,41 @@ public final class B2Joint extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_RevoluteEnableSpring__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteenablespring", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteIsSpringEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteisspringenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetSpringHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesetspringhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetSpringHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetspringhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetSpringDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesetspringdampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetSpringDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetspringdampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetTargetAngle__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesettargetangle", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetTargetAngle__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegettargetangle", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_RevoluteEnableLimit__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteenablelimit", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteIsLimitEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteislimitenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetLimits__JFF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesetlimits", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetLowerLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetlowerlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetUpperLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetupperlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_RevoluteEnableMotor__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteenablemotor", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteIsMotorEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revoluteismotorenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetMotorSpeed__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesetmotorspeed", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetMotorSpeed__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetmotorspeed", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_RevoluteSetMaxMotorTorque__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutesetmaxmotortorque", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_RevoluteGetMaxMotorTorque__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetmaxmotortorque", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_RevoluteGetMotorTorque__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_revolutegetmotortorque", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
@@ -1129,27 +1933,53 @@ public final class B2Joint extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_WeldSetLinearHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldsetlinearhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_WeldGetLinearHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldgetlinearhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WeldSetLinearDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldsetlineardampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_WeldGetLinearDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldgetlineardampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WeldSetAngularHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldsetangularhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_WeldGetAngularHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldgetangularhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WeldSetAngularDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldsetangulardampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_WeldGetAngularDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_weldgetangulardampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WheelEnableSpring__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelenablespring", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
+        static final java.lang.invoke.MethodHandle internal_native_WheelIsSpringEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelisspringenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WheelSetSpringHertz__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelsetspringhertz", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetSpringHertz__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetspringhertz", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WheelSetSpringDampingRatio__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelsetspringdampingratio", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetSpringDampingRatio__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetspringdampingratio", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WheelEnableLimit__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelenablelimit", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
+
+        static final java.lang.invoke.MethodHandle internal_native_WheelIsLimitEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelislimitenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WheelSetLimits__JFF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelsetlimits", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetLowerLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetlowerlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetUpperLimit__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetupperlimit", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WheelEnableMotor__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelenablemotor", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
+
+        static final java.lang.invoke.MethodHandle internal_native_WheelIsMotorEnabled__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelismotorenabled", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WheelSetMotorSpeed__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelsetmotorspeed", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetMotorSpeed__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetmotorspeed", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_WheelSetMaxMotorTorque__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelsetmaxmotortorque", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_WheelGetMaxMotorTorque__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetmaxmotortorque", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_WheelGetMotorTorque__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2joint_wheelgetmotortorque", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
     }

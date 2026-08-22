@@ -11,6 +11,7 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's Benchmark / Many Tumblers sample. */
 public final class BenchmarkManyTumblersSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
     private final List<B2Body> tumblers = new ArrayList<B2Body>();
     private final List<B2Body> items = new ArrayList<B2Body>();
     private float[] positions = new float[0];

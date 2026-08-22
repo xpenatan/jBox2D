@@ -19,6 +19,10 @@ public final class B2World extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
+    private B2Profile B2Profile_TEMP_GEN_0;
+
+    private B2Counters B2Counters_TEMP_GEN_0;
+
     private B2RayResult B2RayResult_TEMP_GEN_0;
 
     static public final B2World NULL = B2World.native_new();
@@ -376,6 +380,54 @@ public final class B2World extends NativeObject {
     public static int internal_native_GetAwakeBodyCount(long this_addr) {
         try {
             return (int) FFMHandles.internal_native_GetAwakeBodyCount__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2Profile GetProfile() {
+        long addr = internal_native_GetProfile_addr(native_address);
+        if (addr == 0)
+            return B2Profile.NULL;
+        if (B2Profile_TEMP_GEN_0 == null)
+            B2Profile_TEMP_GEN_0 = B2Profile.native_new();
+        B2Profile_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Profile_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetProfile_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetProfile_addr__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2Counters GetCounters() {
+        long addr = internal_native_GetCounters_addr(native_address);
+        if (addr == 0)
+            return B2Counters.NULL;
+        if (B2Counters_TEMP_GEN_0 == null)
+            B2Counters_TEMP_GEN_0 = B2Counters.native_new();
+        B2Counters_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Counters_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetCounters_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetCounters_addr__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public void DumpMemoryStats() {
+        internal_native_DumpMemoryStats(native_address);
+    }
+
+    public static void internal_native_DumpMemoryStats(long this_addr) {
+        try {
+            FFMHandles.internal_native_DumpMemoryStats__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -825,6 +877,12 @@ public final class B2World extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_RebuildStaticTree__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2world_rebuildstatictree", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_GetAwakeBodyCount__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2world_getawakebodycount", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetProfile_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2world_getprofile_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetCounters_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2world_getcounters_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_DumpMemoryStats__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2world_dumpmemorystats", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_CreateBody_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2world_createbody_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 

@@ -28,6 +28,8 @@ final public class JNI_B2Rot {
 
     public static native void internal_native_SetIdentity(long this_addr);
 
+    public static native boolean internal_native_IsValid(long this_addr);
+
     public static native void internal_native_PreMultiply(long this_addr, long rotation_addr);
 
     public static native float internal_native_RelativeAngle(long this_addr, long other_addr);

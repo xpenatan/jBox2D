@@ -16,13 +16,15 @@ import java.util.Map;
 
 /** Java port of Box2D 3.1.1's Events / Sensor Funnel sample. */
 public final class SensorFunnelSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean forceDefaultDrawJointsOnRestart() { return true; }
     private static final float[] FUNNEL = {
             -16.8672504f, 31.088623f, 16.8672485f, 31.088623f, 16.8672485f, 17.1978741f,
-            8.2682495f, 11.906374f, 16.8672485f, 11.906374f, 16.8672485f, -0.661377f,
+            8.2682495f, 11.906374f, 16.8672485f, 11.906374f, 16.8672485f, -0.661376953f,
             8.2682495f, -5.953125f, 16.8672485f, -5.953125f, 16.8672485f, -13.229126f,
             3.6379986f, -23.151123f, 3.6379986f, -31.088623f, -3.6380005f, -31.088623f,
             -3.6380005f, -23.151123f, -16.8672504f, -13.229126f, -16.8672504f, -5.953125f,
-            -8.2682514f, -5.953125f, -16.8672504f, -0.661377f, -16.8672504f, 11.906374f,
+            -8.2682514f, -5.953125f, -16.8672504f, -0.661376953f, -16.8672504f, 11.906374f,
             -8.2682514f, 11.906374f, -16.8672504f, 17.1978741f
     };
     private static final int ELEMENT_COUNT = 32;

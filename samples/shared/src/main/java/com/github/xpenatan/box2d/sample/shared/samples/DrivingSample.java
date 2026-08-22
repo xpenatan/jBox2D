@@ -10,6 +10,7 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's Joints / Driving sample. */
 public final class DrivingSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
     private final CarAssembly car;
     private float throttle;
     private float hertz = 5.0f;

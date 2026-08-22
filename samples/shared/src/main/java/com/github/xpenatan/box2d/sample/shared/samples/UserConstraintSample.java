@@ -78,8 +78,8 @@ public final class UserConstraintSample extends AbstractBox2DSample {
 
     @Override
     public void draw(Box2DSampleDraw draw) {
-        draw.segment(0, 0, 1, 0, 0xFF0000FF);
-        draw.segment(0, 0, 0, 1, 0x00FF00FF);
+        draw.segment(0, 0, 0.2f, 0, 0xFF0000FF);
+        draw.segment(0, 0, 0, 0.2f, 0x00FF00FF);
         for(int i = 0; i < 2; i++) {
             int color = impulses[i] < 0 ? 0xEE82EEFF : 0xE0FFFFFF;
             draw.segment(anchors[4 * i], anchors[4 * i + 1], anchors[4 * i + 2], anchors[4 * i + 3], color);

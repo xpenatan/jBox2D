@@ -266,6 +266,18 @@ public final class B2DynamicTree extends NativeObject {
         }
     }
 
+    public void ValidateNoEnlarged() {
+        internal_native_ValidateNoEnlarged(native_address);
+    }
+
+    public static void internal_native_ValidateNoEnlarged(long this_addr) {
+        try {
+            FFMHandles.internal_native_ValidateNoEnlarged__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public B2TreeResult Query(B2AABB aabb, long maskBits) {
         long addr = internal_native_Query_addr(native_address, aabb.native_address, maskBits);
         if (addr == 0)
@@ -354,6 +366,8 @@ public final class B2DynamicTree extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_GetByteCount__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2dynamictree_getbytecount", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_Validate__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2dynamictree_validate", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ValidateNoEnlarged__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2dynamictree_validatenoenlarged", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_Query_addr__JJJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2dynamictree_query_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 

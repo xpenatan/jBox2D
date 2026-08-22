@@ -7,8 +7,11 @@
 package gen.c.com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class B2Body extends NativeObject {
+
+    private NativeString NativeString_TEMP_GEN_0;
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
@@ -29,6 +32,10 @@ public final class B2Body extends NativeObject {
     private B2Vec2 B2Vec2_TEMP_GEN_6;
 
     private B2Vec2 B2Vec2_TEMP_GEN_7;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_8;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_9;
 
     private B2MassData B2MassData_TEMP_GEN_0;
 
@@ -107,6 +114,33 @@ public final class B2Body extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_settype")
     public static native void internal_native_SetType(long this_addr, int type);
+
+    public void SetName(String name) {
+        internal_native_SetName(native_address, name);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_setname")
+    public static native void internal_native_SetName(long this_addr, String name);
+
+    public NativeString GetName() {
+        long addr = internal_native_GetName_addr(native_address);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getname_addr")
+    public static native long internal_native_GetName_addr(long this_addr);
+
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getworldid")
+    public static native long internal_native_GetWorldId(long this_addr);
 
     public B2Vec2 GetPosition() {
         long addr = internal_native_GetPosition_addr(native_address);
@@ -247,6 +281,32 @@ public final class B2Body extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_setangularvelocity")
     public static native void internal_native_SetAngularVelocity(long this_addr, float velocity);
 
+    public B2Vec2 GetLocalPointVelocity(B2Vec2 localPoint) {
+        long addr = internal_native_GetLocalPointVelocity_addr(native_address, localPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_6 == null)
+            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_6;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getlocalpointvelocity_addr")
+    public static native long internal_native_GetLocalPointVelocity_addr(long this_addr, long localPoint_addr);
+
+    public B2Vec2 GetWorldPointVelocity(B2Vec2 worldPoint) {
+        long addr = internal_native_GetWorldPointVelocity_addr(native_address, worldPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_7 == null)
+            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_7;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getworldpointvelocity_addr")
+    public static native long internal_native_GetWorldPointVelocity_addr(long this_addr, long worldPoint_addr);
+
     public void ApplyForce(B2Vec2 force, B2Vec2 point, boolean wake) {
         internal_native_ApplyForce(native_address, force.native_address, point.native_address, wake);
     }
@@ -307,10 +367,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetLocalCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_6 == null)
-            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_6;
+        if (B2Vec2_TEMP_GEN_8 == null)
+            B2Vec2_TEMP_GEN_8 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_8.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_8;
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getlocalcenterofmass_addr")
@@ -320,10 +380,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetWorldCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_7 == null)
-            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_7;
+        if (B2Vec2_TEMP_GEN_9 == null)
+            B2Vec2_TEMP_GEN_9 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_9.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_9;
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getworldcenterofmass_addr")
@@ -412,6 +472,25 @@ public final class B2Body extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_setsleepthreshold")
     public static native void internal_native_SetSleepThreshold(long this_addr, float threshold);
 
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getcontactcapacity")
+    public static native int internal_native_GetContactCapacity(long this_addr);
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        long addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_getcontactdata_addr")
+    public static native long internal_native_GetContactData_addr(long this_addr, int capacity);
+
     public boolean HasSupportingContact(float minimumNormalY, int capacity) {
         return internal_native_HasSupportingContact(native_address, minimumNormalY, capacity);
     }
@@ -495,6 +574,20 @@ public final class B2Body extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_setbullet")
     public static native void internal_native_SetBullet(long this_addr, boolean bullet);
+
+    public void EnableContactEvents(boolean enabled) {
+        internal_native_EnableContactEvents(native_address, enabled);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_enablecontactevents")
+    public static native void internal_native_EnableContactEvents(long this_addr, boolean enabled);
+
+    public void EnableHitEvents(boolean enabled) {
+        internal_native_EnableHitEvents(native_address, enabled);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2body_enablehitevents")
+    public static native void internal_native_EnableHitEvents(long this_addr, boolean enabled);
 
     public int GetShapeCount() {
         return internal_native_GetShapeCount(native_address);

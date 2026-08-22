@@ -54,4 +54,18 @@ public final class B2SimplexCache extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2simplexcache_getcount")
     public static native int internal_native_GetCount(long this_addr);
+
+    public int GetIndexA(int index) {
+        return internal_native_GetIndexA(native_address, index);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2simplexcache_getindexa")
+    public static native int internal_native_GetIndexA(long this_addr, int index);
+
+    public int GetIndexB(int index) {
+        return internal_native_GetIndexB(native_address, index);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2simplexcache_getindexb")
+    public static native int internal_native_GetIndexB(long this_addr, int index);
 }

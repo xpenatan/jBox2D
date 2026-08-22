@@ -22,6 +22,8 @@ public final class B2Shape extends NativeObject {
 
     private B2Segment B2Segment_TEMP_GEN_0;
 
+    private B2ChainSegment B2ChainSegment_TEMP_GEN_0;
+
     private B2AABB B2AABB_TEMP_GEN_0;
 
     private B2MassData B2MassData_TEMP_GEN_0;
@@ -102,6 +104,13 @@ public final class B2Shape extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getbodyid")
     public static native long internal_native_GetBodyId(long this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getworldid")
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public boolean IsSensor() {
         return internal_native_IsSensor(native_address);
     }
@@ -150,6 +159,20 @@ public final class B2Shape extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_setrestitution")
     public static native void internal_native_SetRestitution(long this_addr, float restitution);
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getmaterial")
+    public static native int internal_native_GetMaterial(long this_addr);
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_setmaterial")
+    public static native void internal_native_SetMaterial(long this_addr, int material);
 
     public B2SurfaceMaterial GetSurfaceMaterial() {
         long addr = internal_native_GetSurfaceMaterial_addr(native_address);
@@ -327,6 +350,26 @@ public final class B2Shape extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_setsegment")
     public static native void internal_native_SetSegment(long this_addr, long segment_addr);
 
+    public B2ChainSegment GetChainSegment() {
+        long addr = internal_native_GetChainSegment_addr(native_address);
+        if (addr == 0)
+            return B2ChainSegment.NULL;
+        if (B2ChainSegment_TEMP_GEN_0 == null)
+            B2ChainSegment_TEMP_GEN_0 = B2ChainSegment.native_new();
+        B2ChainSegment_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ChainSegment_TEMP_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getchainsegment_addr")
+    public static native long internal_native_GetChainSegment_addr(long this_addr);
+
+    public long GetParentChainId() {
+        return internal_native_GetParentChainId(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getparentchainid")
+    public static native long internal_native_GetParentChainId(long this_addr);
+
     public B2Polygon GetPolygon() {
         long addr = internal_native_GetPolygon_addr(native_address);
         if (addr == 0)
@@ -364,6 +407,25 @@ public final class B2Shape extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getsensoroverlaps_addr")
     public static native long internal_native_GetSensorOverlaps_addr(long this_addr);
+
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getcontactcapacity")
+    public static native int internal_native_GetContactCapacity(long this_addr);
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        long addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2shape_getcontactdata_addr")
+    public static native long internal_native_GetContactData_addr(long this_addr, int capacity);
 
     public B2AABB GetAABB() {
         long addr = internal_native_GetAABB_addr(native_address);

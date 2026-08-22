@@ -12,6 +12,10 @@ public final class B2World extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
+    private B2Profile B2Profile_TEMP_GEN_0;
+
+    private B2Counters B2Counters_TEMP_GEN_0;
+
     private B2RayResult B2RayResult_TEMP_GEN_0;
 
     static public final B2World NULL = B2World.native_new();
@@ -233,6 +237,39 @@ public final class B2World extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_getawakebodycount")
     public static native int internal_native_GetAwakeBodyCount(long this_addr);
+
+    public B2Profile GetProfile() {
+        long addr = internal_native_GetProfile_addr(native_address);
+        if (addr == 0)
+            return B2Profile.NULL;
+        if (B2Profile_TEMP_GEN_0 == null)
+            B2Profile_TEMP_GEN_0 = B2Profile.native_new();
+        B2Profile_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Profile_TEMP_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_getprofile_addr")
+    public static native long internal_native_GetProfile_addr(long this_addr);
+
+    public B2Counters GetCounters() {
+        long addr = internal_native_GetCounters_addr(native_address);
+        if (addr == 0)
+            return B2Counters.NULL;
+        if (B2Counters_TEMP_GEN_0 == null)
+            B2Counters_TEMP_GEN_0 = B2Counters.native_new();
+        B2Counters_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Counters_TEMP_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_getcounters_addr")
+    public static native long internal_native_GetCounters_addr(long this_addr);
+
+    public void DumpMemoryStats() {
+        internal_native_DumpMemoryStats(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_dumpmemorystats")
+    public static native void internal_native_DumpMemoryStats(long this_addr);
 
     public B2Body CreateBody(B2BodyDef def) {
         long addr = internal_native_CreateBody_addr(native_address, def.native_address);

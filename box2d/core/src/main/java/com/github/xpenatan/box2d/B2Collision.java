@@ -26,7 +26,87 @@ public final class B2Collision extends NativeObject {
         return new B2Collision((byte) 0, (char) 0);
     }
 
+    public static boolean IsValidRay(B2Vec2 origin, B2Vec2 translation, float maxFraction) {
+        return false;
+    }
+
+    public static B2Polygon MakeOffsetPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation) {
+        return null;
+    }
+
+    public static B2Polygon MakeOffsetRoundedPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation, float radius) {
+        return null;
+    }
+
+    public static B2ShapeProxy MakeOffsetProxy(B2ShapeProxy proxy, B2Vec2 position, B2Rot rotation) {
+        return null;
+    }
+
+    public static B2AABB ComputeCircleAABB(B2Circle circle, B2Transform transform) {
+        return null;
+    }
+
+    public static B2AABB ComputeCapsuleAABB(B2Capsule capsule, B2Transform transform) {
+        return null;
+    }
+
+    public static B2AABB ComputePolygonAABB(B2Polygon polygon, B2Transform transform) {
+        return null;
+    }
+
+    public static B2AABB ComputeSegmentAABB(B2Segment segment, B2Transform transform) {
+        return null;
+    }
+
+    public static B2MassData ComputeCircleMass(B2Circle circle, float density) {
+        return null;
+    }
+
+    public static B2MassData ComputeCapsuleMass(B2Capsule capsule, float density) {
+        return null;
+    }
+
+    public static boolean PointInCircle(B2Vec2 point, B2Circle circle) {
+        return false;
+    }
+
+    public static boolean PointInCapsule(B2Vec2 point, B2Capsule capsule) {
+        return false;
+    }
+
+    public static boolean PointInPolygon(B2Vec2 point, B2Polygon polygon) {
+        return false;
+    }
+
+    public static B2SegmentDistanceResult SegmentDistance(B2Vec2 p1, B2Vec2 q1, B2Vec2 p2, B2Vec2 q2) {
+        return null;
+    }
+
+    public static B2CastResult ShapeCastCircle(B2ShapeCastInput input, B2Circle circle) {
+        return null;
+    }
+
+    public static B2CastResult ShapeCastCapsule(B2ShapeCastInput input, B2Capsule capsule) {
+        return null;
+    }
+
+    public static B2CastResult ShapeCastSegment(B2ShapeCastInput input, B2Segment segment) {
+        return null;
+    }
+
+    public static B2CastResult ShapeCastPolygon(B2ShapeCastInput input, B2Polygon polygon) {
+        return null;
+    }
+
+    public static B2Polygon TransformPolygon(B2Transform transform, B2Polygon polygon) {
+        return null;
+    }
+
     public static B2DistanceOutput ShapeDistance(B2DistanceInput input, B2SimplexCache cache) {
+        return null;
+    }
+
+    public static B2ShapeDistanceResult ShapeDistanceWithSimplexes(B2DistanceInput input, B2SimplexCache cache, int simplexCapacity) {
         return null;
     }
 

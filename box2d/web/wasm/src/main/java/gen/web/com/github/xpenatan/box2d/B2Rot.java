@@ -96,6 +96,13 @@ public final class B2Rot extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Rot);jsObj.SetIdentity();")
     public static native void internal_native_SetIdentity(int this_addr);
 
+    public boolean IsValid() {
+        return internal_native_IsValid(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Rot);var returnedJSObj = jsObj.IsValid();return returnedJSObj;")
+    public static native boolean internal_native_IsValid(int this_addr);
+
     public void PreMultiply(B2Rot rotation) {
         internal_native_PreMultiply(native_address, rotation.native_address);
     }

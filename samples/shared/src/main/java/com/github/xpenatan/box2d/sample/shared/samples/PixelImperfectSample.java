@@ -15,6 +15,6 @@ public final class PixelImperfectSample extends AbstractBox2DSample {
         ball=createDynamicBody(200/ppm,275/ppm,0); ball.SetGravityScale(0); ball.SetFixedRotation(true);
         addRoundedBoxShape(ball,4/ppm,4/ppm,.9f/ppm,1,0,0,0); setLinearVelocity(ball,0,-5);
     }
-    @Override protected void afterStep(float dt){B2Vec2 p=ball.GetPosition(),v=ball.GetLinearVelocity();px=p.GetX();vy=v.GetY();release(v,p);}
+    @Override protected void beforeStep(float dt){B2Vec2 p=ball.GetPosition(),v=ball.GetLinearVelocity();px=p.GetX();vy=v.GetY();release(v,p);}
     @Override public List<Box2DSampleControl> controls(){return Collections.singletonList(Box2DSampleControl.dynamicText(()->String.format("p.x = %.9f, v.y = %.9f",px,vy)));}
 }

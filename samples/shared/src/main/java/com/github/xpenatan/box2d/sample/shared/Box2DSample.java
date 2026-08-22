@@ -39,6 +39,25 @@ public interface Box2DSample {
         return 0.0f;
     }
 
+    /** Initial debug-draw preference set by the matching C sample on selection. */
+    default boolean defaultDrawJoints() {
+        return true;
+    }
+
+    /** True when the C sample writes its joint-draw preference outside the new-selection guard. */
+    default boolean forceDefaultDrawJointsOnRestart() {
+        return false;
+    }
+
+    /** Enables Box2D's camera-bounded debug draw for very large scenes. */
+    default boolean useCameraBounds() {
+        return false;
+    }
+
+    /** Applies constructor-driven testbed settings, preserving the C sample's restart behavior. */
+    default void initializeSettings(Box2DSampleSettings settings, boolean selectionChange) {
+    }
+
     default List<Box2DSampleControl> controls() {
         return Collections.emptyList();
     }

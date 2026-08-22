@@ -17,4 +17,8 @@ final public class JNI_B2SimplexCache {
     public static native void internal_native_Clear(long this_addr);
 
     public static native int internal_native_GetCount(long this_addr);
+
+    public static native int internal_native_GetIndexA(long this_addr, int index);
+
+    public static native int internal_native_GetIndexB(long this_addr, int index);
 }

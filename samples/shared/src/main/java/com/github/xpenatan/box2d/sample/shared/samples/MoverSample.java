@@ -21,12 +21,13 @@ import com.github.xpenatan.box2d.B2WorldCastResult;
 import com.github.xpenatan.box2d.B2WorldOverlapResult;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleControl;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleDraw;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 /** Java port of Box2D 3.1.1's Character / Mover sample. */
 public final class MoverSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean forceDefaultDrawJointsOnRestart() { return true; }
     private static final long STATIC_BIT = 0x0001L;
     private static final long MOVER_BIT = 0x0002L;
     private static final long DYNAMIC_BIT = 0x0004L;
@@ -103,14 +104,14 @@ public final class MoverSample extends AbstractBox2DSample {
     private boolean pogoHit;
     private float kickX;
     private float kickY;
-    private float kickTimer;
+    private boolean drawKick;
 
     public MoverSample() {
         B2Body groundOne = createStaticBody(0.0f, 0.0f, 0.0f);
-        addChain(groundOne, parsePath(TERRAIN_ONE, -50.0f, -200.0f, 0.2f), true, 0.6f);
+        addChain(groundOne, SampleSvgPath.parse(TERRAIN_ONE, -50.0f, -200.0f, 0.2f), true, 0.6f);
 
         B2Body groundTwo = createStaticBody(98.0f, 0.0f, 0.0f);
-        addChain(groundTwo, parsePath(TERRAIN_TWO, 0.0f, -200.0f, 0.2f), true, 0.6f);
+        addChain(groundTwo, SampleSvgPath.parse(TERRAIN_TWO, 0.0f, -200.0f, 0.2f), true, 0.6f);
 
         createBridge(groundOne, groundTwo);
         createFriendlyMover();
@@ -205,7 +206,6 @@ public final class MoverSample extends AbstractBox2DSample {
         B2Transform target = new B2Transform(position, rotation);
         elevator.SetTargetTransform(target, deltaSeconds);
         time += deltaSeconds;
-        kickTimer = Math.max(0.0f, kickTimer - deltaSeconds);
         release(target, rotation, position);
     }
 
@@ -405,7 +405,7 @@ public final class MoverSample extends AbstractBox2DSample {
     private void kick() {
         kickX = moverX;
         kickY = moverY - CAPSULE_HALF_LENGTH - 3.0f * CAPSULE_RADIUS;
-        kickTimer = 0.12f;
+        drawKick = true;
         B2ShapeProxy proxy = new B2ShapeProxy();
         B2Vec2 center = new B2Vec2(kickX, kickY);
         proxy.AddPoint(center);
@@ -444,9 +444,7 @@ public final class MoverSample extends AbstractBox2DSample {
         int moverColor = onGround ? 0xFFA500FF : 0x7FFFD4FF;
         float lowerY = moverY - CAPSULE_HALF_LENGTH;
         float upperY = moverY + CAPSULE_HALF_LENGTH;
-        draw.segment(moverX, lowerY, moverX, upperY, moverColor);
-        draw.circle(moverX, lowerY, CAPSULE_RADIUS, moverColor);
-        draw.circle(moverX, upperY, CAPSULE_RADIUS, moverColor);
+        draw.solidCapsule(moverX, lowerY, moverX, upperY, CAPSULE_RADIUS, moverColor);
         draw.segment(moverX, moverY, moverX + velocityX, moverY + velocityY, 0x800080FF);
 
         int pogoColor = pogoHit ? 0xDDA0DDFF : 0x808080FF;
@@ -469,7 +467,10 @@ public final class MoverSample extends AbstractBox2DSample {
             draw.point(x, y, 5.0f, 0xFFFF00FF);
             draw.segment(x, y, x + 0.1f * planeNormalX[i], y + 0.1f * planeNormalY[i], 0xFFFF00FF);
         }
-        if(kickTimer > 0.0f) draw.circle(kickX, kickY, 0.5f, 0xDAA520FF);
+        if(drawKick) {
+            draw.circle(kickX, kickY, 0.5f, 0xDAA520FF);
+            drawKick = false;
+        }
 
         draw.screenText(8.0f, 20.0f, String.format("position %.2f %.2f", moverX, moverY), 0xFFFFFFFF);
         draw.screenText(8.0f, 38.0f, String.format("velocity %.2f %.2f", velocityX, velocityY), 0xFFFFFFFF);
@@ -516,77 +517,4 @@ public final class MoverSample extends AbstractBox2DSample {
         return (float)Math.sqrt(x * x + y * y);
     }
 
-    /** Matches the official testbed's straight-line SVG path parser. */
-    private static float[] parsePath(String path, float offsetX, float offsetY, float scale) {
-        ArrayList<Float> points = new ArrayList<Float>(128);
-        int[] cursor = {0};
-        char command = 0;
-        float currentX = 0.0f;
-        float currentY = 0.0f;
-        while(true) {
-            skipSeparators(path, cursor);
-            if(cursor[0] >= path.length()) break;
-            char c = path.charAt(cursor[0]);
-            if(isCommand(c)) {
-                command = c;
-                cursor[0]++;
-                if(command == 'z' || command == 'Z') break;
-                continue;
-            }
-
-            float first = readNumber(path, cursor);
-            if(command == 'M' || command == 'L' || command == 'm' || command == 'l') {
-                float second = readNumber(path, cursor);
-                if(command == 'M' || command == 'L') {
-                    currentX = first;
-                    currentY = second;
-                }
-                else {
-                    currentX += first;
-                    currentY += second;
-                }
-            }
-            else if(command == 'H') currentX = first;
-            else if(command == 'h') currentX += first;
-            else if(command == 'V') currentY = first;
-            else if(command == 'v') currentY += first;
-            else throw new IllegalArgumentException("Unsupported SVG path command: " + command);
-
-            points.add(scale * (currentX + offsetX));
-            points.add(-scale * (currentY + offsetY));
-        }
-
-        float[] result = new float[points.size()];
-        for(int i = 0; i < result.length; i++) result[i] = points.get(i);
-        return result;
-    }
-
-    private static boolean isCommand(char c) {
-        return c == 'M' || c == 'L' || c == 'H' || c == 'V' || c == 'm' || c == 'l'
-                || c == 'h' || c == 'v' || c == 'z' || c == 'Z';
-    }
-
-    private static void skipSeparators(String value, int[] cursor) {
-        while(cursor[0] < value.length()) {
-            char c = value.charAt(cursor[0]);
-            if(Character.isWhitespace(c) || c == ',') cursor[0]++;
-            else break;
-        }
-    }
-
-    private static float readNumber(String value, int[] cursor) {
-        skipSeparators(value, cursor);
-        int start = cursor[0];
-        while(cursor[0] < value.length()) {
-            char c = value.charAt(cursor[0]);
-            if((c >= '0' && c <= '9') || c == '.' || c == 'e' || c == 'E'
-                    || ((c == '-' || c == '+') && (cursor[0] == start
-                    || value.charAt(cursor[0] - 1) == 'e' || value.charAt(cursor[0] - 1) == 'E'))) {
-                cursor[0]++;
-            }
-            else break;
-        }
-        if(start == cursor[0]) throw new IllegalArgumentException("Expected SVG number at " + start);
-        return Float.parseFloat(value.substring(start, cursor[0]));
-    }
 }

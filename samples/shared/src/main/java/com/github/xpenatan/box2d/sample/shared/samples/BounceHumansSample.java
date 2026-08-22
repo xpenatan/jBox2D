@@ -27,7 +27,7 @@ public final class BounceHumansSample extends AbstractBox2DSample {
 
     @Override protected void beforeStep(float deltaSeconds) {
         if(humans.size() < 5 && countdown <= 0) {
-            humans.add(new HumanRagdoll(this, 0, 5, 1, 0, 1, .1f));
+            humans.add(new HumanRagdoll(this, 0, 5, 1, 0, 1, .1f, 1, true));
             countdown = 2;
         }
         B2Rot halfTimeRotation = new B2Rot(0.5f * time);

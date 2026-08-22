@@ -20,10 +20,13 @@ public final class ModifyGeometrySample extends AbstractBox2DSample {
     private float scale = 1.0f;
 
     public ModifyGeometrySample() {
-        addStaticBox(0.0f, -1.0f, 10.0f, 1.0f, 0.0f);
+        B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
+        B2Shape groundShape = addOffsetBoxShape(
+                ground, 10.0f, 1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.6f, 0.0f, 0.0f);
+        discardHandle(groundShape);
         addDynamicBox(0.0f, 4.0f, 1.0f, 1.0f);
         body = createKinematicBody(0.0f, 1.0f, 0.0f);
-        shape = addCircleShape(body, 0.0f, 0.0f, 0.5f, 0.0f, 0.6f, 0.0f, 0.0f);
+        shape = addCircleShape(body, 0.0f, 0.0f, 0.5f, 1.0f, 0.6f, 0.0f, 0.0f);
     }
 
     private void updateShape() {

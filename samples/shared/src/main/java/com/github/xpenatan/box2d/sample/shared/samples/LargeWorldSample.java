@@ -12,6 +12,8 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's World / Large World sample, including native debug/release scales. */
 public final class LargeWorldSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean useCameraBounds() { return true; }
     public static final int CYCLE_COUNT = BenchmarkSampleSupport.DEBUG_SIZE ? 10 : 600;
     public static final float PERIOD = 40.0f;
     public static final float X_START = -0.5f * CYCLE_COUNT * PERIOD;
@@ -37,22 +39,29 @@ public final class LargeWorldSample extends AbstractBox2DSample {
             float xBase = (0.5f + cycleIndex) * PERIOD + X_START;
             int remainder = cycleIndex % 3;
             if(remainder == 0) {
+                float x = xBase - 3.0f;
                 for(int i = 0; i < 10; i++) {
-                    float x = xBase - 3.0f + 0.6f * i;
+                    float y = 10.0f;
                     for(int j = 0; j < 5; j++) {
-                        addDynamicBox(x, 10.0f + 0.5f * j, 0.3f, 0.2f);
+                        addDynamicBox(x, y, 0.3f, 0.2f);
+                        y += 0.5f;
                     }
+                    x += 0.6f;
                 }
             }
             else if(remainder == 1) {
+                float x = xBase - 2.0f;
                 for(int i = 0; i < 5; i++) {
-                    new HumanRagdoll(this, xBase - 2.0f + i, 10.0f, 1.5f,
+                    new HumanRagdoll(this, x, 10.0f, 1.5f,
                             0.05f, 0.0f, 0.0f, ++humanIndex, false);
+                    x += 1.0f;
                 }
             }
             else {
+                float x = xBase - 4.0f;
                 for(int i = 0; i < 5; i++) {
-                    new DonutAssembly(this, xBase - 4.0f + 2.0f * i, 12.0f, 0.75f, 0, false);
+                    new DonutAssembly(this, x, 12.0f, 0.75f, 0, false);
+                    x += 2.0f;
                 }
             }
         }
@@ -61,7 +70,7 @@ public final class LargeWorldSample extends AbstractBox2DSample {
     }
 
     private void createTerrain() {
-        float omega = 2.0f * PI / PERIOD;
+        float omega = (float)(2.0 * PI / PERIOD);
         int gridCount = (int)(CYCLE_COUNT * PERIOD);
         B2ShapeDef shapeDef = new B2ShapeDef();
         shapeDef.SetInvokeContactCreation(false);
@@ -77,7 +86,8 @@ public final class LargeWorldSample extends AbstractBox2DSample {
                 xShape = 0.0f;
             }
 
-            int yCount = Math.round(4.0f * (float)Math.cos(omega * xBody)) + 12;
+            float height = 4.0f * (float)Math.cos(omega * xBody);
+            int yCount = (int)(height >= 0.0f ? Math.floor(height + 0.5f) : Math.ceil(height - 0.5f)) + 12;
             float y = 0.0f;
             for(int j = 0; j < yCount; j++) {
                 center.Set(xShape, y);

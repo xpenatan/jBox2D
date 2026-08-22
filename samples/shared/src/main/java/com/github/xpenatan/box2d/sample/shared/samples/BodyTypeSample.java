@@ -98,7 +98,10 @@ public final class BodyTypeSample extends AbstractBox2DSample {
         for(B2Body body : switchable) {
             if(value) body.Enable(); else body.Disable();
         }
-        if(value && type == B2.KinematicBody()) setLinearVelocity(platform, -speed, 0.0f);
+        if(value && type == B2.KinematicBody()) {
+            setLinearVelocity(platform, -speed, 0.0f);
+            platform.SetAngularVelocity(0.0f);
+        }
     }
 
     @Override

@@ -32,6 +32,8 @@ public final class ArchSample extends AbstractBox2DSample {
             B2Body right = createDynamicBody(0.0f, 0.0f, 0.0f);
             addPolygonShape(right, quad(INNER[i], OUTER[i], OUTER[i + 1], INNER[i + 1], false),
                     0.0f, 1.0f, 0.6f, 0.0f, 0.0f);
+        }
+        for(int i = 0; i < 8; i++) {
             B2Body left = createDynamicBody(0.0f, 0.0f, 0.0f);
             addPolygonShape(left, quad(OUTER[i], INNER[i], INNER[i + 1], OUTER[i + 1], true),
                     0.0f, 1.0f, 0.6f, 0.0f, 0.0f);

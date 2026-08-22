@@ -16,6 +16,14 @@ public final class B2Joint extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_2;
 
+    private B2ConstraintTuning B2ConstraintTuning_TEMP_GEN_0;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_3;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_4;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_5;
+
     static public final B2Joint NULL = B2Joint.native_new();
 
     public B2Joint() {
@@ -97,6 +105,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_getbodyidb")
     public static native long internal_native_GetBodyIdB(long this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_getworldid")
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public B2Vec2 GetLocalAnchorA() {
         long addr = internal_native_GetLocalAnchorA_addr(native_address);
         if (addr == 0)
@@ -137,6 +152,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_setlocalanchorb")
     public static native void internal_native_SetLocalAnchorB(long this_addr, long anchor_addr);
 
+    public B2Vec2 GetLocalAxisA() {
+        long addr = internal_native_GetLocalAxisA_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_2 == null)
+            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_2;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_getlocalaxisa_addr")
+    public static native long internal_native_GetLocalAxisA_addr(long this_addr);
+
+    public void SetLocalAxisA(B2Vec2 axis) {
+        internal_native_SetLocalAxisA(native_address, axis.native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_setlocalaxisa")
+    public static native void internal_native_SetLocalAxisA(long this_addr, long axis_addr);
+
     public float GetReferenceAngle() {
         return internal_native_GetReferenceAngle(native_address);
     }
@@ -150,6 +185,19 @@ public final class B2Joint extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_setreferenceangle")
     public static native void internal_native_SetReferenceAngle(long this_addr, float angle);
+
+    public B2ConstraintTuning GetConstraintTuning() {
+        long addr = internal_native_GetConstraintTuning_addr(native_address);
+        if (addr == 0)
+            return B2ConstraintTuning.NULL;
+        if (B2ConstraintTuning_TEMP_GEN_0 == null)
+            B2ConstraintTuning_TEMP_GEN_0 = B2ConstraintTuning.native_new();
+        B2ConstraintTuning_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ConstraintTuning_TEMP_GEN_0;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_getconstrainttuning_addr")
+    public static native long internal_native_GetConstraintTuning_addr(long this_addr);
 
     public void SetConstraintTuning(float hertz, float dampingRatio) {
         internal_native_SetConstraintTuning(native_address, hertz, dampingRatio);
@@ -183,10 +231,10 @@ public final class B2Joint extends NativeObject {
         long addr = internal_native_GetConstraintForce_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_2 == null)
-            B2Vec2_TEMP_GEN_2 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_2.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_2;
+        if (B2Vec2_TEMP_GEN_3 == null)
+            B2Vec2_TEMP_GEN_3 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_3.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_3;
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_getconstraintforce_addr")
@@ -227,12 +275,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetlength")
     public static native float internal_native_DistanceGetLength(long this_addr);
 
+    public float DistanceGetCurrentLength() {
+        return internal_native_DistanceGetCurrentLength(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetcurrentlength")
+    public static native float internal_native_DistanceGetCurrentLength(long this_addr);
+
     public void DistanceEnableSpring(boolean enabled) {
         internal_native_DistanceEnableSpring(native_address, enabled);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceenablespring")
     public static native void internal_native_DistanceEnableSpring(long this_addr, boolean enabled);
+
+    public boolean DistanceIsSpringEnabled() {
+        return internal_native_DistanceIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceisspringenabled")
+    public static native boolean internal_native_DistanceIsSpringEnabled(long this_addr);
 
     public void DistanceSetSpringHertz(float hertz) {
         internal_native_DistanceSetSpringHertz(native_address, hertz);
@@ -241,12 +303,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancesetspringhertz")
     public static native void internal_native_DistanceSetSpringHertz(long this_addr, float hertz);
 
+    public float DistanceGetSpringHertz() {
+        return internal_native_DistanceGetSpringHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetspringhertz")
+    public static native float internal_native_DistanceGetSpringHertz(long this_addr);
+
     public void DistanceSetSpringDampingRatio(float ratio) {
         internal_native_DistanceSetSpringDampingRatio(native_address, ratio);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancesetspringdampingratio")
     public static native void internal_native_DistanceSetSpringDampingRatio(long this_addr, float ratio);
+
+    public float DistanceGetSpringDampingRatio() {
+        return internal_native_DistanceGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetspringdampingratio")
+    public static native float internal_native_DistanceGetSpringDampingRatio(long this_addr);
 
     public void DistanceEnableLimit(boolean enabled) {
         internal_native_DistanceEnableLimit(native_address, enabled);
@@ -255,12 +331,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceenablelimit")
     public static native void internal_native_DistanceEnableLimit(long this_addr, boolean enabled);
 
+    public boolean DistanceIsLimitEnabled() {
+        return internal_native_DistanceIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceislimitenabled")
+    public static native boolean internal_native_DistanceIsLimitEnabled(long this_addr);
+
     public void DistanceSetLengthRange(float minLength, float maxLength) {
         internal_native_DistanceSetLengthRange(native_address, minLength, maxLength);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancesetlengthrange")
     public static native void internal_native_DistanceSetLengthRange(long this_addr, float minLength, float maxLength);
+
+    public float DistanceGetMinLength() {
+        return internal_native_DistanceGetMinLength(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetminlength")
+    public static native float internal_native_DistanceGetMinLength(long this_addr);
+
+    public float DistanceGetMaxLength() {
+        return internal_native_DistanceGetMaxLength(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetmaxlength")
+    public static native float internal_native_DistanceGetMaxLength(long this_addr);
 
     public void DistanceEnableMotor(boolean enabled) {
         internal_native_DistanceEnableMotor(native_address, enabled);
@@ -269,12 +366,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceenablemotor")
     public static native void internal_native_DistanceEnableMotor(long this_addr, boolean enabled);
 
+    public boolean DistanceIsMotorEnabled() {
+        return internal_native_DistanceIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distanceismotorenabled")
+    public static native boolean internal_native_DistanceIsMotorEnabled(long this_addr);
+
     public void DistanceSetMotorSpeed(float speed) {
         internal_native_DistanceSetMotorSpeed(native_address, speed);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancesetmotorspeed")
     public static native void internal_native_DistanceSetMotorSpeed(long this_addr, float speed);
+
+    public float DistanceGetMotorSpeed() {
+        return internal_native_DistanceGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetmotorspeed")
+    public static native float internal_native_DistanceGetMotorSpeed(long this_addr);
 
     public void DistanceSetMaxMotorForce(float force) {
         internal_native_DistanceSetMaxMotorForce(native_address, force);
@@ -283,12 +394,39 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancesetmaxmotorforce")
     public static native void internal_native_DistanceSetMaxMotorForce(long this_addr, float force);
 
+    public float DistanceGetMaxMotorForce() {
+        return internal_native_DistanceGetMaxMotorForce(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetmaxmotorforce")
+    public static native float internal_native_DistanceGetMaxMotorForce(long this_addr);
+
+    public float DistanceGetMotorForce() {
+        return internal_native_DistanceGetMotorForce(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_distancegetmotorforce")
+    public static native float internal_native_DistanceGetMotorForce(long this_addr);
+
     public void MotorSetLinearOffset(B2Vec2 offset) {
         internal_native_MotorSetLinearOffset(native_address, offset.native_address);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorsetlinearoffset")
     public static native void internal_native_MotorSetLinearOffset(long this_addr, long offset_addr);
+
+    public B2Vec2 MotorGetLinearOffset() {
+        long addr = internal_native_MotorGetLinearOffset_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_4 == null)
+            B2Vec2_TEMP_GEN_4 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_4.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_4;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorgetlinearoffset_addr")
+    public static native long internal_native_MotorGetLinearOffset_addr(long this_addr);
 
     public void MotorSetAngularOffset(float offset) {
         internal_native_MotorSetAngularOffset(native_address, offset);
@@ -297,12 +435,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorsetangularoffset")
     public static native void internal_native_MotorSetAngularOffset(long this_addr, float offset);
 
+    public float MotorGetAngularOffset() {
+        return internal_native_MotorGetAngularOffset(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorgetangularoffset")
+    public static native float internal_native_MotorGetAngularOffset(long this_addr);
+
     public void MotorSetMaxForce(float force) {
         internal_native_MotorSetMaxForce(native_address, force);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorsetmaxforce")
     public static native void internal_native_MotorSetMaxForce(long this_addr, float force);
+
+    public float MotorGetMaxForce() {
+        return internal_native_MotorGetMaxForce(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorgetmaxforce")
+    public static native float internal_native_MotorGetMaxForce(long this_addr);
 
     public void MotorSetMaxTorque(float torque) {
         internal_native_MotorSetMaxTorque(native_address, torque);
@@ -311,12 +463,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorsetmaxtorque")
     public static native void internal_native_MotorSetMaxTorque(long this_addr, float torque);
 
+    public float MotorGetMaxTorque() {
+        return internal_native_MotorGetMaxTorque(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorgetmaxtorque")
+    public static native float internal_native_MotorGetMaxTorque(long this_addr);
+
     public void MotorSetCorrectionFactor(float factor) {
         internal_native_MotorSetCorrectionFactor(native_address, factor);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorsetcorrectionfactor")
     public static native void internal_native_MotorSetCorrectionFactor(long this_addr, float factor);
+
+    public float MotorGetCorrectionFactor() {
+        return internal_native_MotorGetCorrectionFactor(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_motorgetcorrectionfactor")
+    public static native float internal_native_MotorGetCorrectionFactor(long this_addr);
 
     public void MouseSetTarget(B2Vec2 target) {
         internal_native_MouseSetTarget(native_address, target.native_address);
@@ -325,12 +491,32 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousesettarget")
     public static native void internal_native_MouseSetTarget(long this_addr, long target_addr);
 
+    public B2Vec2 MouseGetTarget() {
+        long addr = internal_native_MouseGetTarget_addr(native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_5 == null)
+            B2Vec2_TEMP_GEN_5 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_5.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_5;
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousegettarget_addr")
+    public static native long internal_native_MouseGetTarget_addr(long this_addr);
+
     public void MouseSetSpringHertz(float hertz) {
         internal_native_MouseSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousesetspringhertz")
     public static native void internal_native_MouseSetSpringHertz(long this_addr, float hertz);
+
+    public float MouseGetSpringHertz() {
+        return internal_native_MouseGetSpringHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousegetspringhertz")
+    public static native float internal_native_MouseGetSpringHertz(long this_addr);
 
     public void MouseSetSpringDampingRatio(float ratio) {
         internal_native_MouseSetSpringDampingRatio(native_address, ratio);
@@ -339,12 +525,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousesetspringdampingratio")
     public static native void internal_native_MouseSetSpringDampingRatio(long this_addr, float ratio);
 
+    public float MouseGetSpringDampingRatio() {
+        return internal_native_MouseGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousegetspringdampingratio")
+    public static native float internal_native_MouseGetSpringDampingRatio(long this_addr);
+
     public void MouseSetMaxForce(float force) {
         internal_native_MouseSetMaxForce(native_address, force);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousesetmaxforce")
     public static native void internal_native_MouseSetMaxForce(long this_addr, float force);
+
+    public float MouseGetMaxForce() {
+        return internal_native_MouseGetMaxForce(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_mousegetmaxforce")
+    public static native float internal_native_MouseGetMaxForce(long this_addr);
 
     public void PrismaticEnableSpring(boolean enabled) {
         internal_native_PrismaticEnableSpring(native_address, enabled);
@@ -353,12 +553,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticenablespring")
     public static native void internal_native_PrismaticEnableSpring(long this_addr, boolean enabled);
 
+    public boolean PrismaticIsSpringEnabled() {
+        return internal_native_PrismaticIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticisspringenabled")
+    public static native boolean internal_native_PrismaticIsSpringEnabled(long this_addr);
+
     public void PrismaticSetSpringHertz(float hertz) {
         internal_native_PrismaticSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsetspringhertz")
     public static native void internal_native_PrismaticSetSpringHertz(long this_addr, float hertz);
+
+    public float PrismaticGetSpringHertz() {
+        return internal_native_PrismaticGetSpringHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetspringhertz")
+    public static native float internal_native_PrismaticGetSpringHertz(long this_addr);
 
     public void PrismaticSetSpringDampingRatio(float ratio) {
         internal_native_PrismaticSetSpringDampingRatio(native_address, ratio);
@@ -367,12 +581,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsetspringdampingratio")
     public static native void internal_native_PrismaticSetSpringDampingRatio(long this_addr, float ratio);
 
+    public float PrismaticGetSpringDampingRatio() {
+        return internal_native_PrismaticGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetspringdampingratio")
+    public static native float internal_native_PrismaticGetSpringDampingRatio(long this_addr);
+
     public void PrismaticSetTargetTranslation(float translation) {
         internal_native_PrismaticSetTargetTranslation(native_address, translation);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsettargettranslation")
     public static native void internal_native_PrismaticSetTargetTranslation(long this_addr, float translation);
+
+    public float PrismaticGetTargetTranslation() {
+        return internal_native_PrismaticGetTargetTranslation(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgettargettranslation")
+    public static native float internal_native_PrismaticGetTargetTranslation(long this_addr);
 
     public void PrismaticEnableLimit(boolean enabled) {
         internal_native_PrismaticEnableLimit(native_address, enabled);
@@ -381,12 +609,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticenablelimit")
     public static native void internal_native_PrismaticEnableLimit(long this_addr, boolean enabled);
 
+    public boolean PrismaticIsLimitEnabled() {
+        return internal_native_PrismaticIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticislimitenabled")
+    public static native boolean internal_native_PrismaticIsLimitEnabled(long this_addr);
+
     public void PrismaticSetLimits(float lower, float upper) {
         internal_native_PrismaticSetLimits(native_address, lower, upper);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsetlimits")
     public static native void internal_native_PrismaticSetLimits(long this_addr, float lower, float upper);
+
+    public float PrismaticGetLowerLimit() {
+        return internal_native_PrismaticGetLowerLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetlowerlimit")
+    public static native float internal_native_PrismaticGetLowerLimit(long this_addr);
+
+    public float PrismaticGetUpperLimit() {
+        return internal_native_PrismaticGetUpperLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetupperlimit")
+    public static native float internal_native_PrismaticGetUpperLimit(long this_addr);
 
     public void PrismaticEnableMotor(boolean enabled) {
         internal_native_PrismaticEnableMotor(native_address, enabled);
@@ -395,6 +644,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticenablemotor")
     public static native void internal_native_PrismaticEnableMotor(long this_addr, boolean enabled);
 
+    public boolean PrismaticIsMotorEnabled() {
+        return internal_native_PrismaticIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticismotorenabled")
+    public static native boolean internal_native_PrismaticIsMotorEnabled(long this_addr);
+
     public void PrismaticSetMotorSpeed(float speed) {
         internal_native_PrismaticSetMotorSpeed(native_address, speed);
     }
@@ -402,12 +658,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsetmotorspeed")
     public static native void internal_native_PrismaticSetMotorSpeed(long this_addr, float speed);
 
+    public float PrismaticGetMotorSpeed() {
+        return internal_native_PrismaticGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetmotorspeed")
+    public static native float internal_native_PrismaticGetMotorSpeed(long this_addr);
+
     public void PrismaticSetMaxMotorForce(float force) {
         internal_native_PrismaticSetMaxMotorForce(native_address, force);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticsetmaxmotorforce")
     public static native void internal_native_PrismaticSetMaxMotorForce(long this_addr, float force);
+
+    public float PrismaticGetMaxMotorForce() {
+        return internal_native_PrismaticGetMaxMotorForce(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_prismaticgetmaxmotorforce")
+    public static native float internal_native_PrismaticGetMaxMotorForce(long this_addr);
 
     public float PrismaticGetMotorForce() {
         return internal_native_PrismaticGetMotorForce(native_address);
@@ -437,12 +707,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteenablespring")
     public static native void internal_native_RevoluteEnableSpring(long this_addr, boolean enabled);
 
+    public boolean RevoluteIsSpringEnabled() {
+        return internal_native_RevoluteIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteisspringenabled")
+    public static native boolean internal_native_RevoluteIsSpringEnabled(long this_addr);
+
     public void RevoluteSetSpringHertz(float hertz) {
         internal_native_RevoluteSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesetspringhertz")
     public static native void internal_native_RevoluteSetSpringHertz(long this_addr, float hertz);
+
+    public float RevoluteGetSpringHertz() {
+        return internal_native_RevoluteGetSpringHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetspringhertz")
+    public static native float internal_native_RevoluteGetSpringHertz(long this_addr);
 
     public void RevoluteSetSpringDampingRatio(float ratio) {
         internal_native_RevoluteSetSpringDampingRatio(native_address, ratio);
@@ -451,12 +735,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesetspringdampingratio")
     public static native void internal_native_RevoluteSetSpringDampingRatio(long this_addr, float ratio);
 
+    public float RevoluteGetSpringDampingRatio() {
+        return internal_native_RevoluteGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetspringdampingratio")
+    public static native float internal_native_RevoluteGetSpringDampingRatio(long this_addr);
+
     public void RevoluteSetTargetAngle(float angle) {
         internal_native_RevoluteSetTargetAngle(native_address, angle);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesettargetangle")
     public static native void internal_native_RevoluteSetTargetAngle(long this_addr, float angle);
+
+    public float RevoluteGetTargetAngle() {
+        return internal_native_RevoluteGetTargetAngle(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegettargetangle")
+    public static native float internal_native_RevoluteGetTargetAngle(long this_addr);
 
     public void RevoluteEnableLimit(boolean enabled) {
         internal_native_RevoluteEnableLimit(native_address, enabled);
@@ -465,12 +763,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteenablelimit")
     public static native void internal_native_RevoluteEnableLimit(long this_addr, boolean enabled);
 
+    public boolean RevoluteIsLimitEnabled() {
+        return internal_native_RevoluteIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteislimitenabled")
+    public static native boolean internal_native_RevoluteIsLimitEnabled(long this_addr);
+
     public void RevoluteSetLimits(float lower, float upper) {
         internal_native_RevoluteSetLimits(native_address, lower, upper);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesetlimits")
     public static native void internal_native_RevoluteSetLimits(long this_addr, float lower, float upper);
+
+    public float RevoluteGetLowerLimit() {
+        return internal_native_RevoluteGetLowerLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetlowerlimit")
+    public static native float internal_native_RevoluteGetLowerLimit(long this_addr);
+
+    public float RevoluteGetUpperLimit() {
+        return internal_native_RevoluteGetUpperLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetupperlimit")
+    public static native float internal_native_RevoluteGetUpperLimit(long this_addr);
 
     public void RevoluteEnableMotor(boolean enabled) {
         internal_native_RevoluteEnableMotor(native_address, enabled);
@@ -479,6 +798,13 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteenablemotor")
     public static native void internal_native_RevoluteEnableMotor(long this_addr, boolean enabled);
 
+    public boolean RevoluteIsMotorEnabled() {
+        return internal_native_RevoluteIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revoluteismotorenabled")
+    public static native boolean internal_native_RevoluteIsMotorEnabled(long this_addr);
+
     public void RevoluteSetMotorSpeed(float speed) {
         internal_native_RevoluteSetMotorSpeed(native_address, speed);
     }
@@ -486,12 +812,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesetmotorspeed")
     public static native void internal_native_RevoluteSetMotorSpeed(long this_addr, float speed);
 
+    public float RevoluteGetMotorSpeed() {
+        return internal_native_RevoluteGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetmotorspeed")
+    public static native float internal_native_RevoluteGetMotorSpeed(long this_addr);
+
     public void RevoluteSetMaxMotorTorque(float torque) {
         internal_native_RevoluteSetMaxMotorTorque(native_address, torque);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutesetmaxmotortorque")
     public static native void internal_native_RevoluteSetMaxMotorTorque(long this_addr, float torque);
+
+    public float RevoluteGetMaxMotorTorque() {
+        return internal_native_RevoluteGetMaxMotorTorque(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_revolutegetmaxmotortorque")
+    public static native float internal_native_RevoluteGetMaxMotorTorque(long this_addr);
 
     public float RevoluteGetMotorTorque() {
         return internal_native_RevoluteGetMotorTorque(native_address);
@@ -514,12 +854,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldsetlinearhertz")
     public static native void internal_native_WeldSetLinearHertz(long this_addr, float hertz);
 
+    public float WeldGetLinearHertz() {
+        return internal_native_WeldGetLinearHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldgetlinearhertz")
+    public static native float internal_native_WeldGetLinearHertz(long this_addr);
+
     public void WeldSetLinearDampingRatio(float ratio) {
         internal_native_WeldSetLinearDampingRatio(native_address, ratio);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldsetlineardampingratio")
     public static native void internal_native_WeldSetLinearDampingRatio(long this_addr, float ratio);
+
+    public float WeldGetLinearDampingRatio() {
+        return internal_native_WeldGetLinearDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldgetlineardampingratio")
+    public static native float internal_native_WeldGetLinearDampingRatio(long this_addr);
 
     public void WeldSetAngularHertz(float hertz) {
         internal_native_WeldSetAngularHertz(native_address, hertz);
@@ -528,12 +882,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldsetangularhertz")
     public static native void internal_native_WeldSetAngularHertz(long this_addr, float hertz);
 
+    public float WeldGetAngularHertz() {
+        return internal_native_WeldGetAngularHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldgetangularhertz")
+    public static native float internal_native_WeldGetAngularHertz(long this_addr);
+
     public void WeldSetAngularDampingRatio(float ratio) {
         internal_native_WeldSetAngularDampingRatio(native_address, ratio);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldsetangulardampingratio")
     public static native void internal_native_WeldSetAngularDampingRatio(long this_addr, float ratio);
+
+    public float WeldGetAngularDampingRatio() {
+        return internal_native_WeldGetAngularDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_weldgetangulardampingratio")
+    public static native float internal_native_WeldGetAngularDampingRatio(long this_addr);
 
     public void WheelEnableSpring(boolean enabled) {
         internal_native_WheelEnableSpring(native_address, enabled);
@@ -542,12 +910,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelenablespring")
     public static native void internal_native_WheelEnableSpring(long this_addr, boolean enabled);
 
+    public boolean WheelIsSpringEnabled() {
+        return internal_native_WheelIsSpringEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelisspringenabled")
+    public static native boolean internal_native_WheelIsSpringEnabled(long this_addr);
+
     public void WheelSetSpringHertz(float hertz) {
         internal_native_WheelSetSpringHertz(native_address, hertz);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelsetspringhertz")
     public static native void internal_native_WheelSetSpringHertz(long this_addr, float hertz);
+
+    public float WheelGetSpringHertz() {
+        return internal_native_WheelGetSpringHertz(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetspringhertz")
+    public static native float internal_native_WheelGetSpringHertz(long this_addr);
 
     public void WheelSetSpringDampingRatio(float ratio) {
         internal_native_WheelSetSpringDampingRatio(native_address, ratio);
@@ -556,12 +938,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelsetspringdampingratio")
     public static native void internal_native_WheelSetSpringDampingRatio(long this_addr, float ratio);
 
+    public float WheelGetSpringDampingRatio() {
+        return internal_native_WheelGetSpringDampingRatio(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetspringdampingratio")
+    public static native float internal_native_WheelGetSpringDampingRatio(long this_addr);
+
     public void WheelEnableLimit(boolean enabled) {
         internal_native_WheelEnableLimit(native_address, enabled);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelenablelimit")
     public static native void internal_native_WheelEnableLimit(long this_addr, boolean enabled);
+
+    public boolean WheelIsLimitEnabled() {
+        return internal_native_WheelIsLimitEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelislimitenabled")
+    public static native boolean internal_native_WheelIsLimitEnabled(long this_addr);
 
     public void WheelSetLimits(float lower, float upper) {
         internal_native_WheelSetLimits(native_address, lower, upper);
@@ -570,12 +966,33 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelsetlimits")
     public static native void internal_native_WheelSetLimits(long this_addr, float lower, float upper);
 
+    public float WheelGetLowerLimit() {
+        return internal_native_WheelGetLowerLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetlowerlimit")
+    public static native float internal_native_WheelGetLowerLimit(long this_addr);
+
+    public float WheelGetUpperLimit() {
+        return internal_native_WheelGetUpperLimit(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetupperlimit")
+    public static native float internal_native_WheelGetUpperLimit(long this_addr);
+
     public void WheelEnableMotor(boolean enabled) {
         internal_native_WheelEnableMotor(native_address, enabled);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelenablemotor")
     public static native void internal_native_WheelEnableMotor(long this_addr, boolean enabled);
+
+    public boolean WheelIsMotorEnabled() {
+        return internal_native_WheelIsMotorEnabled(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelismotorenabled")
+    public static native boolean internal_native_WheelIsMotorEnabled(long this_addr);
 
     public void WheelSetMotorSpeed(float speed) {
         internal_native_WheelSetMotorSpeed(native_address, speed);
@@ -584,12 +1001,26 @@ public final class B2Joint extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelsetmotorspeed")
     public static native void internal_native_WheelSetMotorSpeed(long this_addr, float speed);
 
+    public float WheelGetMotorSpeed() {
+        return internal_native_WheelGetMotorSpeed(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetmotorspeed")
+    public static native float internal_native_WheelGetMotorSpeed(long this_addr);
+
     public void WheelSetMaxMotorTorque(float torque) {
         internal_native_WheelSetMaxMotorTorque(native_address, torque);
     }
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelsetmaxmotortorque")
     public static native void internal_native_WheelSetMaxMotorTorque(long this_addr, float torque);
+
+    public float WheelGetMaxMotorTorque() {
+        return internal_native_WheelGetMaxMotorTorque(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2joint_wheelgetmaxmotortorque")
+    public static native float internal_native_WheelGetMaxMotorTorque(long this_addr);
 
     public float WheelGetMotorTorque() {
         return internal_native_WheelGetMotorTorque(native_address);

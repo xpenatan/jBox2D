@@ -28,6 +28,8 @@ final public class JNI_B2Joint {
 
     public static native long internal_native_GetBodyIdB(long this_addr);
 
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public static native long internal_native_GetLocalAnchorA_addr(long this_addr);
 
     public static native void internal_native_SetLocalAnchorA(long this_addr, long anchor_addr);
@@ -36,9 +38,15 @@ final public class JNI_B2Joint {
 
     public static native void internal_native_SetLocalAnchorB(long this_addr, long anchor_addr);
 
+    public static native long internal_native_GetLocalAxisA_addr(long this_addr);
+
+    public static native void internal_native_SetLocalAxisA(long this_addr, long axis_addr);
+
     public static native float internal_native_GetReferenceAngle(long this_addr);
 
     public static native void internal_native_SetReferenceAngle(long this_addr, float angle);
+
+    public static native long internal_native_GetConstraintTuning_addr(long this_addr);
 
     public static native void internal_native_SetConstraintTuning(long this_addr, float hertz, float dampingRatio);
 
@@ -60,57 +68,117 @@ final public class JNI_B2Joint {
 
     public static native float internal_native_DistanceGetLength(long this_addr);
 
+    public static native float internal_native_DistanceGetCurrentLength(long this_addr);
+
     public static native void internal_native_DistanceEnableSpring(long this_addr, boolean enabled);
+
+    public static native boolean internal_native_DistanceIsSpringEnabled(long this_addr);
 
     public static native void internal_native_DistanceSetSpringHertz(long this_addr, float hertz);
 
+    public static native float internal_native_DistanceGetSpringHertz(long this_addr);
+
     public static native void internal_native_DistanceSetSpringDampingRatio(long this_addr, float ratio);
+
+    public static native float internal_native_DistanceGetSpringDampingRatio(long this_addr);
 
     public static native void internal_native_DistanceEnableLimit(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_DistanceIsLimitEnabled(long this_addr);
+
     public static native void internal_native_DistanceSetLengthRange(long this_addr, float minLength, float maxLength);
+
+    public static native float internal_native_DistanceGetMinLength(long this_addr);
+
+    public static native float internal_native_DistanceGetMaxLength(long this_addr);
 
     public static native void internal_native_DistanceEnableMotor(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_DistanceIsMotorEnabled(long this_addr);
+
     public static native void internal_native_DistanceSetMotorSpeed(long this_addr, float speed);
+
+    public static native float internal_native_DistanceGetMotorSpeed(long this_addr);
 
     public static native void internal_native_DistanceSetMaxMotorForce(long this_addr, float force);
 
+    public static native float internal_native_DistanceGetMaxMotorForce(long this_addr);
+
+    public static native float internal_native_DistanceGetMotorForce(long this_addr);
+
     public static native void internal_native_MotorSetLinearOffset(long this_addr, long offset_addr);
+
+    public static native long internal_native_MotorGetLinearOffset_addr(long this_addr);
 
     public static native void internal_native_MotorSetAngularOffset(long this_addr, float offset);
 
+    public static native float internal_native_MotorGetAngularOffset(long this_addr);
+
     public static native void internal_native_MotorSetMaxForce(long this_addr, float force);
+
+    public static native float internal_native_MotorGetMaxForce(long this_addr);
 
     public static native void internal_native_MotorSetMaxTorque(long this_addr, float torque);
 
+    public static native float internal_native_MotorGetMaxTorque(long this_addr);
+
     public static native void internal_native_MotorSetCorrectionFactor(long this_addr, float factor);
+
+    public static native float internal_native_MotorGetCorrectionFactor(long this_addr);
 
     public static native void internal_native_MouseSetTarget(long this_addr, long target_addr);
 
+    public static native long internal_native_MouseGetTarget_addr(long this_addr);
+
     public static native void internal_native_MouseSetSpringHertz(long this_addr, float hertz);
+
+    public static native float internal_native_MouseGetSpringHertz(long this_addr);
 
     public static native void internal_native_MouseSetSpringDampingRatio(long this_addr, float ratio);
 
+    public static native float internal_native_MouseGetSpringDampingRatio(long this_addr);
+
     public static native void internal_native_MouseSetMaxForce(long this_addr, float force);
+
+    public static native float internal_native_MouseGetMaxForce(long this_addr);
 
     public static native void internal_native_PrismaticEnableSpring(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_PrismaticIsSpringEnabled(long this_addr);
+
     public static native void internal_native_PrismaticSetSpringHertz(long this_addr, float hertz);
+
+    public static native float internal_native_PrismaticGetSpringHertz(long this_addr);
 
     public static native void internal_native_PrismaticSetSpringDampingRatio(long this_addr, float ratio);
 
+    public static native float internal_native_PrismaticGetSpringDampingRatio(long this_addr);
+
     public static native void internal_native_PrismaticSetTargetTranslation(long this_addr, float translation);
+
+    public static native float internal_native_PrismaticGetTargetTranslation(long this_addr);
 
     public static native void internal_native_PrismaticEnableLimit(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_PrismaticIsLimitEnabled(long this_addr);
+
     public static native void internal_native_PrismaticSetLimits(long this_addr, float lower, float upper);
+
+    public static native float internal_native_PrismaticGetLowerLimit(long this_addr);
+
+    public static native float internal_native_PrismaticGetUpperLimit(long this_addr);
 
     public static native void internal_native_PrismaticEnableMotor(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_PrismaticIsMotorEnabled(long this_addr);
+
     public static native void internal_native_PrismaticSetMotorSpeed(long this_addr, float speed);
 
+    public static native float internal_native_PrismaticGetMotorSpeed(long this_addr);
+
     public static native void internal_native_PrismaticSetMaxMotorForce(long this_addr, float force);
+
+    public static native float internal_native_PrismaticGetMaxMotorForce(long this_addr);
 
     public static native float internal_native_PrismaticGetMotorForce(long this_addr);
 
@@ -120,21 +188,41 @@ final public class JNI_B2Joint {
 
     public static native void internal_native_RevoluteEnableSpring(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_RevoluteIsSpringEnabled(long this_addr);
+
     public static native void internal_native_RevoluteSetSpringHertz(long this_addr, float hertz);
+
+    public static native float internal_native_RevoluteGetSpringHertz(long this_addr);
 
     public static native void internal_native_RevoluteSetSpringDampingRatio(long this_addr, float ratio);
 
+    public static native float internal_native_RevoluteGetSpringDampingRatio(long this_addr);
+
     public static native void internal_native_RevoluteSetTargetAngle(long this_addr, float angle);
+
+    public static native float internal_native_RevoluteGetTargetAngle(long this_addr);
 
     public static native void internal_native_RevoluteEnableLimit(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_RevoluteIsLimitEnabled(long this_addr);
+
     public static native void internal_native_RevoluteSetLimits(long this_addr, float lower, float upper);
+
+    public static native float internal_native_RevoluteGetLowerLimit(long this_addr);
+
+    public static native float internal_native_RevoluteGetUpperLimit(long this_addr);
 
     public static native void internal_native_RevoluteEnableMotor(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_RevoluteIsMotorEnabled(long this_addr);
+
     public static native void internal_native_RevoluteSetMotorSpeed(long this_addr, float speed);
 
+    public static native float internal_native_RevoluteGetMotorSpeed(long this_addr);
+
     public static native void internal_native_RevoluteSetMaxMotorTorque(long this_addr, float torque);
+
+    public static native float internal_native_RevoluteGetMaxMotorTorque(long this_addr);
 
     public static native float internal_native_RevoluteGetMotorTorque(long this_addr);
 
@@ -142,27 +230,53 @@ final public class JNI_B2Joint {
 
     public static native void internal_native_WeldSetLinearHertz(long this_addr, float hertz);
 
+    public static native float internal_native_WeldGetLinearHertz(long this_addr);
+
     public static native void internal_native_WeldSetLinearDampingRatio(long this_addr, float ratio);
+
+    public static native float internal_native_WeldGetLinearDampingRatio(long this_addr);
 
     public static native void internal_native_WeldSetAngularHertz(long this_addr, float hertz);
 
+    public static native float internal_native_WeldGetAngularHertz(long this_addr);
+
     public static native void internal_native_WeldSetAngularDampingRatio(long this_addr, float ratio);
+
+    public static native float internal_native_WeldGetAngularDampingRatio(long this_addr);
 
     public static native void internal_native_WheelEnableSpring(long this_addr, boolean enabled);
 
+    public static native boolean internal_native_WheelIsSpringEnabled(long this_addr);
+
     public static native void internal_native_WheelSetSpringHertz(long this_addr, float hertz);
+
+    public static native float internal_native_WheelGetSpringHertz(long this_addr);
 
     public static native void internal_native_WheelSetSpringDampingRatio(long this_addr, float ratio);
 
+    public static native float internal_native_WheelGetSpringDampingRatio(long this_addr);
+
     public static native void internal_native_WheelEnableLimit(long this_addr, boolean enabled);
+
+    public static native boolean internal_native_WheelIsLimitEnabled(long this_addr);
 
     public static native void internal_native_WheelSetLimits(long this_addr, float lower, float upper);
 
+    public static native float internal_native_WheelGetLowerLimit(long this_addr);
+
+    public static native float internal_native_WheelGetUpperLimit(long this_addr);
+
     public static native void internal_native_WheelEnableMotor(long this_addr, boolean enabled);
+
+    public static native boolean internal_native_WheelIsMotorEnabled(long this_addr);
 
     public static native void internal_native_WheelSetMotorSpeed(long this_addr, float speed);
 
+    public static native float internal_native_WheelGetMotorSpeed(long this_addr);
+
     public static native void internal_native_WheelSetMaxMotorTorque(long this_addr, float torque);
+
+    public static native float internal_native_WheelGetMaxMotorTorque(long this_addr);
 
     public static native float internal_native_WheelGetMotorTorque(long this_addr);
 }

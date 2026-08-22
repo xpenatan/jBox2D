@@ -32,7 +32,6 @@ public final class FallingHingesSample extends AbstractBox2DSample {
             B2Body previous = null;
             for(int row = 0; row < rows; row++) {
                 B2Body body = createDynamicBody(x + offset * row, h + 2.0f * h * row, 0.1f * row - 1.0f);
-                addRoundedBoxShape(body, h - radius, h - radius, radius, 1.0f, 0.3f, 0.0f, 0.0f);
                 bodies.add(body);
                 if((row & 1) == 0) previous = body;
                 else {
@@ -54,6 +53,9 @@ public final class FallingHingesSample extends AbstractBox2DSample {
                     release(anchorB, anchorA, def);
                     previous = null;
                 }
+                // The determinism fixture creates the odd-row joint before its shape.
+                // Preserve that object-allocation/solver ordering exactly.
+                addRoundedBoxShape(body, h - radius, h - radius, radius, 1.0f, 0.3f, 0.0f, 0.0f);
             }
         }
     }

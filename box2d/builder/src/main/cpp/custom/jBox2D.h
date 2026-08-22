@@ -30,6 +30,16 @@ public:
     bool IsValid() const;
 };
 
+class B2CosSin {
+public:
+    B2CosSin();
+    explicit B2CosSin(b2CosSin value);
+    float GetCosine() const;
+    float GetSine() const;
+private:
+    b2CosSin value;
+};
+
 class B2Rot {
 public:
     b2Rot value;
@@ -44,6 +54,7 @@ public:
     float GetAngle() const;
     void Set(float radians);
     void SetIdentity();
+    bool IsValid() const;
     void PreMultiply(const B2Rot& rotation);
     float RelativeAngle(const B2Rot& other) const;
     B2Vec2 RotateVector(const B2Vec2& vector) const;
@@ -83,6 +94,20 @@ public:
     float GetPerimeter() const;
     bool IsValid() const;
     bool Contains(const B2AABB& other) const;
+};
+
+class B2Plane {
+public:
+    b2Plane value;
+
+    B2Plane();
+    B2Plane(const B2Vec2& normal, float offset);
+    explicit B2Plane(b2Plane value);
+    B2Vec2 GetNormal() const;
+    void SetNormal(const B2Vec2& normal);
+    float GetOffset() const;
+    void SetOffset(float offset);
+    bool IsValid() const;
 };
 
 class B2Circle {
@@ -222,12 +247,29 @@ public:
     void SetPolygon(const B2Polygon& polygon);
 };
 
+class B2ShapeCastInput {
+public:
+    b2ShapeCastInput value;
+
+    B2ShapeCastInput();
+    B2ShapeProxy GetProxy() const;
+    void SetProxy(const B2ShapeProxy& proxy);
+    B2Vec2 GetTranslation() const;
+    void SetTranslation(const B2Vec2& translation);
+    float GetMaxFraction() const;
+    void SetMaxFraction(float fraction);
+    bool GetCanEncroach() const;
+    void SetCanEncroach(bool canEncroach);
+};
+
 class B2SimplexCache {
 public:
     b2SimplexCache value;
     B2SimplexCache();
     void Clear();
     int GetCount() const;
+    int GetIndexA(int index) const;
+    int GetIndexB(int index) const;
 };
 
 class B2DistanceInput {
@@ -359,6 +401,7 @@ public:
     int Rebuild(bool fullBuild);
     int GetByteCount() const;
     void Validate() const;
+    void ValidateNoEnlarged() const;
     B2TreeResult* Query(const B2AABB& aabb, long long maskBits) const;
     B2TreeResult* RayCast(const B2Vec2& origin, const B2Vec2& translation, float maxFraction, long long maskBits) const;
     B2TreeResult* ShapeCast(const B2ShapeProxy& proxy, const B2Vec2& translation, float maxFraction,
@@ -764,6 +807,19 @@ private:
     b2CastOutput value;
 };
 
+class B2SegmentDistanceResult {
+public:
+    B2SegmentDistanceResult();
+    explicit B2SegmentDistanceResult(b2SegmentDistanceResult value);
+    B2Vec2 GetClosest1() const;
+    B2Vec2 GetClosest2() const;
+    float GetFraction1() const;
+    float GetFraction2() const;
+    float GetDistanceSquared() const;
+private:
+    b2SegmentDistanceResult value;
+};
+
 class B2RayResult {
 public:
     B2RayResult();
@@ -809,10 +865,132 @@ private:
     b2Manifold value;
 };
 
+/** Recorded GJK iterations used by the official Shape Distance sample. */
+class B2ShapeDistanceResult {
+public:
+    B2ShapeDistanceResult();
+    B2ShapeDistanceResult(b2DistanceOutput output, const b2Simplex* simplexes, int simplexCount);
+    B2DistanceOutput GetOutput() const;
+    int GetSimplexCount() const;
+    int GetSimplexVertexCount(int simplexIndex) const;
+    B2Vec2 GetSimplexPointA(int simplexIndex, int vertexIndex) const;
+    B2Vec2 GetSimplexPointB(int simplexIndex, int vertexIndex) const;
+    float GetSimplexWeight(int simplexIndex, int vertexIndex) const;
+private:
+    B2DistanceOutput output;
+    std::vector<b2Simplex> simplexes;
+};
+
+class B2ContactDataItem {
+public:
+    B2ContactDataItem();
+    explicit B2ContactDataItem(b2ContactData value);
+    long long GetShapeIdA() const;
+    long long GetShapeIdB() const;
+    B2Manifold GetManifold() const;
+private:
+    b2ContactData value;
+};
+
+class B2ContactDataResult {
+public:
+    B2ContactDataResult();
+    explicit B2ContactDataResult(std::vector<b2ContactData> contacts);
+    int GetCount() const;
+    B2ContactDataItem GetContact(int index) const;
+private:
+    std::vector<b2ContactData> contacts;
+};
+
+class B2ConstraintTuning {
+public:
+    B2ConstraintTuning();
+    B2ConstraintTuning(float hertz, float dampingRatio);
+    float GetHertz() const;
+    float GetDampingRatio() const;
+private:
+    float hertz;
+    float dampingRatio;
+};
+
+class B2Profile {
+public:
+    B2Profile();
+    explicit B2Profile(b2Profile value);
+    float GetStep() const;
+    float GetPairs() const;
+    float GetCollide() const;
+    float GetSolve() const;
+    float GetMergeIslands() const;
+    float GetPrepareStages() const;
+    float GetSolveConstraints() const;
+    float GetPrepareConstraints() const;
+    float GetIntegrateVelocities() const;
+    float GetWarmStart() const;
+    float GetSolveImpulses() const;
+    float GetIntegratePositions() const;
+    float GetRelaxImpulses() const;
+    float GetApplyRestitution() const;
+    float GetStoreImpulses() const;
+    float GetSplitIslands() const;
+    float GetTransforms() const;
+    float GetHitEvents() const;
+    float GetRefit() const;
+    float GetBullets() const;
+    float GetSleepIslands() const;
+    float GetSensors() const;
+private:
+    b2Profile value;
+};
+
+class B2Counters {
+public:
+    B2Counters();
+    explicit B2Counters(b2Counters value);
+    int GetBodyCount() const;
+    int GetShapeCount() const;
+    int GetContactCount() const;
+    int GetJointCount() const;
+    int GetIslandCount() const;
+    int GetStackUsed() const;
+    int GetStaticTreeHeight() const;
+    int GetTreeHeight() const;
+    int GetByteCount() const;
+    int GetTaskCount() const;
+    int GetColorCountLength() const;
+    int GetColorCount(int index) const;
+private:
+    b2Counters value;
+};
+
 /** Stateless access to the public Box2D 3.1.1 collision algorithms. */
 class B2Collision {
 public:
+    static bool IsValidRay(const B2Vec2& origin, const B2Vec2& translation, float maxFraction);
+    static B2Polygon MakeOffsetPolygon(const B2Hull& hull, const B2Vec2& position, const B2Rot& rotation);
+    static B2Polygon MakeOffsetRoundedPolygon(const B2Hull& hull, const B2Vec2& position,
+                                              const B2Rot& rotation, float radius);
+    static B2ShapeProxy MakeOffsetProxy(const B2ShapeProxy& proxy, const B2Vec2& position,
+                                        const B2Rot& rotation);
+    static B2AABB ComputeCircleAABB(const B2Circle& circle, const B2Transform& transform);
+    static B2AABB ComputeCapsuleAABB(const B2Capsule& capsule, const B2Transform& transform);
+    static B2AABB ComputePolygonAABB(const B2Polygon& polygon, const B2Transform& transform);
+    static B2AABB ComputeSegmentAABB(const B2Segment& segment, const B2Transform& transform);
+    static B2MassData ComputeCircleMass(const B2Circle& circle, float density);
+    static B2MassData ComputeCapsuleMass(const B2Capsule& capsule, float density);
+    static bool PointInCircle(const B2Vec2& point, const B2Circle& circle);
+    static bool PointInCapsule(const B2Vec2& point, const B2Capsule& capsule);
+    static bool PointInPolygon(const B2Vec2& point, const B2Polygon& polygon);
+    static B2SegmentDistanceResult SegmentDistance(const B2Vec2& p1, const B2Vec2& q1,
+                                                   const B2Vec2& p2, const B2Vec2& q2);
+    static B2CastResult ShapeCastCircle(const B2ShapeCastInput& input, const B2Circle& circle);
+    static B2CastResult ShapeCastCapsule(const B2ShapeCastInput& input, const B2Capsule& capsule);
+    static B2CastResult ShapeCastSegment(const B2ShapeCastInput& input, const B2Segment& segment);
+    static B2CastResult ShapeCastPolygon(const B2ShapeCastInput& input, const B2Polygon& polygon);
+    static B2Polygon TransformPolygon(const B2Transform& transform, const B2Polygon& polygon);
     static B2DistanceOutput ShapeDistance(const B2DistanceInput& input, B2SimplexCache& cache);
+    static B2ShapeDistanceResult* ShapeDistanceWithSimplexes(const B2DistanceInput& input, B2SimplexCache& cache,
+                                                              int simplexCapacity);
     static B2CastResult ShapeCast(const B2ShapeCastPairInput& input);
     static B2TOIOutput TimeOfImpact(const B2TOIInput& input);
     static B2Transform GetSweepTransform(const B2Sweep& sweep, float time);
@@ -1058,6 +1236,9 @@ public:
     void Destroy();
     int GetType() const;
     void SetType(int type);
+    void SetName(const char* name);
+    NativeString GetName() const;
+    long long GetWorldId() const;
     B2Vec2 GetPosition() const;
     B2Rot GetRotation() const;
     B2Transform GetTransform() const;
@@ -1071,6 +1252,8 @@ public:
     void SetLinearVelocity(const B2Vec2& velocity);
     float GetAngularVelocity() const;
     void SetAngularVelocity(float velocity);
+    B2Vec2 GetLocalPointVelocity(const B2Vec2& localPoint) const;
+    B2Vec2 GetWorldPointVelocity(const B2Vec2& worldPoint) const;
     void ApplyForce(const B2Vec2& force, const B2Vec2& point, bool wake);
     void ApplyForceToCenter(const B2Vec2& force, bool wake);
     void ApplyTorque(float torque, bool wake);
@@ -1092,6 +1275,8 @@ public:
     void SetGravityScale(float scale);
     float GetSleepThreshold() const;
     void SetSleepThreshold(float threshold);
+    int GetContactCapacity() const;
+    B2ContactDataResult* GetContactData(int capacity) const;
     bool HasSupportingContact(float minimumNormalY, int capacity) const;
     bool IsAwake() const;
     void SetAwake(bool awake);
@@ -1104,6 +1289,8 @@ public:
     void SetFixedRotation(bool fixedRotation);
     bool IsBullet() const;
     void SetBullet(bool bullet);
+    void EnableContactEvents(bool enabled);
+    void EnableHitEvents(bool enabled);
     int GetShapeCount() const;
     B2Shape* GetShape(int index) const;
     int GetJointCount() const;
@@ -1129,6 +1316,7 @@ public:
     void Destroy(bool updateBodyMass);
     int GetType() const;
     long long GetBodyId() const;
+    long long GetWorldId() const;
     bool IsSensor() const;
     float GetDensity() const;
     void SetDensity(float density, bool updateBodyMass);
@@ -1136,6 +1324,8 @@ public:
     void SetFriction(float friction);
     float GetRestitution() const;
     void SetRestitution(float restitution);
+    int GetMaterial() const;
+    void SetMaterial(int material);
     B2SurfaceMaterial GetSurfaceMaterial() const;
     void SetSurfaceMaterial(const B2SurfaceMaterial& material);
     B2Filter GetFilter() const;
@@ -1156,10 +1346,14 @@ public:
     void SetCapsule(const B2Capsule& capsule);
     B2Segment GetSegment() const;
     void SetSegment(const B2Segment& segment);
+    B2ChainSegment GetChainSegment() const;
+    long long GetParentChainId() const;
     B2Polygon* GetPolygon() const;
     void SetPolygon(const B2Polygon& polygon);
     void Scale(float ratio);
     B2WorldOverlapResult* GetSensorOverlaps() const;
+    int GetContactCapacity() const;
+    B2ContactDataResult* GetContactData(int capacity) const;
     B2AABB GetAABB() const;
     B2MassData GetMassData() const;
     B2Vec2 GetClosestPoint(const B2Vec2& target) const;
@@ -1175,12 +1369,15 @@ public:
     long long GetId() const;
     bool IsValid() const;
     void Destroy();
+    long long GetWorldId() const;
     int GetSegmentCount() const;
     B2Shape* GetSegment(int index) const;
     float GetFriction() const;
     void SetFriction(float friction);
     float GetRestitution() const;
     void SetRestitution(float restitution);
+    int GetMaterial() const;
+    void SetMaterial(int material);
 private:
     b2ChainId m_chainId;
 };
@@ -1196,12 +1393,16 @@ public:
     int GetType() const;
     long long GetBodyIdA() const;
     long long GetBodyIdB() const;
+    long long GetWorldId() const;
     B2Vec2 GetLocalAnchorA() const;
     void SetLocalAnchorA(const B2Vec2& anchor);
     B2Vec2 GetLocalAnchorB() const;
     void SetLocalAnchorB(const B2Vec2& anchor);
+    B2Vec2 GetLocalAxisA() const;
+    void SetLocalAxisA(const B2Vec2& axis);
     float GetReferenceAngle() const;
     void SetReferenceAngle(float angle);
+    B2ConstraintTuning GetConstraintTuning() const;
     void SetConstraintTuning(float hertz, float dampingRatio);
     bool GetCollideConnected() const;
     void SetCollideConnected(bool collide);
@@ -1212,58 +1413,111 @@ public:
     float GetAngularSeparation() const;
     void DistanceSetLength(float length);
     float DistanceGetLength() const;
+    float DistanceGetCurrentLength() const;
     void DistanceEnableSpring(bool enabled);
+    bool DistanceIsSpringEnabled() const;
     void DistanceSetSpringHertz(float hertz);
+    float DistanceGetSpringHertz() const;
     void DistanceSetSpringDampingRatio(float ratio);
+    float DistanceGetSpringDampingRatio() const;
     void DistanceEnableLimit(bool enabled);
+    bool DistanceIsLimitEnabled() const;
     void DistanceSetLengthRange(float minLength, float maxLength);
+    float DistanceGetMinLength() const;
+    float DistanceGetMaxLength() const;
     void DistanceEnableMotor(bool enabled);
+    bool DistanceIsMotorEnabled() const;
     void DistanceSetMotorSpeed(float speed);
+    float DistanceGetMotorSpeed() const;
     void DistanceSetMaxMotorForce(float force);
+    float DistanceGetMaxMotorForce() const;
+    float DistanceGetMotorForce() const;
     void MotorSetLinearOffset(const B2Vec2& offset);
+    B2Vec2 MotorGetLinearOffset() const;
     void MotorSetAngularOffset(float offset);
+    float MotorGetAngularOffset() const;
     void MotorSetMaxForce(float force);
+    float MotorGetMaxForce() const;
     void MotorSetMaxTorque(float torque);
+    float MotorGetMaxTorque() const;
     void MotorSetCorrectionFactor(float factor);
+    float MotorGetCorrectionFactor() const;
     void MouseSetTarget(const B2Vec2& target);
+    B2Vec2 MouseGetTarget() const;
     void MouseSetSpringHertz(float hertz);
+    float MouseGetSpringHertz() const;
     void MouseSetSpringDampingRatio(float ratio);
+    float MouseGetSpringDampingRatio() const;
     void MouseSetMaxForce(float force);
+    float MouseGetMaxForce() const;
     void PrismaticEnableSpring(bool enabled);
+    bool PrismaticIsSpringEnabled() const;
     void PrismaticSetSpringHertz(float hertz);
+    float PrismaticGetSpringHertz() const;
     void PrismaticSetSpringDampingRatio(float ratio);
+    float PrismaticGetSpringDampingRatio() const;
     void PrismaticSetTargetTranslation(float translation);
+    float PrismaticGetTargetTranslation() const;
     void PrismaticEnableLimit(bool enabled);
+    bool PrismaticIsLimitEnabled() const;
     void PrismaticSetLimits(float lower, float upper);
+    float PrismaticGetLowerLimit() const;
+    float PrismaticGetUpperLimit() const;
     void PrismaticEnableMotor(bool enabled);
+    bool PrismaticIsMotorEnabled() const;
     void PrismaticSetMotorSpeed(float speed);
+    float PrismaticGetMotorSpeed() const;
     void PrismaticSetMaxMotorForce(float force);
+    float PrismaticGetMaxMotorForce() const;
     float PrismaticGetMotorForce() const;
     float PrismaticGetTranslation() const;
     float PrismaticGetSpeed() const;
     void RevoluteEnableSpring(bool enabled);
+    bool RevoluteIsSpringEnabled() const;
     void RevoluteSetSpringHertz(float hertz);
+    float RevoluteGetSpringHertz() const;
     void RevoluteSetSpringDampingRatio(float ratio);
+    float RevoluteGetSpringDampingRatio() const;
     void RevoluteSetTargetAngle(float angle);
+    float RevoluteGetTargetAngle() const;
     void RevoluteEnableLimit(bool enabled);
+    bool RevoluteIsLimitEnabled() const;
     void RevoluteSetLimits(float lower, float upper);
+    float RevoluteGetLowerLimit() const;
+    float RevoluteGetUpperLimit() const;
     void RevoluteEnableMotor(bool enabled);
+    bool RevoluteIsMotorEnabled() const;
     void RevoluteSetMotorSpeed(float speed);
+    float RevoluteGetMotorSpeed() const;
     void RevoluteSetMaxMotorTorque(float torque);
+    float RevoluteGetMaxMotorTorque() const;
     float RevoluteGetMotorTorque() const;
     float RevoluteGetAngle() const;
     void WeldSetLinearHertz(float hertz);
+    float WeldGetLinearHertz() const;
     void WeldSetLinearDampingRatio(float ratio);
+    float WeldGetLinearDampingRatio() const;
     void WeldSetAngularHertz(float hertz);
+    float WeldGetAngularHertz() const;
     void WeldSetAngularDampingRatio(float ratio);
+    float WeldGetAngularDampingRatio() const;
     void WheelEnableSpring(bool enabled);
+    bool WheelIsSpringEnabled() const;
     void WheelSetSpringHertz(float hertz);
+    float WheelGetSpringHertz() const;
     void WheelSetSpringDampingRatio(float ratio);
+    float WheelGetSpringDampingRatio() const;
     void WheelEnableLimit(bool enabled);
+    bool WheelIsLimitEnabled() const;
     void WheelSetLimits(float lower, float upper);
+    float WheelGetLowerLimit() const;
+    float WheelGetUpperLimit() const;
     void WheelEnableMotor(bool enabled);
+    bool WheelIsMotorEnabled() const;
     void WheelSetMotorSpeed(float speed);
+    float WheelGetMotorSpeed() const;
     void WheelSetMaxMotorTorque(float torque);
+    float WheelGetMaxMotorTorque() const;
     float WheelGetMotorTorque() const;
     b2JointId GetHandle() const;
 private:
@@ -1347,6 +1601,9 @@ public:
     void EnableOneSidedPlatform(long long playerShapeId, float radius);
     void RebuildStaticTree();
     int GetAwakeBodyCount() const;
+    B2Profile GetProfile() const;
+    B2Counters GetCounters() const;
+    void DumpMemoryStats() const;
     B2Body* CreateBody(const B2BodyDef& def);
     B2Joint* CreateDistanceJoint(const B2DistanceJointDef& def);
     B2Joint* CreateMotorJoint(const B2MotorJointDef& def);
@@ -1394,6 +1651,17 @@ private:
     float m_oneSidedRadius;
 };
 
+class B2Timer {
+public:
+    B2Timer();
+    long long GetTicks() const;
+    void Reset();
+    float GetMilliseconds() const;
+    float GetMillisecondsAndReset();
+private:
+    std::uint64_t m_ticks;
+};
+
 class B2 {
 public:
     static int StaticBody();
@@ -1420,6 +1688,16 @@ public:
     static int VersionRevision();
     static void SetLengthUnitsPerMeter(float lengthUnits);
     static float GetLengthUnitsPerMeter();
+    static int GetByteCount();
+    static long long GetTicks();
+    static float GetMilliseconds(long long ticks);
+    static void Yield();
+    static int HashInit();
+    static int Hash(int hash, const char* data, int count);
+    static bool IsValidFloat(float value);
+    static float Atan2(float y, float x);
+    static B2CosSin ComputeCosSin(float radians);
+    static B2Rot ComputeRotationBetweenUnitVectors(const B2Vec2& first, const B2Vec2& second);
 };
 
 } // namespace JBox2D

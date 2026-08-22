@@ -1,5 +1,7 @@
 package com.github.xpenatan.box2d.sample.shared.samples;
 
+import com.github.xpenatan.box2d.B2Body;
+import com.github.xpenatan.box2d.B2Shape;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleControl;
 import java.util.Collections;
 import java.util.List;
@@ -9,7 +11,10 @@ public final class TinyPyramidSample extends AbstractBox2DSample {
     private final float extent = 0.025f;
 
     public TinyPyramidSample() {
-        addStaticBox(0.0f, -1.0f, 5.0f, 1.0f, 0.0f);
+        B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
+        B2Shape groundShape = addOffsetBoxShape(
+                ground, 5.0f, 1.0f, 0.0f, -1.0f, 0.0f, 1.0f, 0.6f, 0.0f, 0.0f);
+        discardHandle(groundShape);
         int baseCount = 30;
         for(int row = 0; row < baseCount; row++) {
             float y = (2.0f * row + 1.0f) * extent;

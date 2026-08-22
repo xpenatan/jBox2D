@@ -15,6 +15,6 @@ public final class RestitutionThresholdSample extends AbstractBox2DSample {
         addBoxShape(ramp,50/ppm,5/ppm,0,0,0,0);
         ball=addDynamicCircle(200/ppm,250/ppm,5/ppm,1,0,1,0); ball.SetFixedRotation(true); setLinearVelocity(ball,0,-2.9f);
     }
-    @Override protected void afterStep(float dt){B2Vec2 p=ball.GetPosition(),v=ball.GetLinearVelocity();px=p.GetX();vy=v.GetY();release(v,p);}
+    @Override protected void beforeStep(float dt){B2Vec2 p=ball.GetPosition(),v=ball.GetLinearVelocity();px=p.GetX();vy=v.GetY();release(v,p);}
     @Override public List<Box2DSampleControl> controls(){return Collections.singletonList(Box2DSampleControl.dynamicText(()->String.format("p.x = %.9f, v.y = %.9f",px,vy)));}
 }

@@ -169,6 +169,13 @@ public final class B2DynamicTree extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2dynamictree_validate")
     public static native void internal_native_Validate(long this_addr);
 
+    public void ValidateNoEnlarged() {
+        internal_native_ValidateNoEnlarged(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2dynamictree_validatenoenlarged")
+    public static native void internal_native_ValidateNoEnlarged(long this_addr);
+
     public B2TreeResult Query(B2AABB aabb, long maskBits) {
         long addr = internal_native_Query_addr(native_address, aabb.native_address, maskBits);
         if (addr == 0)

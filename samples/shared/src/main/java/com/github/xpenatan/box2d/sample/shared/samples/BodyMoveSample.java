@@ -110,10 +110,11 @@ public final class BodyMoveSample extends AbstractBox2DSample {
     public void draw(Box2DSampleDraw draw) {
         for(float[] transform : movedTransforms) {
             float x = transform[0], y = transform[1], c = transform[2], s = transform[3];
-            draw.segment(x, y, x + 0.4f * c, y + 0.4f * s, 0xFF0000FF);
-            draw.segment(x, y, x - 0.4f * s, y + 0.4f * c, 0x00FF00FF);
+            // Box2D's Draw::DrawTransform uses 0.2-meter axes.
+            draw.segment(x, y, x + 0.2f * c, y + 0.2f * s, 0xFF0000FF);
+            draw.segment(x, y, x - 0.2f * s, y + 0.2f * c, 0x00FF00FF);
         }
-        draw.circle(0.0f, -5.0f, 10.0f, 0x007FFFFF);
+        draw.circle(0.0f, -5.0f, 10.0f, 0xF0FFFFFF);
     }
 
     @Override

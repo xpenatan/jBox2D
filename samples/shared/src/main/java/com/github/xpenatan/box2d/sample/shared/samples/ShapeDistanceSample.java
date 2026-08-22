@@ -4,6 +4,7 @@ import com.github.xpenatan.box2d.B2Collision;
 import com.github.xpenatan.box2d.B2DistanceInput;
 import com.github.xpenatan.box2d.B2DistanceOutput;
 import com.github.xpenatan.box2d.B2ShapeProxy;
+import com.github.xpenatan.box2d.B2ShapeDistanceResult;
 import com.github.xpenatan.box2d.B2SimplexCache;
 import com.github.xpenatan.box2d.B2Transform;
 import com.github.xpenatan.box2d.B2Vec2;
@@ -32,8 +33,17 @@ public final class ShapeDistanceSample extends AbstractBox2DSample {
     private float normalY;
     private float distance;
     private int iterations;
+    private final float[] simplexAX = new float[3];
+    private final float[] simplexAY = new float[3];
+    private final float[] simplexBX = new float[3];
+    private final float[] simplexBY = new float[3];
+    private final float[] simplexWeight = new float[3];
+    private int simplexCount;
+    private int simplexIndex;
+    private int simplexVertexCount;
     private boolean showIndices;
     private boolean useCache;
+    private boolean drawSimplex;
     private boolean dragging;
     private boolean rotating;
     private float startX;
@@ -59,7 +69,19 @@ public final class ShapeDistanceSample extends AbstractBox2DSample {
         input.SetTransformA(identity);
         input.SetTransformB(transform);
         input.SetUseRadii(true);
-        B2DistanceOutput output = B2Collision.ShapeDistance(input, cache);
+        B2ShapeDistanceResult result = B2Collision.ShapeDistanceWithSimplexes(input, cache, 20);
+        B2DistanceOutput output = result.GetOutput();
+        simplexCount = result.GetSimplexCount();
+        simplexIndex = Math.max(0, Math.min(simplexIndex, Math.max(0, simplexCount - 1)));
+        simplexVertexCount = simplexCount > 0 ? result.GetSimplexVertexCount(simplexIndex) : 0;
+        for(int i = 0; i < simplexVertexCount; i++) {
+            B2Vec2 simplexA = result.GetSimplexPointA(simplexIndex, i);
+            B2Vec2 simplexB = result.GetSimplexPointB(simplexIndex, i);
+            simplexAX[i] = simplexA.GetX(); simplexAY[i] = simplexA.GetY();
+            simplexBX[i] = simplexB.GetX(); simplexBY[i] = simplexB.GetY();
+            simplexWeight[i] = result.GetSimplexWeight(simplexIndex, i);
+            release(simplexB, simplexA);
+        }
         B2Vec2 a = output.GetPointA();
         B2Vec2 b = output.GetPointB();
         B2Vec2 normal = output.GetNormal();
@@ -68,15 +90,15 @@ public final class ShapeDistanceSample extends AbstractBox2DSample {
         normalX = normal.GetX(); normalY = normal.GetY();
         distance = output.GetDistance();
         iterations = output.GetIterations();
-        release(normal, b, a, output, transform, identity, input);
+        release(normal, b, a, output, result, transform, identity, input);
     }
 
     @Override
     public void mouseDown(float px, float py, int button, int modifiers) {
         if(button != 0) return;
         startX = px; startY = py;
-        if((modifiers & 1) != 0) { rotating = true; baseAngle = angle; }
-        else { dragging = true; baseX = x; baseY = y; }
+        if(modifiers == 0 && !rotating) { dragging = true; baseX = x; baseY = y; }
+        else if(modifiers == 1 && !dragging) { rotating = true; baseAngle = angle; }
     }
 
     @Override public void mouseMove(float px, float py) {
@@ -90,10 +112,39 @@ public final class ShapeDistanceSample extends AbstractBox2DSample {
     public void draw(Box2DSampleDraw draw) {
         CollisionSampleSupport.drawProxy(draw, proxyA, 0.0f, 0.0f, 0.0f, 0x00FFFFFF, showIndices);
         CollisionSampleSupport.drawProxy(draw, proxyB, x, y, angle, 0xFFE4C4FF, showIndices);
-        draw.segment(pointAX, pointAY, pointBX, pointBY, 0x696969FF);
-        draw.point(pointAX, pointAY, 8.0f, 0xFFFFFFFF);
-        draw.point(pointBX, pointBY, 8.0f, 0xFFFFFFFF);
-        draw.segment(pointAX, pointAY, pointAX + 0.5f * normalX, pointAY + 0.5f * normalY, 0xFFFF00FF);
+        if(drawSimplex && simplexCount > 0) {
+            if(simplexIndex > 0 && simplexVertexCount > 0) {
+                float witnessAX = simplexAX[0], witnessAY = simplexAY[0];
+                float witnessBX = simplexBX[0], witnessBY = simplexBY[0];
+                if(simplexVertexCount > 1) {
+                    witnessAX = witnessAY = witnessBX = witnessBY = 0.0f;
+                    for(int i = 0; i < simplexVertexCount; i++) {
+                        witnessAX += simplexWeight[i] * simplexAX[i];
+                        witnessAY += simplexWeight[i] * simplexAY[i];
+                        witnessBX += simplexWeight[i] * simplexBX[i];
+                        witnessBY += simplexWeight[i] * simplexBY[i];
+                    }
+                    if(simplexVertexCount == 3) {
+                        witnessBX = witnessAX;
+                        witnessBY = witnessAY;
+                    }
+                }
+                draw.segment(witnessAX, witnessAY, witnessBX, witnessBY, 0xFFFFFFFF);
+                draw.point(witnessAX, witnessAY, 10.0f, 0xFFFFFFFF);
+                draw.point(witnessBX, witnessBY, 10.0f, 0xFFFFFFFF);
+            }
+            int[] colors = {0xFF0000FF, 0x00FF00FF, 0x0000FFFF};
+            for(int i = 0; i < simplexVertexCount; i++) {
+                draw.point(simplexAX[i], simplexAY[i], 10.0f, colors[i]);
+                draw.point(simplexBX[i], simplexBY[i], 10.0f, colors[i]);
+            }
+        }
+        else {
+            draw.segment(pointAX, pointAY, pointBX, pointBY, 0x696969FF);
+            draw.point(pointAX, pointAY, 10.0f, 0xFFFFFFFF);
+            draw.point(pointBX, pointBY, 10.0f, 0xFFFFFFFF);
+            draw.segment(pointAX, pointAY, pointAX + 0.5f * normalX, pointAY + 0.5f * normalY, 0xFFFF00FF);
+        }
     }
 
     @Override
@@ -108,9 +159,26 @@ public final class ShapeDistanceSample extends AbstractBox2DSample {
                 Box2DSampleControl.slider("angle", -PI, PI, 0.01f, () -> angle, v -> angle = v),
                 Box2DSampleControl.checkbox("show indices", () -> showIndices ? 1 : 0, v -> showIndices = v != 0),
                 Box2DSampleControl.checkbox("use cache", () -> useCache ? 1 : 0, v -> useCache = v != 0),
-                Box2DSampleControl.dynamicText(() -> String.format("distance = %.2f, iterations = %d, cache = %d",
-                        distance, iterations, cache.GetCount())),
+                Box2DSampleControl.checkbox("draw simplex", () -> drawSimplex ? 1 : 0, v -> {
+                    drawSimplex = v != 0; simplexIndex = 0;
+                }),
+                Box2DSampleControl.slider("index", 0.0f, 19.0f, 1.0f, () -> simplexIndex,
+                        v -> simplexIndex = Math.max(0, Math.min((int)v, Math.max(0, simplexCount - 1)))),
+                Box2DSampleControl.dynamicText(() -> String.format("distance = %.2f, iterations = %d",
+                        distance, iterations)),
+                Box2DSampleControl.dynamicText(this::cacheText),
                 Box2DSampleControl.text("mouse 1: drag; shift + mouse 1: rotate"));
+    }
+
+    private String cacheText() {
+        int count = cache.GetCount();
+        if(count == 1) return String.format("cache = {%d}, {%d}", cache.GetIndexA(0), cache.GetIndexB(0));
+        if(count == 2) return String.format("cache = {%d, %d}, {%d, %d}",
+                cache.GetIndexA(0), cache.GetIndexA(1), cache.GetIndexB(0), cache.GetIndexB(1));
+        if(count == 3) return String.format("cache = {%d, %d, %d}, {%d, %d, %d}",
+                cache.GetIndexA(0), cache.GetIndexA(1), cache.GetIndexA(2),
+                cache.GetIndexB(0), cache.GetIndexB(1), cache.GetIndexB(2));
+        return "cache = {}";
     }
 
     private void setTypeA(float value) {

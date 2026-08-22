@@ -5,6 +5,7 @@ This guide covers building jBox2D from source and running its sample application
 ## Requirements
 
 - JDK 25 for the full build and FFM runtime.
+- CMake 3.22 or newer for building the original Box2D C samples.
 - A platform C/C++ toolchain: MSVC on Windows, clang or GCC on Linux, or Xcode command-line tools on macOS.
 - Emscripten for the WebAssembly target.
 - Android SDK and NDK for Android native targets. The build uses compile SDK 36 and requires API 29 or newer.
@@ -77,6 +78,23 @@ The builder also exposes `:box2d:builder:jParser_build_ios_jni`, but the reposit
 ## Run the samples
 
 The Java ports of the official Box2D scenarios live in `:samples:shared`. The libGDX and libfdx frontends consume that same catalog and provide their own platform launchers.
+
+### Original Box2D C samples
+
+Build and run the original sample browser from the pinned upstream Box2D source:
+
+```powershell
+.\gradlew.bat :box2d:download:box2d_c_sample_run
+```
+
+The run task uses the original native executable and its UI, providing a direct visual and performance reference for the Java ports. Its configure and build steps are also available separately:
+
+```powershell
+.\gradlew.bat :box2d:download:box2d_c_sample_configure
+.\gradlew.bat :box2d:download:box2d_c_sample_build
+```
+
+Use `-Pbox2dSampleBuildType=Debug` to select another CMake build configuration, or `-Pbox2dCmakeExecutable=<path>` to use a specific CMake executable. These tasks build only the upstream sample application; they do not invoke the jParser native binding tasks.
 
 By default, the samples use the jBox2D projects and native libraries built in this checkout. To run every libGDX and libfdx sample against published artifacts instead, set these versions in `gradle/libs.versions.toml`:
 

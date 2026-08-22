@@ -145,9 +145,9 @@ public final class RayCastSample extends AbstractBox2DSample {
     @Override public void mouseDown(float x, float y, int button, int modifiers) {
         if(button != 0) return;
         startX = x; startY = y;
-        if((modifiers & 1) != 0) { translating = true; baseX = offsetX; baseY = offsetY; }
-        else if((modifiers & 2) != 0) { rotating = true; baseAngle = angle; }
-        else { rayStartX = rayEndX = x; rayStartY = rayEndY = y; rayDrag = true; }
+        if(modifiers == 0) { rayStartX = x; rayStartY = y; rayDrag = true; }
+        else if(modifiers == 1) { translating = true; baseX = offsetX; baseY = offsetY; }
+        else if(modifiers == 2) { rotating = true; baseAngle = angle; }
     }
     @Override public void mouseMove(float x, float y) {
         if(rayDrag) { rayEndX = x; rayEndY = y; }
@@ -167,11 +167,16 @@ public final class RayCastSample extends AbstractBox2DSample {
         if(hit) {
             float endX = rayStartX + hitFraction * (rayEndX - rayStartX);
             float endY = rayStartY + hitFraction * (rayEndY - rayStartY);
-            draw.segment(rayStartX, rayStartY, endX, endY, 0xFFFFFFFF);
-            draw.point(rayStartX, rayStartY, 5.0f, 0x00FF00FF);
-            draw.point(hitX, hitY, 7.0f, 0xFFFFFFFF);
-            draw.segment(hitX, hitY, hitX + normalX, hitY + normalY, 0xEE82EEFF);
-            if(showFraction) draw.worldText(hitX + 0.1f, hitY, String.format("%.2f", hitFraction), 0xFFFFFFFF);
+            if(hitFraction == 0.0f) {
+                draw.point(hitX, hitY, 5.0f, 0xCD853FFF);
+            }
+            else {
+                draw.segment(rayStartX, rayStartY, endX, endY, 0xFFFFFFFF);
+                draw.point(rayStartX, rayStartY, 5.0f, 0x00FF00FF);
+                draw.point(hitX, hitY, 5.0f, 0xFFFFFFFF);
+                draw.segment(endX, endY, endX + normalX, endY + normalY, 0xEE82EEFF);
+            }
+            if(showFraction) draw.worldText(endX + 0.05f, endY - 0.02f, String.format("%.2f", hitFraction), 0xFFFFFFFF);
         }
         else {
             draw.segment(rayStartX, rayStartY, rayEndX, rayEndY, 0xFFFFFFFF);

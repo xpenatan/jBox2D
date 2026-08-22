@@ -104,12 +104,18 @@ public final class Box2DGdxSampleApplication extends ApplicationAdapter {
         buildLoadingUi();
         controller = new Box2DSampleController(new Box2DSampleHost() {
             @Override
-            public void onSampleChanged(Box2DSampleEntry entry, Box2DSample sample) {
+            public void onSampleChanged(Box2DSampleEntry entry, Box2DSample sample, boolean resetView) {
                 if(drawRenderer == null) drawRenderer = new GdxSampleDrawRenderer();
                 currentSample = sample;
                 highlightedSampleIndex = controller.selectedIndex();
-                Box2DSampleCamera camera = entry.camera();
-                setCamera(camera.centerX, camera.centerY, camera.zoom);
+                if(resetView) {
+                    Box2DSampleCamera camera = entry.camera();
+                    setCamera(camera.centerX, camera.centerY, camera.zoom);
+                    drawRenderer.SetUseDrawingBounds(sample.useCameraBounds());
+                }
+                if(resetView || sample.forceDefaultDrawJointsOnRestart()) {
+                    drawRenderer.SetDrawJoints(sample.defaultDrawJoints());
+                }
                 if(titleLabel == null) buildApplicationUi();
                 syncSimulationControls();
                 refreshDynamicControls(true);
@@ -524,6 +530,10 @@ public final class Box2DGdxSampleApplication extends ApplicationAdapter {
                         syncCamera();
                     }
                     drawRenderer.beginFrame();
+                    float halfWidth = 0.5f * worldCamera.viewportWidth;
+                    float halfHeight = 0.5f * worldCamera.viewportHeight;
+                    drawRenderer.setDrawingBounds(cameraCenterX - halfWidth, cameraCenterY - halfHeight,
+                            cameraCenterX + halfWidth, cameraCenterY + halfHeight);
                     drawRenderer.DrawWorld(currentSample.world());
                     currentSample.draw(drawRenderer);
                     drawRenderer.render(worldCamera);

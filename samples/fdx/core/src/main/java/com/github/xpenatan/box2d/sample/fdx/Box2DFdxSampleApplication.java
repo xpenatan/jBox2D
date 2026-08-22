@@ -129,6 +129,10 @@ public final class Box2DFdxSampleApplication extends ApplicationAdapter implemen
                     camera.position(sample.cameraCenterX(), camera.position().y(), camera.position().z()).update();
                 }
                 drawRenderer.beginFrame();
+                float halfWidth = 0.5f * framebufferWidth() * camera.zoom();
+                float halfHeight = 0.5f * framebufferHeight() * camera.zoom();
+                drawRenderer.setDrawingBounds(camera.position().x() - halfWidth, camera.position().y() - halfHeight,
+                        camera.position().x() + halfWidth, camera.position().y() + halfHeight);
                 drawRenderer.DrawWorld(sample.world());
                 sample.draw(drawRenderer);
                 drawRenderer.render(camera);
@@ -150,11 +154,17 @@ public final class Box2DFdxSampleApplication extends ApplicationAdapter implemen
     }
 
     @Override
-    public void onSampleChanged(Box2DSampleEntry entry, Box2DSample sample) {
+    public void onSampleChanged(Box2DSampleEntry entry, Box2DSample sample, boolean resetView) {
         if(drawRenderer == null) drawRenderer = new FdxSampleDrawRenderer(graphics);
         worldDragging = false;
         subStepState.set(controller.settings().subStepCount());
-        if(!preserveCameraOnSampleChange) configureCamera(entry.camera());
+        if(resetView && !preserveCameraOnSampleChange) configureCamera(entry.camera());
+        if(resetView) {
+            drawRenderer.SetUseDrawingBounds(sample.useCameraBounds());
+        }
+        if(resetView || sample.forceDefaultDrawJointsOnRestart()) {
+            drawRenderer.SetDrawJoints(sample.defaultDrawJoints());
+        }
         rebuildControlBindings(sample.controls());
         activeSampleName.set(entry.displayName());
         diagnosticsText.set("");

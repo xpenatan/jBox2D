@@ -9,6 +9,8 @@ import com.github.xpenatan.box2d.B2Vec2;
 
 /** Java port of Box2D 3.1.1's Continuous / Pinball sample. */
 public final class PinballSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean forceDefaultDrawJointsOnRestart() { return true; }
     private final B2Joint leftJoint,rightJoint; private boolean flip;
     public PinballSample(){
         B2Body ground=createStaticBody(0,0,0);addChain(ground,new float[]{-8,6,-8,20,8,20,8,6,0,-2},true,.6f);

@@ -93,7 +93,8 @@ public final class Box2DSampleController {
         }
         Box2DSampleEntry entry = selectedEntry();
         sample = entry.create();
-        host.onSampleChanged(entry, sample);
+        sample.initializeSettings(settings, resetSubStepCount);
+        host.onSampleChanged(entry, sample, resetSubStepCount);
     }
 
     private void disposeSample() {

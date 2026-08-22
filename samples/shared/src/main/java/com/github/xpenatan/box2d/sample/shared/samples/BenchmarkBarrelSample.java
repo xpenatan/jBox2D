@@ -14,6 +14,8 @@ import java.util.List;
 
 /** Java port of Box2D 3.1.1's Benchmark / Barrel sample. */
 public final class BenchmarkBarrelSample extends AbstractBox2DSample {
+    @Override public boolean defaultDrawJoints() { return false; }
+    @Override public boolean forceDefaultDrawJointsOnRestart() { return true; }
     private static final int CIRCLE = 0;
     private static final int CAPSULE = 1;
     private static final int MIX = 2;
@@ -27,15 +29,17 @@ public final class BenchmarkBarrelSample extends AbstractBox2DSample {
         B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
         for(int i = 0; i < 81; i++) {
             B2Shape shape = addOffsetBoxShape(ground, 0.5f, 0.5f, -40.0f + i, 0.0f, 0.0f,
-                    0.0f, 0.6f, 0.0f, 0.0f);
+                    1.0f, 0.6f, 0.0f, 0.0f);
             discardHandle(shape);
         }
         for(int i = 0; i < 100; i++) {
             B2Shape left = addOffsetBoxShape(ground, 0.5f, 0.5f, -40.0f, 1.0f + i, 0.0f,
-                    0.0f, 0.6f, 0.0f, 0.0f);
-            B2Shape right = addOffsetBoxShape(ground, 0.5f, 0.5f, 40.0f, 1.0f + i, 0.0f,
-                    0.0f, 0.6f, 0.0f, 0.0f);
+                    1.0f, 0.6f, 0.0f, 0.0f);
             discardHandle(left);
+        }
+        for(int i = 0; i < 100; i++) {
+            B2Shape right = addOffsetBoxShape(ground, 0.5f, 0.5f, 40.0f, 1.0f + i, 0.0f,
+                    1.0f, 0.6f, 0.0f, 0.0f);
             discardHandle(right);
         }
         B2Shape deepFloor = addSegmentShape(ground, -800.0f, -80.0f, 800.0f, -80.0f,

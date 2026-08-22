@@ -37,7 +37,7 @@ public final class SensorBookendSample extends AbstractBox2DSample {
     }
 
     private B2Shape sensorBox(B2Body body, float hx, float hy, float radius) {
-        B2ShapeDef def = shapeDef(0, .6f, 0, 0);
+        B2ShapeDef def = shapeDef(1, .6f, 0, 0);
         def.SetIsSensor(true);
         def.SetEnableSensorEvents(true);
         B2Polygon box = radius > 0 ? B2Polygon.CreateRoundedBox(hx, hy, radius) : B2Polygon.CreateBox(hx, hy);
@@ -81,6 +81,9 @@ public final class SensorBookendSample extends AbstractBox2DSample {
             release(e);
         }
         release(events);
+        if(visitorShape != null && !visitorShape.IsValid()) { visitorShape = null; visitorId = 0; }
+        if(sensorShape1 != null && !sensorShape1.IsValid()) { sensorShape1 = null; sensorId1 = 0; }
+        if(sensorShape2 != null && !sensorShape2.IsValid()) { sensorShape2 = null; sensorId2 = 0; }
     }
 
     private void update(long sensor, long visitor, int delta) {

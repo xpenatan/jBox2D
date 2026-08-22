@@ -12,7 +12,47 @@ final public class JNI_B2Collision {
 
     public static native void internal_native_deleteNative(long this_addr);
 
+    public static native boolean internal_native_IsValidRay(long origin_addr, long translation_addr, float maxFraction);
+
+    public static native long internal_native_MakeOffsetPolygon_addr(long hull_addr, long position_addr, long rotation_addr);
+
+    public static native long internal_native_MakeOffsetRoundedPolygon_addr(long hull_addr, long position_addr, long rotation_addr, float radius);
+
+    public static native long internal_native_MakeOffsetProxy_addr(long proxy_addr, long position_addr, long rotation_addr);
+
+    public static native long internal_native_ComputeCircleAABB_addr(long circle_addr, long transform_addr);
+
+    public static native long internal_native_ComputeCapsuleAABB_addr(long capsule_addr, long transform_addr);
+
+    public static native long internal_native_ComputePolygonAABB_addr(long polygon_addr, long transform_addr);
+
+    public static native long internal_native_ComputeSegmentAABB_addr(long segment_addr, long transform_addr);
+
+    public static native long internal_native_ComputeCircleMass_addr(long circle_addr, float density);
+
+    public static native long internal_native_ComputeCapsuleMass_addr(long capsule_addr, float density);
+
+    public static native boolean internal_native_PointInCircle(long point_addr, long circle_addr);
+
+    public static native boolean internal_native_PointInCapsule(long point_addr, long capsule_addr);
+
+    public static native boolean internal_native_PointInPolygon(long point_addr, long polygon_addr);
+
+    public static native long internal_native_SegmentDistance_addr(long p1_addr, long q1_addr, long p2_addr, long q2_addr);
+
+    public static native long internal_native_ShapeCastCircle_addr(long input_addr, long circle_addr);
+
+    public static native long internal_native_ShapeCastCapsule_addr(long input_addr, long capsule_addr);
+
+    public static native long internal_native_ShapeCastSegment_addr(long input_addr, long segment_addr);
+
+    public static native long internal_native_ShapeCastPolygon_addr(long input_addr, long polygon_addr);
+
+    public static native long internal_native_TransformPolygon_addr(long transform_addr, long polygon_addr);
+
     public static native long internal_native_ShapeDistance_addr(long input_addr, long cache_addr);
+
+    public static native long internal_native_ShapeDistanceWithSimplexes_addr(long input_addr, long cache_addr, int simplexCapacity);
 
     public static native long internal_native_ShapeCast_addr(long input_addr);
 

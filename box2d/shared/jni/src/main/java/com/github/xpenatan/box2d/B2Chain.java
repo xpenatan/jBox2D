@@ -76,6 +76,14 @@ public final class B2Chain extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Chain.internal_native_Destroy(this_addr);
     }
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Chain.internal_native_GetWorldId(this_addr);
+    }
+
     public int GetSegmentCount() {
         return internal_native_GetSegmentCount(native_address);
     }
@@ -127,5 +135,21 @@ public final class B2Chain extends NativeObject {
 
     public static void internal_native_SetRestitution(long this_addr, float restitution) {
         com.github.xpenatan.box2d.natives.JNI_B2Chain.internal_native_SetRestitution(this_addr, restitution);
+    }
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    public static int internal_native_GetMaterial(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Chain.internal_native_GetMaterial(this_addr);
+    }
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    public static void internal_native_SetMaterial(long this_addr, int material) {
+        com.github.xpenatan.box2d.natives.JNI_B2Chain.internal_native_SetMaterial(this_addr, material);
     }
 }

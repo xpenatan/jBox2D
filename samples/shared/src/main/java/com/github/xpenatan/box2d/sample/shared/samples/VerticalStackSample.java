@@ -85,6 +85,11 @@ public final class VerticalStackSample extends AbstractBox2DSample {
     }
 
     @Override
+    public void keyDown(int key) {
+        if(key == 'B') fireBullets();
+    }
+
+    @Override
     public List<Box2DSampleControl> controls() {
         return Arrays.asList(
                 Box2DSampleControl.combo("Shape", new String[] { "Circle", "Box" }, () -> shapeType,

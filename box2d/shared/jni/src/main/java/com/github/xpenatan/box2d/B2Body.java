@@ -7,8 +7,11 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class B2Body extends NativeObject {
+
+    private NativeString NativeString_TEMP_GEN_0;
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
@@ -29,6 +32,10 @@ public final class B2Body extends NativeObject {
     private B2Vec2 B2Vec2_TEMP_GEN_6;
 
     private B2Vec2 B2Vec2_TEMP_GEN_7;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_8;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_9;
 
     private B2MassData B2MassData_TEMP_GEN_0;
 
@@ -114,6 +121,36 @@ public final class B2Body extends NativeObject {
 
     public static void internal_native_SetType(long this_addr, int type) {
         com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_SetType(this_addr, type);
+    }
+
+    public void SetName(String name) {
+        internal_native_SetName(native_address, name);
+    }
+
+    public static void internal_native_SetName(long this_addr, String name) {
+        com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_SetName(this_addr, name);
+    }
+
+    public NativeString GetName() {
+        long addr = internal_native_GetName_addr(native_address);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetName_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetName_addr(this_addr);
+    }
+
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetWorldId(this_addr);
     }
 
     public B2Vec2 GetPosition() {
@@ -268,6 +305,34 @@ public final class B2Body extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_SetAngularVelocity(this_addr, velocity);
     }
 
+    public B2Vec2 GetLocalPointVelocity(B2Vec2 localPoint) {
+        long addr = internal_native_GetLocalPointVelocity_addr(native_address, localPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_6 == null)
+            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_6;
+    }
+
+    public static long internal_native_GetLocalPointVelocity_addr(long this_addr, long localPoint_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetLocalPointVelocity_addr(this_addr, localPoint_addr);
+    }
+
+    public B2Vec2 GetWorldPointVelocity(B2Vec2 worldPoint) {
+        long addr = internal_native_GetWorldPointVelocity_addr(native_address, worldPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_7 == null)
+            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_7;
+    }
+
+    public static long internal_native_GetWorldPointVelocity_addr(long this_addr, long worldPoint_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetWorldPointVelocity_addr(this_addr, worldPoint_addr);
+    }
+
     public void ApplyForce(B2Vec2 force, B2Vec2 point, boolean wake) {
         internal_native_ApplyForce(native_address, force.native_address, point.native_address, wake);
     }
@@ -336,10 +401,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetLocalCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_6 == null)
-            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_6;
+        if (B2Vec2_TEMP_GEN_8 == null)
+            B2Vec2_TEMP_GEN_8 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_8.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_8;
     }
 
     public static long internal_native_GetLocalCenterOfMass_addr(long this_addr) {
@@ -350,10 +415,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetWorldCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_7 == null)
-            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_7;
+        if (B2Vec2_TEMP_GEN_9 == null)
+            B2Vec2_TEMP_GEN_9 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_9.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_9;
     }
 
     public static long internal_native_GetWorldCenterOfMass_addr(long this_addr) {
@@ -454,6 +519,27 @@ public final class B2Body extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_SetSleepThreshold(this_addr, threshold);
     }
 
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    public static int internal_native_GetContactCapacity(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetContactCapacity(this_addr);
+    }
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        long addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    public static long internal_native_GetContactData_addr(long this_addr, int capacity) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_GetContactData_addr(this_addr, capacity);
+    }
+
     public boolean HasSupportingContact(float minimumNormalY, int capacity) {
         return internal_native_HasSupportingContact(native_address, minimumNormalY, capacity);
     }
@@ -548,6 +634,22 @@ public final class B2Body extends NativeObject {
 
     public static void internal_native_SetBullet(long this_addr, boolean bullet) {
         com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_SetBullet(this_addr, bullet);
+    }
+
+    public void EnableContactEvents(boolean enabled) {
+        internal_native_EnableContactEvents(native_address, enabled);
+    }
+
+    public static void internal_native_EnableContactEvents(long this_addr, boolean enabled) {
+        com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_EnableContactEvents(this_addr, enabled);
+    }
+
+    public void EnableHitEvents(boolean enabled) {
+        internal_native_EnableHitEvents(native_address, enabled);
+    }
+
+    public static void internal_native_EnableHitEvents(long this_addr, boolean enabled) {
+        com.github.xpenatan.box2d.natives.JNI_B2Body.internal_native_EnableHitEvents(this_addr, enabled);
     }
 
     public int GetShapeCount() {

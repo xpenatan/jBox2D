@@ -70,6 +70,13 @@ public final class B2Chain extends NativeObject {
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2chain_destroy")
     public static native void internal_native_Destroy(long this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2chain_getworldid")
+    public static native long internal_native_GetWorldId(long this_addr);
+
     public int GetSegmentCount() {
         return internal_native_GetSegmentCount(native_address);
     }
@@ -116,4 +123,18 @@ public final class B2Chain extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2chain_setrestitution")
     public static native void internal_native_SetRestitution(long this_addr, float restitution);
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2chain_getmaterial")
+    public static native int internal_native_GetMaterial(long this_addr);
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2chain_setmaterial")
+    public static native void internal_native_SetMaterial(long this_addr, int material);
 }

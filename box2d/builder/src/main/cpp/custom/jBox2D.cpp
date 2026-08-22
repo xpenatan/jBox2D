@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cfloat>
+#include <utility>
 
 namespace JBox2D {
 
@@ -28,6 +29,11 @@ float B2Vec2::Normalize() {
 }
 bool B2Vec2::IsValid() const { return b2IsValidVec2(value); }
 
+B2CosSin::B2CosSin() : value{} {}
+B2CosSin::B2CosSin(b2CosSin value) : value(value) {}
+float B2CosSin::GetCosine() const { return value.cosine; }
+float B2CosSin::GetSine() const { return value.sine; }
+
 B2Rot::B2Rot() : value(b2Rot_identity) {}
 B2Rot::B2Rot(float radians) : value(b2MakeRot(radians)) {}
 B2Rot::B2Rot(float cosine, float sine) : value{cosine, sine} {}
@@ -37,6 +43,7 @@ float B2Rot::GetSine() const { return value.s; }
 float B2Rot::GetAngle() const { return b2Rot_GetAngle(value); }
 void B2Rot::Set(float radians) { value = b2MakeRot(radians); }
 void B2Rot::SetIdentity() { value = b2Rot_identity; }
+bool B2Rot::IsValid() const { return b2IsValidRotation(value); }
 void B2Rot::PreMultiply(const B2Rot& rotation) { value = b2MulRot(rotation.value, value); }
 float B2Rot::RelativeAngle(const B2Rot& other) const { return b2RelativeAngle(value, other.value); }
 B2Vec2 B2Rot::RotateVector(const B2Vec2& vector) const { return B2Vec2(b2RotateVector(value, vector.value)); }
@@ -68,6 +75,15 @@ float B2AABB::GetPerimeter() const {
 }
 bool B2AABB::IsValid() const { return b2IsValidAABB(value); }
 bool B2AABB::Contains(const B2AABB& other) const { return b2AABB_Contains(value, other.value); }
+
+B2Plane::B2Plane() : value{{0.0f, 1.0f}, 0.0f} {}
+B2Plane::B2Plane(const B2Vec2& normal, float offset) : value{normal.value, offset} {}
+B2Plane::B2Plane(b2Plane value) : value(value) {}
+B2Vec2 B2Plane::GetNormal() const { return B2Vec2(value.normal); }
+void B2Plane::SetNormal(const B2Vec2& normal) { value.normal = normal.value; }
+float B2Plane::GetOffset() const { return value.offset; }
+void B2Plane::SetOffset(float offset) { value.offset = offset; }
+bool B2Plane::IsValid() const { return b2IsValidPlane(value); }
 
 B2Circle::B2Circle() : value{{0.0f, 0.0f}, 0.0f} {}
 B2Circle::B2Circle(const B2Vec2& center, float radius) : value{center.value, radius} {}
@@ -185,9 +201,21 @@ void B2ShapeProxy::SetPolygon(const B2Polygon& polygon) {
     value = b2MakeProxy(p.vertices, p.count, p.radius);
 }
 
+B2ShapeCastInput::B2ShapeCastInput() : value{} { value.maxFraction = 1.0f; }
+B2ShapeProxy B2ShapeCastInput::GetProxy() const { return B2ShapeProxy(value.proxy); }
+void B2ShapeCastInput::SetProxy(const B2ShapeProxy& proxy) { value.proxy = proxy.value; }
+B2Vec2 B2ShapeCastInput::GetTranslation() const { return B2Vec2(value.translation); }
+void B2ShapeCastInput::SetTranslation(const B2Vec2& translation) { value.translation = translation.value; }
+float B2ShapeCastInput::GetMaxFraction() const { return value.maxFraction; }
+void B2ShapeCastInput::SetMaxFraction(float fraction) { value.maxFraction = fraction; }
+bool B2ShapeCastInput::GetCanEncroach() const { return value.canEncroach; }
+void B2ShapeCastInput::SetCanEncroach(bool canEncroach) { value.canEncroach = canEncroach; }
+
 B2SimplexCache::B2SimplexCache() : value{} {}
 void B2SimplexCache::Clear() { value = {}; }
 int B2SimplexCache::GetCount() const { return value.count; }
+int B2SimplexCache::GetIndexA(int index) const { return index >= 0 && index < value.count ? value.indexA[index] : -1; }
+int B2SimplexCache::GetIndexB(int index) const { return index >= 0 && index < value.count ? value.indexB[index] : -1; }
 
 B2DistanceInput::B2DistanceInput() : value{} {
     value.transformA = b2Transform_identity;
@@ -328,6 +356,7 @@ int B2DynamicTree::GetProxyCount() const { return b2DynamicTree_GetProxyCount(&m
 int B2DynamicTree::Rebuild(bool fullBuild) { return b2DynamicTree_Rebuild(&m_tree, fullBuild); }
 int B2DynamicTree::GetByteCount() const { return b2DynamicTree_GetByteCount(&m_tree); }
 void B2DynamicTree::Validate() const { b2DynamicTree_Validate(&m_tree); }
+void B2DynamicTree::ValidateNoEnlarged() const { b2DynamicTree_ValidateNoEnlarged(&m_tree); }
 B2TreeResult* B2DynamicTree::Query(const B2AABB& aabb, long long maskBits) const {
     B2TreeResult* result = new B2TreeResult();
     b2TreeStats stats = b2DynamicTree_Query(&m_tree, aabb.value, static_cast<uint64_t>(maskBits),
@@ -678,6 +707,14 @@ float B2CastResult::GetFraction() const { return value.fraction; }
 int B2CastResult::GetIterations() const { return value.iterations; }
 bool B2CastResult::GetHit() const { return value.hit; }
 
+B2SegmentDistanceResult::B2SegmentDistanceResult() : value{} {}
+B2SegmentDistanceResult::B2SegmentDistanceResult(b2SegmentDistanceResult value) : value(value) {}
+B2Vec2 B2SegmentDistanceResult::GetClosest1() const { return B2Vec2(value.closest1); }
+B2Vec2 B2SegmentDistanceResult::GetClosest2() const { return B2Vec2(value.closest2); }
+float B2SegmentDistanceResult::GetFraction1() const { return value.fraction1; }
+float B2SegmentDistanceResult::GetFraction2() const { return value.fraction2; }
+float B2SegmentDistanceResult::GetDistanceSquared() const { return value.distanceSquared; }
+
 B2RayResult::B2RayResult() : value{} {}
 B2RayResult::B2RayResult(b2RayResult value) : value(value) {}
 long long B2RayResult::GetShapeId() const { return static_cast<long long>(b2StoreShapeId(value.shapeId)); }
@@ -711,8 +748,188 @@ B2ManifoldPoint B2Manifold::GetPoint(int index) const {
     return checked >= 0 ? B2ManifoldPoint(value.points[checked]) : B2ManifoldPoint();
 }
 
+B2ShapeDistanceResult::B2ShapeDistanceResult() : output(), simplexes() {}
+B2ShapeDistanceResult::B2ShapeDistanceResult(b2DistanceOutput value, const b2Simplex* values, int count)
+    : output(value), simplexes() {
+    if(values != nullptr && count > 0) simplexes.assign(values, values + count);
+}
+B2DistanceOutput B2ShapeDistanceResult::GetOutput() const { return output; }
+int B2ShapeDistanceResult::GetSimplexCount() const { return static_cast<int>(simplexes.size()); }
+int B2ShapeDistanceResult::GetSimplexVertexCount(int simplexIndex) const {
+    int checked = checkedIndex(simplexIndex, static_cast<int>(simplexes.size()));
+    return checked >= 0 ? simplexes[checked].count : 0;
+}
+static const b2SimplexVertex* getSimplexVertex(const std::vector<b2Simplex>& simplexes,
+                                               int simplexIndex, int vertexIndex) {
+    int checkedSimplex = checkedIndex(simplexIndex, static_cast<int>(simplexes.size()));
+    if(checkedSimplex < 0) return nullptr;
+    const b2Simplex& simplex = simplexes[checkedSimplex];
+    if(checkedIndex(vertexIndex, simplex.count) < 0) return nullptr;
+    if(vertexIndex == 0) return &simplex.v1;
+    if(vertexIndex == 1) return &simplex.v2;
+    return &simplex.v3;
+}
+B2Vec2 B2ShapeDistanceResult::GetSimplexPointA(int simplexIndex, int vertexIndex) const {
+    const b2SimplexVertex* vertex = getSimplexVertex(simplexes, simplexIndex, vertexIndex);
+    return B2Vec2(vertex != nullptr ? vertex->wA : b2Vec2_zero);
+}
+B2Vec2 B2ShapeDistanceResult::GetSimplexPointB(int simplexIndex, int vertexIndex) const {
+    const b2SimplexVertex* vertex = getSimplexVertex(simplexes, simplexIndex, vertexIndex);
+    return B2Vec2(vertex != nullptr ? vertex->wB : b2Vec2_zero);
+}
+float B2ShapeDistanceResult::GetSimplexWeight(int simplexIndex, int vertexIndex) const {
+    const b2SimplexVertex* vertex = getSimplexVertex(simplexes, simplexIndex, vertexIndex);
+    return vertex != nullptr ? vertex->a : 0.0f;
+}
+
+B2ContactDataItem::B2ContactDataItem() : value{} {}
+B2ContactDataItem::B2ContactDataItem(b2ContactData value) : value(value) {}
+long long B2ContactDataItem::GetShapeIdA() const {
+    return static_cast<long long>(b2StoreShapeId(value.shapeIdA));
+}
+long long B2ContactDataItem::GetShapeIdB() const {
+    return static_cast<long long>(b2StoreShapeId(value.shapeIdB));
+}
+B2Manifold B2ContactDataItem::GetManifold() const { return B2Manifold(value.manifold); }
+
+B2ContactDataResult::B2ContactDataResult() : contacts() {}
+B2ContactDataResult::B2ContactDataResult(std::vector<b2ContactData> values) : contacts(std::move(values)) {}
+int B2ContactDataResult::GetCount() const { return static_cast<int>(contacts.size()); }
+B2ContactDataItem B2ContactDataResult::GetContact(int index) const {
+    int checked = checkedIndex(index, static_cast<int>(contacts.size()));
+    return checked >= 0 ? B2ContactDataItem(contacts[checked]) : B2ContactDataItem();
+}
+
+B2ConstraintTuning::B2ConstraintTuning() : hertz(0.0f), dampingRatio(0.0f) {}
+B2ConstraintTuning::B2ConstraintTuning(float hertz, float dampingRatio)
+    : hertz(hertz), dampingRatio(dampingRatio) {}
+float B2ConstraintTuning::GetHertz() const { return hertz; }
+float B2ConstraintTuning::GetDampingRatio() const { return dampingRatio; }
+
+B2Profile::B2Profile() : value{} {}
+B2Profile::B2Profile(b2Profile value) : value(value) {}
+#define PROFILE_GETTER(Name, field) float B2Profile::Get##Name() const { return value.field; }
+PROFILE_GETTER(Step, step)
+PROFILE_GETTER(Pairs, pairs)
+PROFILE_GETTER(Collide, collide)
+PROFILE_GETTER(Solve, solve)
+PROFILE_GETTER(MergeIslands, mergeIslands)
+PROFILE_GETTER(PrepareStages, prepareStages)
+PROFILE_GETTER(SolveConstraints, solveConstraints)
+PROFILE_GETTER(PrepareConstraints, prepareConstraints)
+PROFILE_GETTER(IntegrateVelocities, integrateVelocities)
+PROFILE_GETTER(WarmStart, warmStart)
+PROFILE_GETTER(SolveImpulses, solveImpulses)
+PROFILE_GETTER(IntegratePositions, integratePositions)
+PROFILE_GETTER(RelaxImpulses, relaxImpulses)
+PROFILE_GETTER(ApplyRestitution, applyRestitution)
+PROFILE_GETTER(StoreImpulses, storeImpulses)
+PROFILE_GETTER(SplitIslands, splitIslands)
+PROFILE_GETTER(Transforms, transforms)
+PROFILE_GETTER(HitEvents, hitEvents)
+PROFILE_GETTER(Refit, refit)
+PROFILE_GETTER(Bullets, bullets)
+PROFILE_GETTER(SleepIslands, sleepIslands)
+PROFILE_GETTER(Sensors, sensors)
+#undef PROFILE_GETTER
+
+B2Counters::B2Counters() : value{} {}
+B2Counters::B2Counters(b2Counters value) : value(value) {}
+int B2Counters::GetBodyCount() const { return value.bodyCount; }
+int B2Counters::GetShapeCount() const { return value.shapeCount; }
+int B2Counters::GetContactCount() const { return value.contactCount; }
+int B2Counters::GetJointCount() const { return value.jointCount; }
+int B2Counters::GetIslandCount() const { return value.islandCount; }
+int B2Counters::GetStackUsed() const { return value.stackUsed; }
+int B2Counters::GetStaticTreeHeight() const { return value.staticTreeHeight; }
+int B2Counters::GetTreeHeight() const { return value.treeHeight; }
+int B2Counters::GetByteCount() const { return value.byteCount; }
+int B2Counters::GetTaskCount() const { return value.taskCount; }
+int B2Counters::GetColorCountLength() const { return 12; }
+int B2Counters::GetColorCount(int index) const {
+    return checkedIndex(index, 12) >= 0 ? value.colorCounts[index] : 0;
+}
+
+bool B2Collision::IsValidRay(const B2Vec2& origin, const B2Vec2& translation, float maxFraction) {
+    b2RayCastInput input{origin.value, translation.value, maxFraction};
+    return b2IsValidRay(&input);
+}
+B2Polygon B2Collision::MakeOffsetPolygon(const B2Hull& hull, const B2Vec2& position,
+                                          const B2Rot& rotation) {
+    return B2Polygon(b2MakeOffsetPolygon(hull.GetHandle(), position.value, rotation.value));
+}
+B2Polygon B2Collision::MakeOffsetRoundedPolygon(const B2Hull& hull, const B2Vec2& position,
+                                                 const B2Rot& rotation, float radius) {
+    return B2Polygon(b2MakeOffsetRoundedPolygon(hull.GetHandle(), position.value, rotation.value, radius));
+}
+B2ShapeProxy B2Collision::MakeOffsetProxy(const B2ShapeProxy& proxy, const B2Vec2& position,
+                                           const B2Rot& rotation) {
+    return B2ShapeProxy(b2MakeOffsetProxy(proxy.value.points, proxy.value.count, proxy.value.radius,
+                                          position.value, rotation.value));
+}
+B2AABB B2Collision::ComputeCircleAABB(const B2Circle& circle, const B2Transform& transform) {
+    return B2AABB(b2ComputeCircleAABB(&circle.value, transform.value));
+}
+B2AABB B2Collision::ComputeCapsuleAABB(const B2Capsule& capsule, const B2Transform& transform) {
+    return B2AABB(b2ComputeCapsuleAABB(&capsule.value, transform.value));
+}
+B2AABB B2Collision::ComputePolygonAABB(const B2Polygon& polygon, const B2Transform& transform) {
+    b2Polygon value = polygon.GetHandle();
+    return B2AABB(b2ComputePolygonAABB(&value, transform.value));
+}
+B2AABB B2Collision::ComputeSegmentAABB(const B2Segment& segment, const B2Transform& transform) {
+    return B2AABB(b2ComputeSegmentAABB(&segment.value, transform.value));
+}
+B2MassData B2Collision::ComputeCircleMass(const B2Circle& circle, float density) {
+    return B2MassData(b2ComputeCircleMass(&circle.value, density));
+}
+B2MassData B2Collision::ComputeCapsuleMass(const B2Capsule& capsule, float density) {
+    return B2MassData(b2ComputeCapsuleMass(&capsule.value, density));
+}
+bool B2Collision::PointInCircle(const B2Vec2& point, const B2Circle& circle) {
+    return b2PointInCircle(point.value, &circle.value);
+}
+bool B2Collision::PointInCapsule(const B2Vec2& point, const B2Capsule& capsule) {
+    return b2PointInCapsule(point.value, &capsule.value);
+}
+bool B2Collision::PointInPolygon(const B2Vec2& point, const B2Polygon& polygon) {
+    b2Polygon value = polygon.GetHandle();
+    return b2PointInPolygon(point.value, &value);
+}
+B2SegmentDistanceResult B2Collision::SegmentDistance(const B2Vec2& p1, const B2Vec2& q1,
+                                                      const B2Vec2& p2, const B2Vec2& q2) {
+    return B2SegmentDistanceResult(b2SegmentDistance(p1.value, q1.value, p2.value, q2.value));
+}
+B2CastResult B2Collision::ShapeCastCircle(const B2ShapeCastInput& input, const B2Circle& circle) {
+    return B2CastResult(b2ShapeCastCircle(&input.value, &circle.value));
+}
+B2CastResult B2Collision::ShapeCastCapsule(const B2ShapeCastInput& input, const B2Capsule& capsule) {
+    return B2CastResult(b2ShapeCastCapsule(&input.value, &capsule.value));
+}
+B2CastResult B2Collision::ShapeCastSegment(const B2ShapeCastInput& input, const B2Segment& segment) {
+    return B2CastResult(b2ShapeCastSegment(&input.value, &segment.value));
+}
+B2CastResult B2Collision::ShapeCastPolygon(const B2ShapeCastInput& input, const B2Polygon& polygon) {
+    b2Polygon value = polygon.GetHandle();
+    return B2CastResult(b2ShapeCastPolygon(&input.value, &value));
+}
+B2Polygon B2Collision::TransformPolygon(const B2Transform& transform, const B2Polygon& polygon) {
+    b2Polygon value = polygon.GetHandle();
+    return B2Polygon(b2TransformPolygon(transform.value, &value));
+}
+
 B2DistanceOutput B2Collision::ShapeDistance(const B2DistanceInput& input, B2SimplexCache& cache) {
     return B2DistanceOutput(b2ShapeDistance(&input.value, &cache.value, nullptr, 0));
+}
+B2ShapeDistanceResult* B2Collision::ShapeDistanceWithSimplexes(const B2DistanceInput& input,
+                                                               B2SimplexCache& cache,
+                                                               int simplexCapacity) {
+    int capacity = std::max(0, std::min(simplexCapacity, 64));
+    std::vector<b2Simplex> simplexes(capacity);
+    b2DistanceOutput output = b2ShapeDistance(&input.value, &cache.value,
+                                               capacity > 0 ? simplexes.data() : nullptr, capacity);
+    int count = std::min(output.simplexCount, capacity);
+    return new B2ShapeDistanceResult(output, simplexes.data(), count);
 }
 B2CastResult B2Collision::ShapeCast(const B2ShapeCastPairInput& input) {
     return B2CastResult(b2ShapeCast(&input.value));
@@ -967,6 +1184,14 @@ bool B2Body::IsValid() const { return b2Body_IsValid(m_bodyId); }
 void B2Body::Destroy() { if(IsValid()) b2DestroyBody(m_bodyId); m_bodyId = b2_nullBodyId; }
 int B2Body::GetType() const { return static_cast<int>(b2Body_GetType(m_bodyId)); }
 void B2Body::SetType(int type) { b2Body_SetType(m_bodyId, static_cast<b2BodyType>(type)); }
+void B2Body::SetName(const char* name) { b2Body_SetName(m_bodyId, name != nullptr ? name : ""); }
+NativeString B2Body::GetName() const {
+    const char* name = b2Body_GetName(m_bodyId);
+    return NativeString(name != nullptr ? name : "");
+}
+long long B2Body::GetWorldId() const {
+    return static_cast<long long>(b2StoreWorldId(b2Body_GetWorld(m_bodyId)));
+}
 B2Vec2 B2Body::GetPosition() const { return B2Vec2(b2Body_GetPosition(m_bodyId)); }
 B2Rot B2Body::GetRotation() const { return B2Rot(b2Body_GetRotation(m_bodyId)); }
 B2Transform B2Body::GetTransform() const { return B2Transform(b2Body_GetTransform(m_bodyId)); }
@@ -980,6 +1205,12 @@ B2Vec2 B2Body::GetLinearVelocity() const { return B2Vec2(b2Body_GetLinearVelocit
 void B2Body::SetLinearVelocity(const B2Vec2& v) { b2Body_SetLinearVelocity(m_bodyId, v.value); }
 float B2Body::GetAngularVelocity() const { return b2Body_GetAngularVelocity(m_bodyId); }
 void B2Body::SetAngularVelocity(float v) { b2Body_SetAngularVelocity(m_bodyId, v); }
+B2Vec2 B2Body::GetLocalPointVelocity(const B2Vec2& point) const {
+    return B2Vec2(b2Body_GetLocalPointVelocity(m_bodyId, point.value));
+}
+B2Vec2 B2Body::GetWorldPointVelocity(const B2Vec2& point) const {
+    return B2Vec2(b2Body_GetWorldPointVelocity(m_bodyId, point.value));
+}
 void B2Body::ApplyForce(const B2Vec2& f, const B2Vec2& p, bool wake) { b2Body_ApplyForce(m_bodyId, f.value, p.value, wake); }
 void B2Body::ApplyForceToCenter(const B2Vec2& f, bool wake) { b2Body_ApplyForceToCenter(m_bodyId, f.value, wake); }
 void B2Body::ApplyTorque(float torque, bool wake) { b2Body_ApplyTorque(m_bodyId, torque, wake); }
@@ -1001,6 +1232,14 @@ float B2Body::GetGravityScale() const { return b2Body_GetGravityScale(m_bodyId);
 void B2Body::SetGravityScale(float v) { b2Body_SetGravityScale(m_bodyId, v); }
 float B2Body::GetSleepThreshold() const { return b2Body_GetSleepThreshold(m_bodyId); }
 void B2Body::SetSleepThreshold(float v) { b2Body_SetSleepThreshold(m_bodyId, v); }
+int B2Body::GetContactCapacity() const { return b2Body_GetContactCapacity(m_bodyId); }
+B2ContactDataResult* B2Body::GetContactData(int capacity) const {
+    int requested = std::max(0, std::min(capacity, b2Body_GetContactCapacity(m_bodyId)));
+    std::vector<b2ContactData> contacts(requested);
+    int count = requested > 0 ? b2Body_GetContactData(m_bodyId, contacts.data(), requested) : 0;
+    contacts.resize(std::max(0, count));
+    return new B2ContactDataResult(std::move(contacts));
+}
 bool B2Body::HasSupportingContact(float minimumNormalY, int capacity) const {
     int available = b2Body_GetContactCapacity(m_bodyId);
     int requested = std::max(0, std::min(capacity, available));
@@ -1026,6 +1265,8 @@ bool B2Body::IsFixedRotation() const { return b2Body_IsFixedRotation(m_bodyId); 
 void B2Body::SetFixedRotation(bool v) { b2Body_SetFixedRotation(m_bodyId, v); }
 bool B2Body::IsBullet() const { return b2Body_IsBullet(m_bodyId); }
 void B2Body::SetBullet(bool v) { b2Body_SetBullet(m_bodyId, v); }
+void B2Body::EnableContactEvents(bool v) { b2Body_EnableContactEvents(m_bodyId, v); }
+void B2Body::EnableHitEvents(bool v) { b2Body_EnableHitEvents(m_bodyId, v); }
 int B2Body::GetShapeCount() const { return b2Body_GetShapeCount(m_bodyId); }
 B2Shape* B2Body::GetShape(int index) const {
     int count = b2Body_GetShapeCount(m_bodyId);
@@ -1061,6 +1302,9 @@ bool B2Shape::IsValid() const { return b2Shape_IsValid(m_shapeId); }
 void B2Shape::Destroy(bool update) { if(IsValid()) b2DestroyShape(m_shapeId, update); m_shapeId = b2_nullShapeId; }
 int B2Shape::GetType() const { return static_cast<int>(b2Shape_GetType(m_shapeId)); }
 long long B2Shape::GetBodyId() const { return static_cast<long long>(b2StoreBodyId(b2Shape_GetBody(m_shapeId))); }
+long long B2Shape::GetWorldId() const {
+    return static_cast<long long>(b2StoreWorldId(b2Shape_GetWorld(m_shapeId)));
+}
 bool B2Shape::IsSensor() const { return b2Shape_IsSensor(m_shapeId); }
 float B2Shape::GetDensity() const { return b2Shape_GetDensity(m_shapeId); }
 void B2Shape::SetDensity(float v, bool update) { b2Shape_SetDensity(m_shapeId, v, update); }
@@ -1068,6 +1312,8 @@ float B2Shape::GetFriction() const { return b2Shape_GetFriction(m_shapeId); }
 void B2Shape::SetFriction(float v) { b2Shape_SetFriction(m_shapeId, v); }
 float B2Shape::GetRestitution() const { return b2Shape_GetRestitution(m_shapeId); }
 void B2Shape::SetRestitution(float v) { b2Shape_SetRestitution(m_shapeId, v); }
+int B2Shape::GetMaterial() const { return b2Shape_GetMaterial(m_shapeId); }
+void B2Shape::SetMaterial(int material) { b2Shape_SetMaterial(m_shapeId, material); }
 B2SurfaceMaterial B2Shape::GetSurfaceMaterial() const { return B2SurfaceMaterial(b2Shape_GetSurfaceMaterial(m_shapeId)); }
 void B2Shape::SetSurfaceMaterial(const B2SurfaceMaterial& material) { b2Shape_SetSurfaceMaterial(m_shapeId, material.value); }
 B2Filter B2Shape::GetFilter() const { return B2Filter(b2Shape_GetFilter(m_shapeId)); }
@@ -1091,6 +1337,10 @@ B2Capsule B2Shape::GetCapsule() const { return B2Capsule(b2Shape_GetCapsule(m_sh
 void B2Shape::SetCapsule(const B2Capsule& capsule) { b2Shape_SetCapsule(m_shapeId, &capsule.value); }
 B2Segment B2Shape::GetSegment() const { return B2Segment(b2Shape_GetSegment(m_shapeId)); }
 void B2Shape::SetSegment(const B2Segment& segment) { b2Shape_SetSegment(m_shapeId, &segment.value); }
+B2ChainSegment B2Shape::GetChainSegment() const { return B2ChainSegment(b2Shape_GetChainSegment(m_shapeId)); }
+long long B2Shape::GetParentChainId() const {
+    return static_cast<long long>(b2StoreChainId(b2Shape_GetParentChain(m_shapeId)));
+}
 B2Polygon* B2Shape::GetPolygon() const { return new B2Polygon(b2Shape_GetPolygon(m_shapeId)); }
 void B2Shape::SetPolygon(const B2Polygon& polygon) {
     b2Polygon value = polygon.GetHandle();
@@ -1137,6 +1387,14 @@ B2WorldOverlapResult* B2Shape::GetSensorOverlaps() const {
     }
     return result;
 }
+int B2Shape::GetContactCapacity() const { return b2Shape_GetContactCapacity(m_shapeId); }
+B2ContactDataResult* B2Shape::GetContactData(int capacity) const {
+    int requested = std::max(0, std::min(capacity, b2Shape_GetContactCapacity(m_shapeId)));
+    std::vector<b2ContactData> contacts(requested);
+    int count = requested > 0 ? b2Shape_GetContactData(m_shapeId, contacts.data(), requested) : 0;
+    contacts.resize(std::max(0, count));
+    return new B2ContactDataResult(std::move(contacts));
+}
 B2AABB B2Shape::GetAABB() const { return B2AABB(b2Shape_GetAABB(m_shapeId)); }
 B2MassData B2Shape::GetMassData() const { return B2MassData(b2Shape_GetMassData(m_shapeId)); }
 B2Vec2 B2Shape::GetClosestPoint(const B2Vec2& target) const { return B2Vec2(b2Shape_GetClosestPoint(m_shapeId, target.value)); }
@@ -1147,6 +1405,9 @@ B2Chain::B2Chain(b2ChainId chainId) : m_chainId(chainId) {}
 long long B2Chain::GetId() const { return static_cast<long long>(b2StoreChainId(m_chainId)); }
 bool B2Chain::IsValid() const { return b2Chain_IsValid(m_chainId); }
 void B2Chain::Destroy() { if(IsValid()) b2DestroyChain(m_chainId); m_chainId = b2_nullChainId; }
+long long B2Chain::GetWorldId() const {
+    return static_cast<long long>(b2StoreWorldId(b2Chain_GetWorld(m_chainId)));
+}
 int B2Chain::GetSegmentCount() const { return b2Chain_GetSegmentCount(m_chainId); }
 B2Shape* B2Chain::GetSegment(int index) const {
     int count = b2Chain_GetSegmentCount(m_chainId);
@@ -1159,6 +1420,8 @@ float B2Chain::GetFriction() const { return b2Chain_GetFriction(m_chainId); }
 void B2Chain::SetFriction(float v) { b2Chain_SetFriction(m_chainId, v); }
 float B2Chain::GetRestitution() const { return b2Chain_GetRestitution(m_chainId); }
 void B2Chain::SetRestitution(float v) { b2Chain_SetRestitution(m_chainId, v); }
+int B2Chain::GetMaterial() const { return b2Chain_GetMaterial(m_chainId); }
+void B2Chain::SetMaterial(int material) { b2Chain_SetMaterial(m_chainId, material); }
 
 B2Joint::B2Joint() : m_jointId(b2_nullJointId) {}
 B2Joint::B2Joint(long long jointId) : m_jointId(loadJointId(jointId)) {}
@@ -1169,12 +1432,23 @@ void B2Joint::Destroy() { if(IsValid()) b2DestroyJoint(m_jointId); m_jointId = b
 int B2Joint::GetType() const { return static_cast<int>(b2Joint_GetType(m_jointId)); }
 long long B2Joint::GetBodyIdA() const { return static_cast<long long>(b2StoreBodyId(b2Joint_GetBodyA(m_jointId))); }
 long long B2Joint::GetBodyIdB() const { return static_cast<long long>(b2StoreBodyId(b2Joint_GetBodyB(m_jointId))); }
+long long B2Joint::GetWorldId() const {
+    return static_cast<long long>(b2StoreWorldId(b2Joint_GetWorld(m_jointId)));
+}
 B2Vec2 B2Joint::GetLocalAnchorA() const { return B2Vec2(b2Joint_GetLocalAnchorA(m_jointId)); }
 void B2Joint::SetLocalAnchorA(const B2Vec2& v) { b2Joint_SetLocalAnchorA(m_jointId, v.value); }
 B2Vec2 B2Joint::GetLocalAnchorB() const { return B2Vec2(b2Joint_GetLocalAnchorB(m_jointId)); }
 void B2Joint::SetLocalAnchorB(const B2Vec2& v) { b2Joint_SetLocalAnchorB(m_jointId, v.value); }
+B2Vec2 B2Joint::GetLocalAxisA() const { return B2Vec2(b2Joint_GetLocalAxisA(m_jointId)); }
+void B2Joint::SetLocalAxisA(const B2Vec2& v) { b2Joint_SetLocalAxisA(m_jointId, v.value); }
 float B2Joint::GetReferenceAngle() const { return b2Joint_GetReferenceAngle(m_jointId); }
 void B2Joint::SetReferenceAngle(float v) { b2Joint_SetReferenceAngle(m_jointId, v); }
+B2ConstraintTuning B2Joint::GetConstraintTuning() const {
+    float hertz = 0.0f;
+    float dampingRatio = 0.0f;
+    b2Joint_GetConstraintTuning(m_jointId, &hertz, &dampingRatio);
+    return B2ConstraintTuning(hertz, dampingRatio);
+}
 void B2Joint::SetConstraintTuning(float hertz, float dampingRatio) {
     b2Joint_SetConstraintTuning(m_jointId, hertz, dampingRatio);
 }
@@ -1187,58 +1461,111 @@ float B2Joint::GetLinearSeparation() const { return b2Joint_GetLinearSeparation(
 float B2Joint::GetAngularSeparation() const { return b2Joint_GetAngularSeparation(m_jointId); }
 void B2Joint::DistanceSetLength(float v) { b2DistanceJoint_SetLength(m_jointId, v); }
 float B2Joint::DistanceGetLength() const { return b2DistanceJoint_GetLength(m_jointId); }
+float B2Joint::DistanceGetCurrentLength() const { return b2DistanceJoint_GetCurrentLength(m_jointId); }
 void B2Joint::DistanceEnableSpring(bool v) { b2DistanceJoint_EnableSpring(m_jointId, v); }
+bool B2Joint::DistanceIsSpringEnabled() const { return b2DistanceJoint_IsSpringEnabled(m_jointId); }
 void B2Joint::DistanceSetSpringHertz(float v) { b2DistanceJoint_SetSpringHertz(m_jointId, v); }
+float B2Joint::DistanceGetSpringHertz() const { return b2DistanceJoint_GetSpringHertz(m_jointId); }
 void B2Joint::DistanceSetSpringDampingRatio(float v) { b2DistanceJoint_SetSpringDampingRatio(m_jointId, v); }
+float B2Joint::DistanceGetSpringDampingRatio() const { return b2DistanceJoint_GetSpringDampingRatio(m_jointId); }
 void B2Joint::DistanceEnableLimit(bool v) { b2DistanceJoint_EnableLimit(m_jointId, v); }
+bool B2Joint::DistanceIsLimitEnabled() const { return b2DistanceJoint_IsLimitEnabled(m_jointId); }
 void B2Joint::DistanceSetLengthRange(float min, float max) { b2DistanceJoint_SetLengthRange(m_jointId, min, max); }
+float B2Joint::DistanceGetMinLength() const { return b2DistanceJoint_GetMinLength(m_jointId); }
+float B2Joint::DistanceGetMaxLength() const { return b2DistanceJoint_GetMaxLength(m_jointId); }
 void B2Joint::DistanceEnableMotor(bool v) { b2DistanceJoint_EnableMotor(m_jointId, v); }
+bool B2Joint::DistanceIsMotorEnabled() const { return b2DistanceJoint_IsMotorEnabled(m_jointId); }
 void B2Joint::DistanceSetMotorSpeed(float v) { b2DistanceJoint_SetMotorSpeed(m_jointId, v); }
+float B2Joint::DistanceGetMotorSpeed() const { return b2DistanceJoint_GetMotorSpeed(m_jointId); }
 void B2Joint::DistanceSetMaxMotorForce(float v) { b2DistanceJoint_SetMaxMotorForce(m_jointId, v); }
+float B2Joint::DistanceGetMaxMotorForce() const { return b2DistanceJoint_GetMaxMotorForce(m_jointId); }
+float B2Joint::DistanceGetMotorForce() const { return b2DistanceJoint_GetMotorForce(m_jointId); }
 void B2Joint::MotorSetLinearOffset(const B2Vec2& v) { b2MotorJoint_SetLinearOffset(m_jointId, v.value); }
+B2Vec2 B2Joint::MotorGetLinearOffset() const { return B2Vec2(b2MotorJoint_GetLinearOffset(m_jointId)); }
 void B2Joint::MotorSetAngularOffset(float v) { b2MotorJoint_SetAngularOffset(m_jointId, v); }
+float B2Joint::MotorGetAngularOffset() const { return b2MotorJoint_GetAngularOffset(m_jointId); }
 void B2Joint::MotorSetMaxForce(float v) { b2MotorJoint_SetMaxForce(m_jointId, v); }
+float B2Joint::MotorGetMaxForce() const { return b2MotorJoint_GetMaxForce(m_jointId); }
 void B2Joint::MotorSetMaxTorque(float v) { b2MotorJoint_SetMaxTorque(m_jointId, v); }
+float B2Joint::MotorGetMaxTorque() const { return b2MotorJoint_GetMaxTorque(m_jointId); }
 void B2Joint::MotorSetCorrectionFactor(float v) { b2MotorJoint_SetCorrectionFactor(m_jointId, v); }
+float B2Joint::MotorGetCorrectionFactor() const { return b2MotorJoint_GetCorrectionFactor(m_jointId); }
 void B2Joint::MouseSetTarget(const B2Vec2& v) { b2MouseJoint_SetTarget(m_jointId, v.value); }
+B2Vec2 B2Joint::MouseGetTarget() const { return B2Vec2(b2MouseJoint_GetTarget(m_jointId)); }
 void B2Joint::MouseSetSpringHertz(float v) { b2MouseJoint_SetSpringHertz(m_jointId, v); }
+float B2Joint::MouseGetSpringHertz() const { return b2MouseJoint_GetSpringHertz(m_jointId); }
 void B2Joint::MouseSetSpringDampingRatio(float v) { b2MouseJoint_SetSpringDampingRatio(m_jointId, v); }
+float B2Joint::MouseGetSpringDampingRatio() const { return b2MouseJoint_GetSpringDampingRatio(m_jointId); }
 void B2Joint::MouseSetMaxForce(float v) { b2MouseJoint_SetMaxForce(m_jointId, v); }
+float B2Joint::MouseGetMaxForce() const { return b2MouseJoint_GetMaxForce(m_jointId); }
 void B2Joint::PrismaticEnableSpring(bool v) { b2PrismaticJoint_EnableSpring(m_jointId, v); }
+bool B2Joint::PrismaticIsSpringEnabled() const { return b2PrismaticJoint_IsSpringEnabled(m_jointId); }
 void B2Joint::PrismaticSetSpringHertz(float v) { b2PrismaticJoint_SetSpringHertz(m_jointId, v); }
+float B2Joint::PrismaticGetSpringHertz() const { return b2PrismaticJoint_GetSpringHertz(m_jointId); }
 void B2Joint::PrismaticSetSpringDampingRatio(float v) { b2PrismaticJoint_SetSpringDampingRatio(m_jointId, v); }
+float B2Joint::PrismaticGetSpringDampingRatio() const { return b2PrismaticJoint_GetSpringDampingRatio(m_jointId); }
 void B2Joint::PrismaticSetTargetTranslation(float v) { b2PrismaticJoint_SetTargetTranslation(m_jointId, v); }
+float B2Joint::PrismaticGetTargetTranslation() const { return b2PrismaticJoint_GetTargetTranslation(m_jointId); }
 void B2Joint::PrismaticEnableLimit(bool v) { b2PrismaticJoint_EnableLimit(m_jointId, v); }
+bool B2Joint::PrismaticIsLimitEnabled() const { return b2PrismaticJoint_IsLimitEnabled(m_jointId); }
 void B2Joint::PrismaticSetLimits(float lower, float upper) { b2PrismaticJoint_SetLimits(m_jointId, lower, upper); }
+float B2Joint::PrismaticGetLowerLimit() const { return b2PrismaticJoint_GetLowerLimit(m_jointId); }
+float B2Joint::PrismaticGetUpperLimit() const { return b2PrismaticJoint_GetUpperLimit(m_jointId); }
 void B2Joint::PrismaticEnableMotor(bool v) { b2PrismaticJoint_EnableMotor(m_jointId, v); }
+bool B2Joint::PrismaticIsMotorEnabled() const { return b2PrismaticJoint_IsMotorEnabled(m_jointId); }
 void B2Joint::PrismaticSetMotorSpeed(float v) { b2PrismaticJoint_SetMotorSpeed(m_jointId, v); }
+float B2Joint::PrismaticGetMotorSpeed() const { return b2PrismaticJoint_GetMotorSpeed(m_jointId); }
 void B2Joint::PrismaticSetMaxMotorForce(float v) { b2PrismaticJoint_SetMaxMotorForce(m_jointId, v); }
+float B2Joint::PrismaticGetMaxMotorForce() const { return b2PrismaticJoint_GetMaxMotorForce(m_jointId); }
 float B2Joint::PrismaticGetMotorForce() const { return b2PrismaticJoint_GetMotorForce(m_jointId); }
 float B2Joint::PrismaticGetTranslation() const { return b2PrismaticJoint_GetTranslation(m_jointId); }
 float B2Joint::PrismaticGetSpeed() const { return b2PrismaticJoint_GetSpeed(m_jointId); }
 void B2Joint::RevoluteEnableSpring(bool v) { b2RevoluteJoint_EnableSpring(m_jointId, v); }
+bool B2Joint::RevoluteIsSpringEnabled() const { return b2RevoluteJoint_IsSpringEnabled(m_jointId); }
 void B2Joint::RevoluteSetSpringHertz(float v) { b2RevoluteJoint_SetSpringHertz(m_jointId, v); }
+float B2Joint::RevoluteGetSpringHertz() const { return b2RevoluteJoint_GetSpringHertz(m_jointId); }
 void B2Joint::RevoluteSetSpringDampingRatio(float v) { b2RevoluteJoint_SetSpringDampingRatio(m_jointId, v); }
+float B2Joint::RevoluteGetSpringDampingRatio() const { return b2RevoluteJoint_GetSpringDampingRatio(m_jointId); }
 void B2Joint::RevoluteSetTargetAngle(float v) { b2RevoluteJoint_SetTargetAngle(m_jointId, v); }
+float B2Joint::RevoluteGetTargetAngle() const { return b2RevoluteJoint_GetTargetAngle(m_jointId); }
 void B2Joint::RevoluteEnableLimit(bool v) { b2RevoluteJoint_EnableLimit(m_jointId, v); }
+bool B2Joint::RevoluteIsLimitEnabled() const { return b2RevoluteJoint_IsLimitEnabled(m_jointId); }
 void B2Joint::RevoluteSetLimits(float lower, float upper) { b2RevoluteJoint_SetLimits(m_jointId, lower, upper); }
+float B2Joint::RevoluteGetLowerLimit() const { return b2RevoluteJoint_GetLowerLimit(m_jointId); }
+float B2Joint::RevoluteGetUpperLimit() const { return b2RevoluteJoint_GetUpperLimit(m_jointId); }
 void B2Joint::RevoluteEnableMotor(bool v) { b2RevoluteJoint_EnableMotor(m_jointId, v); }
+bool B2Joint::RevoluteIsMotorEnabled() const { return b2RevoluteJoint_IsMotorEnabled(m_jointId); }
 void B2Joint::RevoluteSetMotorSpeed(float v) { b2RevoluteJoint_SetMotorSpeed(m_jointId, v); }
+float B2Joint::RevoluteGetMotorSpeed() const { return b2RevoluteJoint_GetMotorSpeed(m_jointId); }
 void B2Joint::RevoluteSetMaxMotorTorque(float v) { b2RevoluteJoint_SetMaxMotorTorque(m_jointId, v); }
+float B2Joint::RevoluteGetMaxMotorTorque() const { return b2RevoluteJoint_GetMaxMotorTorque(m_jointId); }
 float B2Joint::RevoluteGetMotorTorque() const { return b2RevoluteJoint_GetMotorTorque(m_jointId); }
 float B2Joint::RevoluteGetAngle() const { return b2RevoluteJoint_GetAngle(m_jointId); }
 void B2Joint::WeldSetLinearHertz(float v) { b2WeldJoint_SetLinearHertz(m_jointId, v); }
+float B2Joint::WeldGetLinearHertz() const { return b2WeldJoint_GetLinearHertz(m_jointId); }
 void B2Joint::WeldSetLinearDampingRatio(float v) { b2WeldJoint_SetLinearDampingRatio(m_jointId, v); }
+float B2Joint::WeldGetLinearDampingRatio() const { return b2WeldJoint_GetLinearDampingRatio(m_jointId); }
 void B2Joint::WeldSetAngularHertz(float v) { b2WeldJoint_SetAngularHertz(m_jointId, v); }
+float B2Joint::WeldGetAngularHertz() const { return b2WeldJoint_GetAngularHertz(m_jointId); }
 void B2Joint::WeldSetAngularDampingRatio(float v) { b2WeldJoint_SetAngularDampingRatio(m_jointId, v); }
+float B2Joint::WeldGetAngularDampingRatio() const { return b2WeldJoint_GetAngularDampingRatio(m_jointId); }
 void B2Joint::WheelEnableSpring(bool v) { b2WheelJoint_EnableSpring(m_jointId, v); }
+bool B2Joint::WheelIsSpringEnabled() const { return b2WheelJoint_IsSpringEnabled(m_jointId); }
 void B2Joint::WheelSetSpringHertz(float v) { b2WheelJoint_SetSpringHertz(m_jointId, v); }
+float B2Joint::WheelGetSpringHertz() const { return b2WheelJoint_GetSpringHertz(m_jointId); }
 void B2Joint::WheelSetSpringDampingRatio(float v) { b2WheelJoint_SetSpringDampingRatio(m_jointId, v); }
+float B2Joint::WheelGetSpringDampingRatio() const { return b2WheelJoint_GetSpringDampingRatio(m_jointId); }
 void B2Joint::WheelEnableLimit(bool v) { b2WheelJoint_EnableLimit(m_jointId, v); }
+bool B2Joint::WheelIsLimitEnabled() const { return b2WheelJoint_IsLimitEnabled(m_jointId); }
 void B2Joint::WheelSetLimits(float lower, float upper) { b2WheelJoint_SetLimits(m_jointId, lower, upper); }
+float B2Joint::WheelGetLowerLimit() const { return b2WheelJoint_GetLowerLimit(m_jointId); }
+float B2Joint::WheelGetUpperLimit() const { return b2WheelJoint_GetUpperLimit(m_jointId); }
 void B2Joint::WheelEnableMotor(bool v) { b2WheelJoint_EnableMotor(m_jointId, v); }
+bool B2Joint::WheelIsMotorEnabled() const { return b2WheelJoint_IsMotorEnabled(m_jointId); }
 void B2Joint::WheelSetMotorSpeed(float v) { b2WheelJoint_SetMotorSpeed(m_jointId, v); }
+float B2Joint::WheelGetMotorSpeed() const { return b2WheelJoint_GetMotorSpeed(m_jointId); }
 void B2Joint::WheelSetMaxMotorTorque(float v) { b2WheelJoint_SetMaxMotorTorque(m_jointId, v); }
+float B2Joint::WheelGetMaxMotorTorque() const { return b2WheelJoint_GetMaxMotorTorque(m_jointId); }
 float B2Joint::WheelGetMotorTorque() const { return b2WheelJoint_GetMotorTorque(m_jointId); }
 b2JointId B2Joint::GetHandle() const { return m_jointId; }
 
@@ -1399,6 +1726,9 @@ void B2World::EnableOneSidedPlatform(long long playerShapeId, float radius) {
 }
 void B2World::RebuildStaticTree() { b2World_RebuildStaticTree(m_worldId); }
 int B2World::GetAwakeBodyCount() const { return b2World_GetAwakeBodyCount(m_worldId); }
+B2Profile B2World::GetProfile() const { return B2Profile(b2World_GetProfile(m_worldId)); }
+B2Counters B2World::GetCounters() const { return B2Counters(b2World_GetCounters(m_worldId)); }
+void B2World::DumpMemoryStats() const { b2World_DumpMemoryStats(m_worldId); }
 B2Body* B2World::CreateBody(const B2BodyDef& def) { return new B2Body(b2CreateBody(m_worldId, &def.value)); }
 B2Joint* B2World::CreateDistanceJoint(const B2DistanceJointDef& def) { return new B2Joint(b2CreateDistanceJoint(m_worldId, &def.value)); }
 B2Joint* B2World::CreateMotorJoint(const B2MotorJointDef& def) { return new B2Joint(b2CreateMotorJoint(m_worldId, &def.value)); }
@@ -1630,6 +1960,12 @@ B2MoverResult* B2World::SolveMoverWithSurfaceOverrides(
 }
 b2WorldId B2World::GetHandle() const { return m_worldId; }
 
+B2Timer::B2Timer() : m_ticks(b2GetTicks()) {}
+long long B2Timer::GetTicks() const { return static_cast<long long>(m_ticks); }
+void B2Timer::Reset() { m_ticks = b2GetTicks(); }
+float B2Timer::GetMilliseconds() const { return b2GetMilliseconds(m_ticks); }
+float B2Timer::GetMillisecondsAndReset() { return b2GetMillisecondsAndReset(&m_ticks); }
+
 int B2::StaticBody() { return b2_staticBody; }
 int B2::KinematicBody() { return b2_kinematicBody; }
 int B2::DynamicBody() { return b2_dynamicBody; }
@@ -1654,5 +1990,21 @@ int B2::VersionMinor() { return b2GetVersion().minor; }
 int B2::VersionRevision() { return b2GetVersion().revision; }
 void B2::SetLengthUnitsPerMeter(float units) { b2SetLengthUnitsPerMeter(units); }
 float B2::GetLengthUnitsPerMeter() { return b2GetLengthUnitsPerMeter(); }
+int B2::GetByteCount() { return b2GetByteCount(); }
+long long B2::GetTicks() { return static_cast<long long>(b2GetTicks()); }
+float B2::GetMilliseconds(long long ticks) { return b2GetMilliseconds(static_cast<std::uint64_t>(ticks)); }
+void B2::Yield() { b2Yield(); }
+int B2::HashInit() { return B2_HASH_INIT; }
+int B2::Hash(int hash, const char* data, int count) {
+    int safeCount = data != nullptr ? std::max(0, count) : 0;
+    return static_cast<int>(b2Hash(static_cast<std::uint32_t>(hash),
+                                   reinterpret_cast<const std::uint8_t*>(data), safeCount));
+}
+bool B2::IsValidFloat(float value) { return b2IsValidFloat(value); }
+float B2::Atan2(float y, float x) { return b2Atan2(y, x); }
+B2CosSin B2::ComputeCosSin(float radians) { return B2CosSin(b2ComputeCosSin(radians)); }
+B2Rot B2::ComputeRotationBetweenUnitVectors(const B2Vec2& first, const B2Vec2& second) {
+    return B2Rot(b2ComputeRotationBetweenUnitVectors(first.value, second.value));
+}
 
 } // namespace JBox2D

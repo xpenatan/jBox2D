@@ -7,8 +7,11 @@
 package gen.web.com.github.xpenatan.box2d;
 
 import gen.web.com.github.xpenatan.jParser.api.NativeObject;
+import gen.web.com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class B2Body extends NativeObject {
+
+    private NativeString NativeString_TEMP_GEN_0;
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
@@ -29,6 +32,10 @@ public final class B2Body extends NativeObject {
     private B2Vec2 B2Vec2_TEMP_GEN_6;
 
     private B2Vec2 B2Vec2_TEMP_GEN_7;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_8;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_9;
 
     private B2MassData B2MassData_TEMP_GEN_0;
 
@@ -107,6 +114,33 @@ public final class B2Body extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "type"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.SetType(type);")
     public static native void internal_native_SetType(int this_addr, int type);
+
+    public void SetName(String name) {
+        internal_native_SetName(native_address, name);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "name"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.SetName(name);")
+    public static native void internal_native_SetName(int this_addr, String name);
+
+    public NativeString GetName() {
+        int addr = internal_native_GetName_addr(native_address);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetName();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetName_addr(int this_addr);
+
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetWorldId();return returnedJSObj;")
+    public static native long internal_native_GetWorldId(int this_addr);
 
     public B2Vec2 GetPosition() {
         int addr = internal_native_GetPosition_addr(native_address);
@@ -247,6 +281,32 @@ public final class B2Body extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "velocity"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.SetAngularVelocity(velocity);")
     public static native void internal_native_SetAngularVelocity(int this_addr, float velocity);
 
+    public B2Vec2 GetLocalPointVelocity(B2Vec2 localPoint) {
+        int addr = internal_native_GetLocalPointVelocity_addr(native_address, localPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_6 == null)
+            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_6;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "localPoint_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetLocalPointVelocity(localPoint_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetLocalPointVelocity_addr(int this_addr, int localPoint_addr);
+
+    public B2Vec2 GetWorldPointVelocity(B2Vec2 worldPoint) {
+        int addr = internal_native_GetWorldPointVelocity_addr(native_address, worldPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_7 == null)
+            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_7;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "worldPoint_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetWorldPointVelocity(worldPoint_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetWorldPointVelocity_addr(int this_addr, int worldPoint_addr);
+
     public void ApplyForce(B2Vec2 force, B2Vec2 point, boolean wake) {
         internal_native_ApplyForce(native_address, force.native_address, point.native_address, wake);
     }
@@ -307,10 +367,10 @@ public final class B2Body extends NativeObject {
         int addr = internal_native_GetLocalCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_6 == null)
-            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_6;
+        if (B2Vec2_TEMP_GEN_8 == null)
+            B2Vec2_TEMP_GEN_8 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_8.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_8;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetLocalCenterOfMass();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -320,10 +380,10 @@ public final class B2Body extends NativeObject {
         int addr = internal_native_GetWorldCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_7 == null)
-            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_7;
+        if (B2Vec2_TEMP_GEN_9 == null)
+            B2Vec2_TEMP_GEN_9 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_9.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_9;
     }
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetWorldCenterOfMass();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -412,6 +472,25 @@ public final class B2Body extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "threshold"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.SetSleepThreshold(threshold);")
     public static native void internal_native_SetSleepThreshold(int this_addr, float threshold);
 
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetContactCapacity();return returnedJSObj;")
+    public static native int internal_native_GetContactCapacity(int this_addr);
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        int addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "capacity"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);var returnedJSObj = jsObj.GetContactData(capacity);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetContactData_addr(int this_addr, int capacity);
+
     public boolean HasSupportingContact(float minimumNormalY, int capacity) {
         return internal_native_HasSupportingContact(native_address, minimumNormalY, capacity);
     }
@@ -495,6 +574,20 @@ public final class B2Body extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "bullet"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.SetBullet(bullet);")
     public static native void internal_native_SetBullet(int this_addr, boolean bullet);
+
+    public void EnableContactEvents(boolean enabled) {
+        internal_native_EnableContactEvents(native_address, enabled);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.EnableContactEvents(enabled);")
+    public static native void internal_native_EnableContactEvents(int this_addr, boolean enabled);
+
+    public void EnableHitEvents(boolean enabled) {
+        internal_native_EnableHitEvents(native_address, enabled);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "enabled"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Body);jsObj.EnableHitEvents(enabled);")
+    public static native void internal_native_EnableHitEvents(int this_addr, boolean enabled);
 
     public int GetShapeCount() {
         return internal_native_GetShapeCount(native_address);

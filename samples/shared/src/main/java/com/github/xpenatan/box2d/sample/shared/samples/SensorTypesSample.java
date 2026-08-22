@@ -26,9 +26,13 @@ public final class SensorTypesSample extends AbstractBox2DSample {
     private final B2Shape kinematicSensor;
     private final B2Shape dynamicSensor;
     private final B2Body kinematicBody;
-    private int staticOverlapCount;
-    private int kinematicOverlapCount;
-    private int dynamicOverlapCount;
+    private final long staticBodyId;
+    private final long kinematicBodyId;
+    private final long dynamicBodyId;
+    private final long visitorBodyId;
+    private String staticOverlaps = "static: ";
+    private String kinematicOverlaps = "kinematic: ";
+    private String dynamicOverlaps = "dynamic: ";
     private boolean rayHit;
     private float rayX;
     private float rayY;
@@ -40,6 +44,7 @@ public final class SensorTypesSample extends AbstractBox2DSample {
         addFilteredSegment(ground, 6.0f, 0.0f, 6.0f, 4.0f);
 
         B2Body staticBody = createStaticBody(-3.0f, 0.8f, 0.0f);
+        staticBodyId = staticBody.GetId();
         staticSensor = createSensor(staticBody, 1.0f);
 
         B2BodyDef kinematicDef = new B2BodyDef();
@@ -47,9 +52,11 @@ public final class SensorTypesSample extends AbstractBox2DSample {
         kinematicDef.SetType(B2.KinematicBody());
         kinematicDef.SetLinearVelocity(velocity);
         kinematicBody = createBody(kinematicDef);
+        kinematicBodyId = kinematicBody.GetId();
         kinematicSensor = createSensor(kinematicBody, 1.0f);
 
         B2Body dynamicBody = createDynamicBody(3.0f, 1.0f, 0.0f);
+        dynamicBodyId = dynamicBody.GetId();
         dynamicSensor = createSensor(dynamicBody, 1.0f);
         B2ShapeDef solidDef = shapeDef(1.0f, 0.6f, 0.0f, 0.0f);
         B2Filter solidFilter = new B2Filter();
@@ -59,6 +66,7 @@ public final class SensorTypesSample extends AbstractBox2DSample {
         createPolygonShape(dynamicBody, solidDef, innerBox);
 
         B2Body visitor = createDynamicBody(-5.0f, 1.0f, 0.0f);
+        visitorBodyId = visitor.GetId();
         B2ShapeDef visitorDef = shapeDef(1.0f, 0.6f, 0.0f, 0.0f);
         B2Filter visitorFilter = new B2Filter();
         visitorFilter.SetCategoryBits(DEFAULT);
@@ -82,7 +90,7 @@ public final class SensorTypesSample extends AbstractBox2DSample {
     }
 
     private B2Shape createSensor(B2Body body, float halfExtent) {
-        B2ShapeDef def = shapeDef(0.0f, 0.6f, 0.0f, 0.0f);
+        B2ShapeDef def = shapeDef(1.0f, 0.6f, 0.0f, 0.0f);
         B2Filter filter = new B2Filter();
         filter.SetCategoryBits(SENSOR);
         def.SetFilter(filter);
@@ -104,9 +112,9 @@ public final class SensorTypesSample extends AbstractBox2DSample {
 
     @Override
     protected void afterStep(float deltaSeconds) {
-        staticOverlapCount = sensorOverlapCount(staticSensor);
-        kinematicOverlapCount = sensorOverlapCount(kinematicSensor);
-        dynamicOverlapCount = sensorOverlapCount(dynamicSensor);
+        staticOverlaps = sensorOverlapText(staticSensor, "static");
+        kinematicOverlaps = sensorOverlapText(kinematicSensor, "kinematic");
+        dynamicOverlaps = sensorOverlapText(dynamicSensor, "dynamic");
 
         B2Vec2 origin = vector(5.0f, 1.0f);
         B2Vec2 translation = vector(-10.0f, 0.0f);
@@ -122,11 +130,20 @@ public final class SensorTypesSample extends AbstractBox2DSample {
         release(result, filter, translation, origin);
     }
 
-    private int sensorOverlapCount(B2Shape sensor) {
+    private String sensorOverlapText(B2Shape sensor, String prefix) {
         B2WorldOverlapResult overlaps = sensor.GetSensorOverlaps();
-        int count = overlaps.GetShapeCount();
+        StringBuilder text = new StringBuilder(prefix).append(": ");
+        for(int i = 0; i < overlaps.GetShapeCount(); i++) {
+            B2Shape visitor = new B2Shape(overlaps.GetShapeId(i));
+            long bodyId = visitor.GetBodyId();
+            if(bodyId == staticBodyId) text.append("static sensor, ");
+            else if(bodyId == kinematicBodyId) text.append("kinematic sensor, ");
+            else if(bodyId == dynamicBodyId) text.append("dynamic sensor, ");
+            else if(bodyId == visitorBodyId) text.append("ball_01, ");
+            release(visitor);
+        }
         release(overlaps);
-        return count;
+        return text.toString();
     }
 
     @Override
@@ -138,8 +155,8 @@ public final class SensorTypesSample extends AbstractBox2DSample {
     @Override
     public List<Box2DSampleControl> controls() {
         return Arrays.asList(
-                Box2DSampleControl.dynamicText(() -> "static: " + staticOverlapCount + " overlap(s)"),
-                Box2DSampleControl.dynamicText(() -> "kinematic: " + kinematicOverlapCount + " overlap(s)"),
-                Box2DSampleControl.dynamicText(() -> "dynamic: " + dynamicOverlapCount + " overlap(s)"));
+                Box2DSampleControl.dynamicText(() -> staticOverlaps),
+                Box2DSampleControl.dynamicText(() -> kinematicOverlaps),
+                Box2DSampleControl.dynamicText(() -> dynamicOverlaps));
     }
 }

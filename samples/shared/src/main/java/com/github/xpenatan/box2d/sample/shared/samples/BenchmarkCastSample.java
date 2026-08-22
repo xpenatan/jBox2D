@@ -97,7 +97,7 @@ public final class BenchmarkCastSample extends AbstractBox2DSample {
                 filter.SetCategoryBits(1L << category);
                 B2SurfaceMaterial material = new B2SurfaceMaterial();
                 material.SetFriction(0.6f);
-                material.SetCustomColor(category == 0 ? 0x2E86ABFF : category == 1 ? 0xF6C344FF : 0x63B35DFF);
+                material.SetCustomColor(category == 0 ? 0x30AEBF : category == 1 ? 0xFFEE8C : 0x8CC924);
                 B2ShapeDef shapeDef = new B2ShapeDef();
                 shapeDef.SetFilter(filter);
                 shapeDef.SetMaterial(material);
@@ -197,7 +197,8 @@ public final class BenchmarkCastSample extends AbstractBox2DSample {
             B2WorldOverlapResult result = world().OverlapAABB(aabb, filter);
             nodeVisits += result.GetNodeVisits();
             leafVisits += result.GetLeafVisits();
-            hitCount += result.GetShapeCount();
+            // The C overlap callback stores at most 32 hits per query shape.
+            hitCount += Math.min(32, result.GetShapeCount());
             if(i == drawIndex) {
                 overlapCount = Math.min(overlapX.length, result.GetShapeCount());
                 for(int j = 0; j < overlapCount; j++) {

@@ -54,4 +54,18 @@ public final class B2SimplexCache extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2SimplexCache);var returnedJSObj = jsObj.GetCount();return returnedJSObj;")
     public static native int internal_native_GetCount(int this_addr);
+
+    public int GetIndexA(int index) {
+        return internal_native_GetIndexA(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2SimplexCache);var returnedJSObj = jsObj.GetIndexA(index);return returnedJSObj;")
+    public static native int internal_native_GetIndexA(int this_addr, int index);
+
+    public int GetIndexB(int index) {
+        return internal_native_GetIndexB(native_address, index);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "index"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2SimplexCache);var returnedJSObj = jsObj.GetIndexB(index);return returnedJSObj;")
+    public static native int internal_native_GetIndexB(int this_addr, int index);
 }

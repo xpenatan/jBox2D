@@ -187,6 +187,14 @@ public final class B2DynamicTree extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2DynamicTree.internal_native_Validate(this_addr);
     }
 
+    public void ValidateNoEnlarged() {
+        internal_native_ValidateNoEnlarged(native_address);
+    }
+
+    public static void internal_native_ValidateNoEnlarged(long this_addr) {
+        com.github.xpenatan.box2d.natives.JNI_B2DynamicTree.internal_native_ValidateNoEnlarged(this_addr);
+    }
+
     public B2TreeResult Query(B2AABB aabb, long maskBits) {
         long addr = internal_native_Query_addr(native_address, aabb.native_address, maskBits);
         if (addr == 0)

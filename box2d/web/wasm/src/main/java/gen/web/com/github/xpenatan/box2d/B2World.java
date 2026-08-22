@@ -12,6 +12,10 @@ public final class B2World extends NativeObject {
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
+    private B2Profile B2Profile_TEMP_GEN_0;
+
+    private B2Counters B2Counters_TEMP_GEN_0;
+
     private B2RayResult B2RayResult_TEMP_GEN_0;
 
     static public final B2World NULL = B2World.native_new();
@@ -233,6 +237,39 @@ public final class B2World extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);var returnedJSObj = jsObj.GetAwakeBodyCount();return returnedJSObj;")
     public static native int internal_native_GetAwakeBodyCount(int this_addr);
+
+    public B2Profile GetProfile() {
+        int addr = internal_native_GetProfile_addr(native_address);
+        if (addr == 0)
+            return B2Profile.NULL;
+        if (B2Profile_TEMP_GEN_0 == null)
+            B2Profile_TEMP_GEN_0 = B2Profile.native_new();
+        B2Profile_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Profile_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);var returnedJSObj = jsObj.GetProfile();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetProfile_addr(int this_addr);
+
+    public B2Counters GetCounters() {
+        int addr = internal_native_GetCounters_addr(native_address);
+        if (addr == 0)
+            return B2Counters.NULL;
+        if (B2Counters_TEMP_GEN_0 == null)
+            B2Counters_TEMP_GEN_0 = B2Counters.native_new();
+        B2Counters_TEMP_GEN_0.internal_reset(addr, false);
+        return B2Counters_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);var returnedJSObj = jsObj.GetCounters();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetCounters_addr(int this_addr);
+
+    public void DumpMemoryStats() {
+        internal_native_DumpMemoryStats(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);jsObj.DumpMemoryStats();")
+    public static native void internal_native_DumpMemoryStats(int this_addr);
 
     public B2Body CreateBody(B2BodyDef def) {
         int addr = internal_native_CreateBody_addr(native_address, def.native_address);

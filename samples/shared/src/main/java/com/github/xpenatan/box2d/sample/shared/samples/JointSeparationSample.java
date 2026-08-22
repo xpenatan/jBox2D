@@ -12,7 +12,7 @@ import java.util.List;
 /** Java port of Box2D 3.1.1's Joints / Separation sample. */
 public final class JointSeparationSample extends AbstractBox2DSample {
     private final JointShowcase showcase;
-    private final List<String> labels = new ArrayList<String>();
+    private final List<SeparationLabel> labels = new ArrayList<SeparationLabel>();
     private float impulse = 500.0f;
     private float gravity = -10.0f;
     private float jointHertz = 60.0f;
@@ -34,17 +34,19 @@ public final class JointSeparationSample extends AbstractBox2DSample {
     }
 
     @Override
-    protected void afterStep(float deltaSeconds) {
+    protected void beforeStep(float deltaSeconds) {
         labels.clear();
         for(B2Joint joint : showcase.joints) {
-            labels.add(String.format("%.2f m, %.1f deg", joint.GetLinearSeparation(),
-                    joint.GetAngularSeparation() * 180.0f / PI));
+            B2Vec2 point = joint.GetLocalAnchorA();
+            labels.add(new SeparationLabel(point.GetX(), point.GetY(), String.format("%.2f m, %.1f deg",
+                    joint.GetLinearSeparation(), joint.GetAngularSeparation() * 180.0f / PI)));
+            release(point);
         }
     }
 
     @Override
     public void draw(Box2DSampleDraw draw) {
-        for(int i = 0; i < labels.size(); i++) draw.worldText(-20.0f + 10.0f * i, 13.0f, labels.get(i), 0xFFFFFFFF);
+        for(SeparationLabel label : labels) draw.worldText(label.x, label.y, label.text, 0xFFFFFFFF);
     }
 
     @Override
@@ -58,5 +60,17 @@ public final class JointSeparationSample extends AbstractBox2DSample {
                         value -> { jointHertz = value; for(B2Joint joint : showcase.joints) joint.SetConstraintTuning(value, jointDampingRatio); }),
                 Box2DSampleControl.slider("damping", 0, 10, .1f, () -> jointDampingRatio,
                         value -> { jointDampingRatio = value; for(B2Joint joint : showcase.joints) joint.SetConstraintTuning(jointHertz, value); }));
+    }
+
+    private static final class SeparationLabel {
+        final float x;
+        final float y;
+        final String text;
+
+        SeparationLabel(float x, float y, String text) {
+            this.x = x;
+            this.y = y;
+            this.text = text;
+        }
     }
 }

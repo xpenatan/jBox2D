@@ -105,6 +105,14 @@ public final class B2Rot extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Rot.internal_native_SetIdentity(this_addr);
     }
 
+    public boolean IsValid() {
+        return internal_native_IsValid(native_address);
+    }
+
+    public static boolean internal_native_IsValid(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Rot.internal_native_IsValid(this_addr);
+    }
+
     public void PreMultiply(B2Rot rotation) {
         internal_native_PreMultiply(native_address, rotation.native_address);
     }

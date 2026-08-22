@@ -12,6 +12,7 @@ import com.github.xpenatan.box2d.B2RevoluteJointDef;
 import com.github.xpenatan.box2d.B2Rot;
 import com.github.xpenatan.box2d.B2Shape;
 import com.github.xpenatan.box2d.B2ShapeDef;
+import com.github.xpenatan.box2d.B2SurfaceMaterial;
 import com.github.xpenatan.box2d.B2Vec2;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,6 +33,10 @@ final class HumanRagdoll {
     private static final float[] UPPER = {0, 0, .1f, .4f, -.02f, .4f, -.02f,
             .8f, .3f, .8f, .3f};
     private static final float[] FRICTION_SCALE = {0, .5f, .25f, 1, .5f, 1, .5f, .5f, .1f, .5f, .1f};
+    private static final int SHIRT_COLOR = 0x48D1CC;
+    private static final int PANT_COLOR = 0x1E90FF;
+    private static final int FOOT_COLOR = 0x8B4513;
+    private static final int[] SKIN_COLORS = {0xFFDEAD, 0xFFFFE0, 0xCD853F, 0xD2B48C};
 
     private final AbstractBox2DSample sample;
     private final List<B2Body> bodies = new ArrayList<B2Body>();
@@ -83,8 +88,10 @@ final class HumanRagdoll {
         footFilter.SetCategoryBits(2);
         footFilter.SetMaskBits(1);
         footShapeDef.SetFilter(footFilter);
+        if(colorize) setCustomColor(footShapeDef, FOOT_COLOR);
 
         for(int i = 0; i < 11; i++) {
+            if(colorize) setCustomColor(shapeDef, boneColor(i, groupIndex));
             B2BodyDef bodyDef = new B2BodyDef();
             B2Vec2 position = new B2Vec2(x, y + BODY_Y[i] * scale);
             bodyDef.SetType(B2.DynamicBody()); bodyDef.SetPosition(position); bodyDef.SetSleepThreshold(0.1f);
@@ -92,10 +99,24 @@ final class HumanRagdoll {
             B2Body body = sample.createBody(bodyDef);
             createBoneShape(body, i, scale, shapeDef, footShapeDef);
             bodies.add(body);
+            if(i > 0) joints.add(createJoint(i));
             AbstractBox2DSample.release(position, bodyDef);
         }
-        for(int i = 1; i < 11; i++) joints.add(createJoint(i));
         AbstractBox2DSample.release(footFilter, footShapeDef, filter, shapeDef);
+    }
+
+    private static int boneColor(int index, int groupIndex) {
+        if(index == HIP || index == UPPER_LEFT_LEG || index == LOWER_LEFT_LEG
+                || index == UPPER_RIGHT_LEG || index == LOWER_RIGHT_LEG) return PANT_COLOR;
+        if(index == TORSO || index == UPPER_LEFT_ARM || index == UPPER_RIGHT_ARM) return SHIRT_COLOR;
+        return SKIN_COLORS[Math.floorMod(groupIndex, SKIN_COLORS.length)];
+    }
+
+    private static void setCustomColor(B2ShapeDef shapeDef, int color) {
+        B2SurfaceMaterial material = shapeDef.GetMaterial();
+        material.SetCustomColor(color);
+        shapeDef.SetMaterial(material);
+        AbstractBox2DSample.release(material);
     }
 
     private void createBoneShape(B2Body body, int index, float s, B2ShapeDef def, B2ShapeDef footDef) {

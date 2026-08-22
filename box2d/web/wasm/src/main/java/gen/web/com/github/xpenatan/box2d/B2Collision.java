@@ -10,13 +10,27 @@ import gen.web.com.github.xpenatan.jParser.api.NativeObject;
 
 public final class B2Collision extends NativeObject {
 
-    static private B2DistanceOutput B2DistanceOutput_TEMP_STATIC_GEN_0;
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_0;
+
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_1;
+
+    static private B2ShapeProxy B2ShapeProxy_TEMP_STATIC_GEN_0;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_0;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_1;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_2;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_3;
+
+    static private B2MassData B2MassData_TEMP_STATIC_GEN_0;
+
+    static private B2MassData B2MassData_TEMP_STATIC_GEN_1;
+
+    static private B2SegmentDistanceResult B2SegmentDistanceResult_TEMP_STATIC_GEN_0;
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_0;
-
-    static private B2TOIOutput B2TOIOutput_TEMP_STATIC_GEN_0;
-
-    static private B2Transform B2Transform_TEMP_STATIC_GEN_0;
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_1;
 
@@ -24,7 +38,23 @@ public final class B2Collision extends NativeObject {
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_3;
 
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_2;
+
+    static private B2DistanceOutput B2DistanceOutput_TEMP_STATIC_GEN_0;
+
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_4;
+
+    static private B2TOIOutput B2TOIOutput_TEMP_STATIC_GEN_0;
+
+    static private B2Transform B2Transform_TEMP_STATIC_GEN_0;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_5;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_6;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_7;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_8;
 
     static private B2Manifold B2Manifold_TEMP_STATIC_GEN_0;
 
@@ -73,6 +103,229 @@ public final class B2Collision extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Collision);box2d.destroy(jsObj);")
     public static native void internal_native_deleteNative(int this_addr);
 
+    public static boolean IsValidRay(B2Vec2 origin, B2Vec2 translation, float maxFraction) {
+        return internal_native_IsValidRay(origin.native_address, translation.native_address, maxFraction);
+    }
+
+    @org.teavm.jso.JSBody(params = {"origin_addr", "translation_addr", "maxFraction"}, script = "var returnedJSObj = box2d.B2Collision.prototype.IsValidRay(origin_addr, translation_addr, maxFraction);return returnedJSObj;")
+    public static native boolean internal_native_IsValidRay(int origin_addr, int translation_addr, float maxFraction);
+
+    public static B2Polygon MakeOffsetPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation) {
+        int addr = internal_native_MakeOffsetPolygon_addr(hull.native_address, position.native_address, rotation.native_address);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_0 == null)
+            B2Polygon_TEMP_STATIC_GEN_0 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"hull_addr", "position_addr", "rotation_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.MakeOffsetPolygon(hull_addr, position_addr, rotation_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_MakeOffsetPolygon_addr(int hull_addr, int position_addr, int rotation_addr);
+
+    public static B2Polygon MakeOffsetRoundedPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation, float radius) {
+        int addr = internal_native_MakeOffsetRoundedPolygon_addr(hull.native_address, position.native_address, rotation.native_address, radius);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_1 == null)
+            B2Polygon_TEMP_STATIC_GEN_1 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_1;
+    }
+
+    @org.teavm.jso.JSBody(params = {"hull_addr", "position_addr", "rotation_addr", "radius"}, script = "var returnedJSObj = box2d.B2Collision.prototype.MakeOffsetRoundedPolygon(hull_addr, position_addr, rotation_addr, radius);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_MakeOffsetRoundedPolygon_addr(int hull_addr, int position_addr, int rotation_addr, float radius);
+
+    public static B2ShapeProxy MakeOffsetProxy(B2ShapeProxy proxy, B2Vec2 position, B2Rot rotation) {
+        int addr = internal_native_MakeOffsetProxy_addr(proxy.native_address, position.native_address, rotation.native_address);
+        if (addr == 0)
+            return B2ShapeProxy.NULL;
+        if (B2ShapeProxy_TEMP_STATIC_GEN_0 == null)
+            B2ShapeProxy_TEMP_STATIC_GEN_0 = B2ShapeProxy.native_new();
+        B2ShapeProxy_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2ShapeProxy_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"proxy_addr", "position_addr", "rotation_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.MakeOffsetProxy(proxy_addr, position_addr, rotation_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_MakeOffsetProxy_addr(int proxy_addr, int position_addr, int rotation_addr);
+
+    public static B2AABB ComputeCircleAABB(B2Circle circle, B2Transform transform) {
+        int addr = internal_native_ComputeCircleAABB_addr(circle.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_0 == null)
+            B2AABB_TEMP_STATIC_GEN_0 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"circle_addr", "transform_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputeCircleAABB(circle_addr, transform_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputeCircleAABB_addr(int circle_addr, int transform_addr);
+
+    public static B2AABB ComputeCapsuleAABB(B2Capsule capsule, B2Transform transform) {
+        int addr = internal_native_ComputeCapsuleAABB_addr(capsule.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_1 == null)
+            B2AABB_TEMP_STATIC_GEN_1 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_1;
+    }
+
+    @org.teavm.jso.JSBody(params = {"capsule_addr", "transform_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputeCapsuleAABB(capsule_addr, transform_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputeCapsuleAABB_addr(int capsule_addr, int transform_addr);
+
+    public static B2AABB ComputePolygonAABB(B2Polygon polygon, B2Transform transform) {
+        int addr = internal_native_ComputePolygonAABB_addr(polygon.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_2 == null)
+            B2AABB_TEMP_STATIC_GEN_2 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_2;
+    }
+
+    @org.teavm.jso.JSBody(params = {"polygon_addr", "transform_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputePolygonAABB(polygon_addr, transform_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputePolygonAABB_addr(int polygon_addr, int transform_addr);
+
+    public static B2AABB ComputeSegmentAABB(B2Segment segment, B2Transform transform) {
+        int addr = internal_native_ComputeSegmentAABB_addr(segment.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_3 == null)
+            B2AABB_TEMP_STATIC_GEN_3 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_3.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_3;
+    }
+
+    @org.teavm.jso.JSBody(params = {"segment_addr", "transform_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputeSegmentAABB(segment_addr, transform_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputeSegmentAABB_addr(int segment_addr, int transform_addr);
+
+    public static B2MassData ComputeCircleMass(B2Circle circle, float density) {
+        int addr = internal_native_ComputeCircleMass_addr(circle.native_address, density);
+        if (addr == 0)
+            return B2MassData.NULL;
+        if (B2MassData_TEMP_STATIC_GEN_0 == null)
+            B2MassData_TEMP_STATIC_GEN_0 = B2MassData.native_new();
+        B2MassData_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2MassData_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"circle_addr", "density"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputeCircleMass(circle_addr, density);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputeCircleMass_addr(int circle_addr, float density);
+
+    public static B2MassData ComputeCapsuleMass(B2Capsule capsule, float density) {
+        int addr = internal_native_ComputeCapsuleMass_addr(capsule.native_address, density);
+        if (addr == 0)
+            return B2MassData.NULL;
+        if (B2MassData_TEMP_STATIC_GEN_1 == null)
+            B2MassData_TEMP_STATIC_GEN_1 = B2MassData.native_new();
+        B2MassData_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2MassData_TEMP_STATIC_GEN_1;
+    }
+
+    @org.teavm.jso.JSBody(params = {"capsule_addr", "density"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ComputeCapsuleMass(capsule_addr, density);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ComputeCapsuleMass_addr(int capsule_addr, float density);
+
+    public static boolean PointInCircle(B2Vec2 point, B2Circle circle) {
+        return internal_native_PointInCircle(point.native_address, circle.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"point_addr", "circle_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.PointInCircle(point_addr, circle_addr);return returnedJSObj;")
+    public static native boolean internal_native_PointInCircle(int point_addr, int circle_addr);
+
+    public static boolean PointInCapsule(B2Vec2 point, B2Capsule capsule) {
+        return internal_native_PointInCapsule(point.native_address, capsule.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"point_addr", "capsule_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.PointInCapsule(point_addr, capsule_addr);return returnedJSObj;")
+    public static native boolean internal_native_PointInCapsule(int point_addr, int capsule_addr);
+
+    public static boolean PointInPolygon(B2Vec2 point, B2Polygon polygon) {
+        return internal_native_PointInPolygon(point.native_address, polygon.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"point_addr", "polygon_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.PointInPolygon(point_addr, polygon_addr);return returnedJSObj;")
+    public static native boolean internal_native_PointInPolygon(int point_addr, int polygon_addr);
+
+    public static B2SegmentDistanceResult SegmentDistance(B2Vec2 p1, B2Vec2 q1, B2Vec2 p2, B2Vec2 q2) {
+        int addr = internal_native_SegmentDistance_addr(p1.native_address, q1.native_address, p2.native_address, q2.native_address);
+        if (addr == 0)
+            return B2SegmentDistanceResult.NULL;
+        if (B2SegmentDistanceResult_TEMP_STATIC_GEN_0 == null)
+            B2SegmentDistanceResult_TEMP_STATIC_GEN_0 = B2SegmentDistanceResult.native_new();
+        B2SegmentDistanceResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2SegmentDistanceResult_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"p1_addr", "q1_addr", "p2_addr", "q2_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.SegmentDistance(p1_addr, q1_addr, p2_addr, q2_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_SegmentDistance_addr(int p1_addr, int q1_addr, int p2_addr, int q2_addr);
+
+    public static B2CastResult ShapeCastCircle(B2ShapeCastInput input, B2Circle circle) {
+        int addr = internal_native_ShapeCastCircle_addr(input.native_address, circle.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_0 == null)
+            B2CastResult_TEMP_STATIC_GEN_0 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"input_addr", "circle_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeCastCircle(input_addr, circle_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ShapeCastCircle_addr(int input_addr, int circle_addr);
+
+    public static B2CastResult ShapeCastCapsule(B2ShapeCastInput input, B2Capsule capsule) {
+        int addr = internal_native_ShapeCastCapsule_addr(input.native_address, capsule.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_1 == null)
+            B2CastResult_TEMP_STATIC_GEN_1 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_1;
+    }
+
+    @org.teavm.jso.JSBody(params = {"input_addr", "capsule_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeCastCapsule(input_addr, capsule_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ShapeCastCapsule_addr(int input_addr, int capsule_addr);
+
+    public static B2CastResult ShapeCastSegment(B2ShapeCastInput input, B2Segment segment) {
+        int addr = internal_native_ShapeCastSegment_addr(input.native_address, segment.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_2 == null)
+            B2CastResult_TEMP_STATIC_GEN_2 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_2;
+    }
+
+    @org.teavm.jso.JSBody(params = {"input_addr", "segment_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeCastSegment(input_addr, segment_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ShapeCastSegment_addr(int input_addr, int segment_addr);
+
+    public static B2CastResult ShapeCastPolygon(B2ShapeCastInput input, B2Polygon polygon) {
+        int addr = internal_native_ShapeCastPolygon_addr(input.native_address, polygon.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_3 == null)
+            B2CastResult_TEMP_STATIC_GEN_3 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_3.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_3;
+    }
+
+    @org.teavm.jso.JSBody(params = {"input_addr", "polygon_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeCastPolygon(input_addr, polygon_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ShapeCastPolygon_addr(int input_addr, int polygon_addr);
+
+    public static B2Polygon TransformPolygon(B2Transform transform, B2Polygon polygon) {
+        int addr = internal_native_TransformPolygon_addr(transform.native_address, polygon.native_address);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_2 == null)
+            B2Polygon_TEMP_STATIC_GEN_2 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_2;
+    }
+
+    @org.teavm.jso.JSBody(params = {"transform_addr", "polygon_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.TransformPolygon(transform_addr, polygon_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_TransformPolygon_addr(int transform_addr, int polygon_addr);
+
     public static B2DistanceOutput ShapeDistance(B2DistanceInput input, B2SimplexCache cache) {
         int addr = internal_native_ShapeDistance_addr(input.native_address, cache.native_address);
         if (addr == 0)
@@ -86,14 +339,26 @@ public final class B2Collision extends NativeObject {
     @org.teavm.jso.JSBody(params = {"input_addr", "cache_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeDistance(input_addr, cache_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
     public static native int internal_native_ShapeDistance_addr(int input_addr, int cache_addr);
 
+    public static B2ShapeDistanceResult ShapeDistanceWithSimplexes(B2DistanceInput input, B2SimplexCache cache, int simplexCapacity) {
+        int addr = internal_native_ShapeDistanceWithSimplexes_addr(input.native_address, cache.native_address, simplexCapacity);
+        if (addr == 0)
+            return B2ShapeDistanceResult.NULL;
+        B2ShapeDistanceResult B2ShapeDistanceResult_NEW = B2ShapeDistanceResult.native_new();
+        B2ShapeDistanceResult_NEW.internal_reset(addr, true);
+        return B2ShapeDistanceResult_NEW;
+    }
+
+    @org.teavm.jso.JSBody(params = {"input_addr", "cache_addr", "simplexCapacity"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeDistanceWithSimplexes(input_addr, cache_addr, simplexCapacity);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_ShapeDistanceWithSimplexes_addr(int input_addr, int cache_addr, int simplexCapacity);
+
     public static B2CastResult ShapeCast(B2ShapeCastPairInput input) {
         int addr = internal_native_ShapeCast_addr(input.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_0 == null)
-            B2CastResult_TEMP_STATIC_GEN_0 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_0;
+        if (B2CastResult_TEMP_STATIC_GEN_4 == null)
+            B2CastResult_TEMP_STATIC_GEN_4 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_4.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_4;
     }
 
     @org.teavm.jso.JSBody(params = {"input_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.ShapeCast(input_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -129,10 +394,10 @@ public final class B2Collision extends NativeObject {
         int addr = internal_native_RayCastCircle_addr(origin.native_address, translation.native_address, maxFraction, circle.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_1 == null)
-            B2CastResult_TEMP_STATIC_GEN_1 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_1.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_1;
+        if (B2CastResult_TEMP_STATIC_GEN_5 == null)
+            B2CastResult_TEMP_STATIC_GEN_5 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_5.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_5;
     }
 
     @org.teavm.jso.JSBody(params = {"origin_addr", "translation_addr", "maxFraction", "circle_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.RayCastCircle(origin_addr, translation_addr, maxFraction, circle_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -142,10 +407,10 @@ public final class B2Collision extends NativeObject {
         int addr = internal_native_RayCastCapsule_addr(origin.native_address, translation.native_address, maxFraction, capsule.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_2 == null)
-            B2CastResult_TEMP_STATIC_GEN_2 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_2.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_2;
+        if (B2CastResult_TEMP_STATIC_GEN_6 == null)
+            B2CastResult_TEMP_STATIC_GEN_6 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_6.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_6;
     }
 
     @org.teavm.jso.JSBody(params = {"origin_addr", "translation_addr", "maxFraction", "capsule_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.RayCastCapsule(origin_addr, translation_addr, maxFraction, capsule_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -155,10 +420,10 @@ public final class B2Collision extends NativeObject {
         int addr = internal_native_RayCastSegment_addr(origin.native_address, translation.native_address, maxFraction, segment.native_address, oneSided);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_3 == null)
-            B2CastResult_TEMP_STATIC_GEN_3 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_3.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_3;
+        if (B2CastResult_TEMP_STATIC_GEN_7 == null)
+            B2CastResult_TEMP_STATIC_GEN_7 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_7.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_7;
     }
 
     @org.teavm.jso.JSBody(params = {"origin_addr", "translation_addr", "maxFraction", "segment_addr", "oneSided"}, script = "var returnedJSObj = box2d.B2Collision.prototype.RayCastSegment(origin_addr, translation_addr, maxFraction, segment_addr, oneSided);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
@@ -168,10 +433,10 @@ public final class B2Collision extends NativeObject {
         int addr = internal_native_RayCastPolygon_addr(origin.native_address, translation.native_address, maxFraction, polygon.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_4 == null)
-            B2CastResult_TEMP_STATIC_GEN_4 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_4.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_4;
+        if (B2CastResult_TEMP_STATIC_GEN_8 == null)
+            B2CastResult_TEMP_STATIC_GEN_8 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_8.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_8;
     }
 
     @org.teavm.jso.JSBody(params = {"origin_addr", "translation_addr", "maxFraction", "polygon_addr"}, script = "var returnedJSObj = box2d.B2Collision.prototype.RayCastPolygon(origin_addr, translation_addr, maxFraction, polygon_addr);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")

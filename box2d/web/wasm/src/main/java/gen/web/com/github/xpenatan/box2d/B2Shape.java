@@ -22,6 +22,8 @@ public final class B2Shape extends NativeObject {
 
     private B2Segment B2Segment_TEMP_GEN_0;
 
+    private B2ChainSegment B2ChainSegment_TEMP_GEN_0;
+
     private B2AABB B2AABB_TEMP_GEN_0;
 
     private B2MassData B2MassData_TEMP_GEN_0;
@@ -102,6 +104,13 @@ public final class B2Shape extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetBodyId();return returnedJSObj;")
     public static native long internal_native_GetBodyId(int this_addr);
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetWorldId();return returnedJSObj;")
+    public static native long internal_native_GetWorldId(int this_addr);
+
     public boolean IsSensor() {
         return internal_native_IsSensor(native_address);
     }
@@ -150,6 +159,20 @@ public final class B2Shape extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "restitution"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);jsObj.SetRestitution(restitution);")
     public static native void internal_native_SetRestitution(int this_addr, float restitution);
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetMaterial();return returnedJSObj;")
+    public static native int internal_native_GetMaterial(int this_addr);
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "material"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);jsObj.SetMaterial(material);")
+    public static native void internal_native_SetMaterial(int this_addr, int material);
 
     public B2SurfaceMaterial GetSurfaceMaterial() {
         int addr = internal_native_GetSurfaceMaterial_addr(native_address);
@@ -327,6 +350,26 @@ public final class B2Shape extends NativeObject {
     @org.teavm.jso.JSBody(params = {"this_addr", "segment_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);jsObj.SetSegment(segment_addr);")
     public static native void internal_native_SetSegment(int this_addr, int segment_addr);
 
+    public B2ChainSegment GetChainSegment() {
+        int addr = internal_native_GetChainSegment_addr(native_address);
+        if (addr == 0)
+            return B2ChainSegment.NULL;
+        if (B2ChainSegment_TEMP_GEN_0 == null)
+            B2ChainSegment_TEMP_GEN_0 = B2ChainSegment.native_new();
+        B2ChainSegment_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ChainSegment_TEMP_GEN_0;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetChainSegment();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetChainSegment_addr(int this_addr);
+
+    public long GetParentChainId() {
+        return internal_native_GetParentChainId(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetParentChainId();return returnedJSObj;")
+    public static native long internal_native_GetParentChainId(int this_addr);
+
     public B2Polygon GetPolygon() {
         int addr = internal_native_GetPolygon_addr(native_address);
         if (addr == 0)
@@ -364,6 +407,25 @@ public final class B2Shape extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetSensorOverlaps();if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
     public static native int internal_native_GetSensorOverlaps_addr(int this_addr);
+
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetContactCapacity();return returnedJSObj;")
+    public static native int internal_native_GetContactCapacity(int this_addr);
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        int addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "capacity"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2Shape);var returnedJSObj = jsObj.GetContactData(capacity);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
+    public static native int internal_native_GetContactData_addr(int this_addr, int capacity);
 
     public B2AABB GetAABB() {
         int addr = internal_native_GetAABB_addr(native_address);

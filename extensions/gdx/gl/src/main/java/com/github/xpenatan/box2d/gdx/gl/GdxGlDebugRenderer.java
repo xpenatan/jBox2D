@@ -222,6 +222,37 @@ public class GdxGlDebugRenderer extends B2DebugDrawEm {
         command.solid = false;
     }
 
+    public void solidCircle(float x, float y, float radius, float axisX, float axisY, int hexColor) {
+        CircleCommand command = circle();
+        command.x = x;
+        command.y = y;
+        command.radius = radius;
+        command.axisX = axisX;
+        command.axisY = axisY;
+        command.color = hexColor;
+        command.solid = true;
+    }
+
+    public void solidCapsule(float x1, float y1, float x2, float y2, float radius, int hexColor) {
+        CapsuleCommand command = capsule();
+        command.x1 = x1;
+        command.y1 = y1;
+        command.x2 = x2;
+        command.y2 = y2;
+        command.radius = radius;
+        command.color = hexColor;
+    }
+
+    public void solidPolygon(float[] vertices, int count, float radius, int hexColor) {
+        if(vertices == null || count < 2 || vertices.length < 2 * count) return;
+        PolygonCommand command = polygon();
+        command.solid = true;
+        command.color = hexColor;
+        command.radius = radius;
+        command.count = Math.min(count, command.vertices.length / 2);
+        System.arraycopy(vertices, 0, command.vertices, 0, 2 * command.count);
+    }
+
     public void render(OrthographicCamera camera, ShapeRenderer shapes, SpriteBatch batch,
                        BitmapFont worldFont, BitmapFont screenFont) {
         Gdx.gl.glEnable(GL20.GL_BLEND);

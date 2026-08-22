@@ -12,16 +12,22 @@ public final class BenchmarkCompoundSample extends AbstractBox2DSample {
         int height = BenchmarkSampleSupport.DEBUG_SIZE ? 100 : 200;
         int width = BenchmarkSampleSupport.DEBUG_SIZE ? 100 : 200;
         B2Body ground = createStaticBody(0.0f, 0.0f, 0.0f);
-        B2ShapeDef staticDef = shapeDef(0.0f, 0.6f, 0.0f, 0.0f);
+        B2ShapeDef staticDef = shapeDef(1.0f, 0.6f, 0.0f, 0.0f);
         for(int row = 0; row < height; row++) {
             float y = grid * row;
             for(int column = row; column < width; column++) {
                 float x = grid * column;
                 B2Shape right = BenchmarkSampleSupport.addPolygon(this, ground, staticDef,
                         0.5f * grid, 0.5f * grid, x, y, 0.0f);
+                discardHandle(right);
+            }
+        }
+        for(int row = 0; row < height; row++) {
+            float y = grid * row;
+            for(int column = row; column < width; column++) {
+                float x = grid * column;
                 B2Shape left = BenchmarkSampleSupport.addPolygon(this, ground, staticDef,
                         0.5f * grid, 0.5f * grid, -x, y, 0.0f);
-                discardHandle(right);
                 discardHandle(left);
             }
         }

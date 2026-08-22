@@ -31,14 +31,19 @@ public final class OverlapWorldSample extends AbstractBox2DSample {
     private boolean rotating;
     private float startX;
     private float baseAngle;
-    private int overlapCount;
 
     public OverlapWorldSample() {
         createN(0);
     }
 
     private void create(int shapeType) {
-        if(bodies[bodyIndex] != null && bodies[bodyIndex].IsValid()) destroyBody(bodies[bodyIndex]);
+        if(bodies[bodyIndex] != null) {
+            if(bodies[bodyIndex].IsValid()) destroyBody(bodies[bodyIndex]);
+            discardHandle(shapes[bodyIndex]);
+            discardHandle(bodies[bodyIndex]);
+            shapes[bodyIndex] = null;
+            bodies[bodyIndex] = null;
+        }
         B2BodyDef def = new B2BodyDef();
         B2Vec2 position = new B2Vec2(randomFloat(-20.0f, 20.0f), randomFloat(0.0f, 20.0f));
         def.SetPosition(position); def.SetAngle(randomFloat(-PI, PI));
@@ -72,7 +77,6 @@ public final class OverlapWorldSample extends AbstractBox2DSample {
         B2ShapeProxy proxy = queryProxy();
         B2QueryFilter filter = new B2QueryFilter();
         B2WorldOverlapResult result = world().OverlapShape(proxy, filter);
-        overlapCount = result.GetShapeCount();
         int destroyed = 0;
         for(int r = 0; r < result.GetShapeCount() && destroyed < 16; r++) {
             long id = result.GetShapeId(r);
@@ -111,8 +115,8 @@ public final class OverlapWorldSample extends AbstractBox2DSample {
 
     @Override public void mouseDown(float x, float y, int button, int modifiers) {
         if(button != 0) return;
-        if((modifiers & 1) != 0) { rotating = true; startX = x; baseAngle = angle; }
-        else { dragging = true; queryX = x; queryY = y; }
+        if(modifiers == 0 && !rotating) { dragging = true; queryX = x; queryY = y; }
+        else if(modifiers == 1 && !dragging) { rotating = true; startX = x; baseAngle = angle; }
     }
     @Override public void mouseMove(float x, float y) {
         if(dragging) { queryX = x; queryY = y; }
@@ -121,18 +125,16 @@ public final class OverlapWorldSample extends AbstractBox2DSample {
     @Override public void mouseUp(float x, float y, int button) { dragging = rotating = false; }
 
     @Override public void draw(Box2DSampleDraw draw) {
-        if(queryType == 0) draw.circle(queryX, queryY, 1.0f, 0xFFFFFFFF);
+        if(queryType == 0) draw.solidCircle(queryX, queryY, 1.0f, 1.0f, 0.0f, 0xFFFFFFFF);
         else if(queryType == 1) {
             B2Rot rotation = new B2Rot(angle);
             float c = rotation.GetCosine(), s = rotation.GetSine();
             release(rotation);
-            draw.segment(queryX-c, queryY-s, queryX+c, queryY+s, 0xFFFFFFFF);
-            draw.circle(queryX-c, queryY-s, 0.5f, 0xFFFFFFFF);
-            draw.circle(queryX+c, queryY+s, 0.5f, 0xFFFFFFFF);
+            draw.solidCapsule(queryX-c, queryY-s, queryX+c, queryY+s, 0.5f, 0xFFFFFFFF);
         }
         else {
             B2ShapeProxy proxy = queryProxy();
-            CollisionSampleSupport.drawProxy(draw, proxy, 0, 0, 0, 0xFFFFFFFF, false);
+            CollisionSampleSupport.drawProxyOutline(draw, proxy, 0, 0, 0, 0xFFFFFFFF, false);
             release(proxy);
         }
         if(shapes[7] != null && shapes[7].IsValid()) {
@@ -151,7 +153,6 @@ public final class OverlapWorldSample extends AbstractBox2DSample {
         result.add(Box2DSampleControl.button("Destroy Shape", this::destroyOne));
         result.add(Box2DSampleControl.combo("Overlap Shape", new String[]{"Circle", "Capsule", "Box"},
                 () -> queryType, v -> queryType = (int)v));
-        result.add(Box2DSampleControl.dynamicText(() -> "overlaps = " + overlapCount));
         result.add(Box2DSampleControl.text("mouse 1: drag query; shift + mouse 1: rotate"));
         return result;
     }

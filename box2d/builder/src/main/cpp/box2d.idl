@@ -15,6 +15,13 @@ interface B2Vec2 {
 };
 
 [Prefix="JBox2D::"]
+interface B2CosSin {
+    void B2CosSin();
+    float GetCosine();
+    float GetSine();
+};
+
+[Prefix="JBox2D::"]
 interface B2Rot {
     void B2Rot();
     void B2Rot(float radians);
@@ -24,6 +31,7 @@ interface B2Rot {
     float GetAngle();
     void Set(float radians);
     void SetIdentity();
+    boolean IsValid();
     void PreMultiply([Const, Ref] B2Rot rotation);
     float RelativeAngle([Const, Ref] B2Rot other);
     [Value] B2Vec2 RotateVector([Const, Ref] B2Vec2 vector);
@@ -55,6 +63,17 @@ interface B2AABB {
     float GetPerimeter();
     boolean IsValid();
     boolean Contains([Const, Ref] B2AABB other);
+};
+
+[Prefix="JBox2D::"]
+interface B2Plane {
+    void B2Plane();
+    void B2Plane([Const, Ref] B2Vec2 normal, float offset);
+    [Value] B2Vec2 GetNormal();
+    void SetNormal([Const, Ref] B2Vec2 normal);
+    float GetOffset();
+    void SetOffset(float offset);
+    boolean IsValid();
 };
 
 [Prefix="JBox2D::"]
@@ -158,10 +177,25 @@ interface B2ShapeProxy {
 };
 
 [Prefix="JBox2D::"]
+interface B2ShapeCastInput {
+    void B2ShapeCastInput();
+    [Value] B2ShapeProxy GetProxy();
+    void SetProxy([Const, Ref] B2ShapeProxy proxy);
+    [Value] B2Vec2 GetTranslation();
+    void SetTranslation([Const, Ref] B2Vec2 translation);
+    float GetMaxFraction();
+    void SetMaxFraction(float fraction);
+    boolean GetCanEncroach();
+    void SetCanEncroach(boolean canEncroach);
+};
+
+[Prefix="JBox2D::"]
 interface B2SimplexCache {
     void B2SimplexCache();
     void Clear();
     long GetCount();
+    long GetIndexA(long index);
+    long GetIndexB(long index);
 };
 
 [Prefix="JBox2D::"]
@@ -275,6 +309,7 @@ interface B2DynamicTree {
     long Rebuild(boolean fullBuild);
     long GetByteCount();
     void Validate();
+    void ValidateNoEnlarged();
     B2TreeResult Query([Const, Ref] B2AABB aabb, long long maskBits); //[-NEW_OBJECT]
     B2TreeResult RayCast([Const, Ref] B2Vec2 origin, [Const, Ref] B2Vec2 translation, float maxFraction, long long maskBits); //[-NEW_OBJECT]
     B2TreeResult ShapeCast([Const, Ref] B2ShapeProxy proxy, [Const, Ref] B2Vec2 translation, float maxFraction, boolean canEncroach, long long maskBits); //[-NEW_OBJECT]
@@ -653,6 +688,16 @@ interface B2CastResult {
 };
 
 [Prefix="JBox2D::"]
+interface B2SegmentDistanceResult {
+    void B2SegmentDistanceResult();
+    [Value] B2Vec2 GetClosest1();
+    [Value] B2Vec2 GetClosest2();
+    float GetFraction1();
+    float GetFraction2();
+    float GetDistanceSquared();
+};
+
+[Prefix="JBox2D::"]
 interface B2RayResult {
     void B2RayResult();
     long long GetShapeId();
@@ -689,8 +734,105 @@ interface B2Manifold {
 };
 
 [Prefix="JBox2D::"]
+interface B2ShapeDistanceResult {
+    void B2ShapeDistanceResult();
+    [Value] B2DistanceOutput GetOutput();
+    long GetSimplexCount();
+    long GetSimplexVertexCount(long simplexIndex);
+    [Value] B2Vec2 GetSimplexPointA(long simplexIndex, long vertexIndex);
+    [Value] B2Vec2 GetSimplexPointB(long simplexIndex, long vertexIndex);
+    float GetSimplexWeight(long simplexIndex, long vertexIndex);
+};
+
+[Prefix="JBox2D::"]
+interface B2ContactDataItem {
+    void B2ContactDataItem();
+    long long GetShapeIdA();
+    long long GetShapeIdB();
+    [Value] B2Manifold GetManifold();
+};
+
+[Prefix="JBox2D::"]
+interface B2ContactDataResult {
+    void B2ContactDataResult();
+    long GetCount();
+    [Value] B2ContactDataItem GetContact(long index);
+};
+
+[Prefix="JBox2D::"]
+interface B2ConstraintTuning {
+    void B2ConstraintTuning();
+    float GetHertz();
+    float GetDampingRatio();
+};
+
+[Prefix="JBox2D::"]
+interface B2Profile {
+    void B2Profile();
+    float GetStep();
+    float GetPairs();
+    float GetCollide();
+    float GetSolve();
+    float GetMergeIslands();
+    float GetPrepareStages();
+    float GetSolveConstraints();
+    float GetPrepareConstraints();
+    float GetIntegrateVelocities();
+    float GetWarmStart();
+    float GetSolveImpulses();
+    float GetIntegratePositions();
+    float GetRelaxImpulses();
+    float GetApplyRestitution();
+    float GetStoreImpulses();
+    float GetSplitIslands();
+    float GetTransforms();
+    float GetHitEvents();
+    float GetRefit();
+    float GetBullets();
+    float GetSleepIslands();
+    float GetSensors();
+};
+
+[Prefix="JBox2D::"]
+interface B2Counters {
+    void B2Counters();
+    long GetBodyCount();
+    long GetShapeCount();
+    long GetContactCount();
+    long GetJointCount();
+    long GetIslandCount();
+    long GetStackUsed();
+    long GetStaticTreeHeight();
+    long GetTreeHeight();
+    long GetByteCount();
+    long GetTaskCount();
+    long GetColorCountLength();
+    long GetColorCount(long index);
+};
+
+[Prefix="JBox2D::"]
 interface B2Collision {
+    static boolean IsValidRay([Const, Ref] B2Vec2 origin, [Const, Ref] B2Vec2 translation, float maxFraction);
+    [Value] static B2Polygon MakeOffsetPolygon([Const, Ref] B2Hull hull, [Const, Ref] B2Vec2 position, [Const, Ref] B2Rot rotation);
+    [Value] static B2Polygon MakeOffsetRoundedPolygon([Const, Ref] B2Hull hull, [Const, Ref] B2Vec2 position, [Const, Ref] B2Rot rotation, float radius);
+    [Value] static B2ShapeProxy MakeOffsetProxy([Const, Ref] B2ShapeProxy proxy, [Const, Ref] B2Vec2 position, [Const, Ref] B2Rot rotation);
+    [Value] static B2AABB ComputeCircleAABB([Const, Ref] B2Circle circle, [Const, Ref] B2Transform transform);
+    [Value] static B2AABB ComputeCapsuleAABB([Const, Ref] B2Capsule capsule, [Const, Ref] B2Transform transform);
+    [Value] static B2AABB ComputePolygonAABB([Const, Ref] B2Polygon polygon, [Const, Ref] B2Transform transform);
+    [Value] static B2AABB ComputeSegmentAABB([Const, Ref] B2Segment segment, [Const, Ref] B2Transform transform);
+    [Value] static B2MassData ComputeCircleMass([Const, Ref] B2Circle circle, float density);
+    [Value] static B2MassData ComputeCapsuleMass([Const, Ref] B2Capsule capsule, float density);
+    static boolean PointInCircle([Const, Ref] B2Vec2 point, [Const, Ref] B2Circle circle);
+    static boolean PointInCapsule([Const, Ref] B2Vec2 point, [Const, Ref] B2Capsule capsule);
+    static boolean PointInPolygon([Const, Ref] B2Vec2 point, [Const, Ref] B2Polygon polygon);
+    [Value] static B2SegmentDistanceResult SegmentDistance([Const, Ref] B2Vec2 p1, [Const, Ref] B2Vec2 q1, [Const, Ref] B2Vec2 p2, [Const, Ref] B2Vec2 q2);
+    [Value] static B2CastResult ShapeCastCircle([Const, Ref] B2ShapeCastInput input, [Const, Ref] B2Circle circle);
+    [Value] static B2CastResult ShapeCastCapsule([Const, Ref] B2ShapeCastInput input, [Const, Ref] B2Capsule capsule);
+    [Value] static B2CastResult ShapeCastSegment([Const, Ref] B2ShapeCastInput input, [Const, Ref] B2Segment segment);
+    [Value] static B2CastResult ShapeCastPolygon([Const, Ref] B2ShapeCastInput input, [Const, Ref] B2Polygon polygon);
+    [Value] static B2Polygon TransformPolygon([Const, Ref] B2Transform transform, [Const, Ref] B2Polygon polygon);
     [Value] static B2DistanceOutput ShapeDistance([Const, Ref] B2DistanceInput input, [Ref] B2SimplexCache cache);
+    static B2ShapeDistanceResult ShapeDistanceWithSimplexes([Const, Ref] B2DistanceInput input, [Ref] B2SimplexCache cache, long simplexCapacity); //[-NEW_OBJECT]
     [Value] static B2CastResult ShapeCast([Const, Ref] B2ShapeCastPairInput input);
     [Value] static B2TOIOutput TimeOfImpact([Const, Ref] B2TOIInput input);
     [Value] static B2Transform GetSweepTransform([Const, Ref] B2Sweep sweep, float time);
@@ -846,6 +988,9 @@ interface B2Body {
     void Destroy();
     long GetType();
     void SetType(long type);
+    void SetName([Const] DOMString name);
+    [Const, Value] NativeString GetName();
+    long long GetWorldId();
     [Value] B2Vec2 GetPosition();
     [Value] B2Rot GetRotation();
     [Value] B2Transform GetTransform();
@@ -859,6 +1004,8 @@ interface B2Body {
     void SetLinearVelocity([Const, Ref] B2Vec2 velocity);
     float GetAngularVelocity();
     void SetAngularVelocity(float velocity);
+    [Value] B2Vec2 GetLocalPointVelocity([Const, Ref] B2Vec2 localPoint);
+    [Value] B2Vec2 GetWorldPointVelocity([Const, Ref] B2Vec2 worldPoint);
     void ApplyForce([Const, Ref] B2Vec2 force, [Const, Ref] B2Vec2 point, boolean wake);
     void ApplyForceToCenter([Const, Ref] B2Vec2 force, boolean wake);
     void ApplyTorque(float torque, boolean wake);
@@ -880,6 +1027,8 @@ interface B2Body {
     void SetGravityScale(float scale);
     float GetSleepThreshold();
     void SetSleepThreshold(float threshold);
+    long GetContactCapacity();
+    B2ContactDataResult GetContactData(long capacity); //[-NEW_OBJECT]
     boolean HasSupportingContact(float minimumNormalY, long capacity);
     boolean IsAwake();
     void SetAwake(boolean awake);
@@ -892,6 +1041,8 @@ interface B2Body {
     void SetFixedRotation(boolean fixedRotation);
     boolean IsBullet();
     void SetBullet(boolean bullet);
+    void EnableContactEvents(boolean enabled);
+    void EnableHitEvents(boolean enabled);
     long GetShapeCount();
     B2Shape GetShape(long index); //[-NEW_OBJECT]
     long GetJointCount();
@@ -913,6 +1064,7 @@ interface B2Shape {
     void Destroy(boolean updateBodyMass);
     long GetType();
     long long GetBodyId();
+    long long GetWorldId();
     boolean IsSensor();
     float GetDensity();
     void SetDensity(float density, boolean updateBodyMass);
@@ -920,6 +1072,8 @@ interface B2Shape {
     void SetFriction(float friction);
     float GetRestitution();
     void SetRestitution(float restitution);
+    long GetMaterial();
+    void SetMaterial(long material);
     [Value] B2SurfaceMaterial GetSurfaceMaterial();
     void SetSurfaceMaterial([Const, Ref] B2SurfaceMaterial material);
     [Value] B2Filter GetFilter();
@@ -940,10 +1094,14 @@ interface B2Shape {
     void SetCapsule([Const, Ref] B2Capsule capsule);
     [Value] B2Segment GetSegment();
     void SetSegment([Const, Ref] B2Segment segment);
+    [Value] B2ChainSegment GetChainSegment();
+    long long GetParentChainId();
     B2Polygon GetPolygon(); //[-NEW_OBJECT]
     void SetPolygon([Const, Ref] B2Polygon polygon);
     void Scale(float ratio);
     B2WorldOverlapResult GetSensorOverlaps(); //[-NEW_OBJECT]
+    long GetContactCapacity();
+    B2ContactDataResult GetContactData(long capacity); //[-NEW_OBJECT]
     [Value] B2AABB GetAABB();
     [Value] B2MassData GetMassData();
     [Value] B2Vec2 GetClosestPoint([Const, Ref] B2Vec2 target);
@@ -956,12 +1114,15 @@ interface B2Chain {
     long long GetId();
     boolean IsValid();
     void Destroy();
+    long long GetWorldId();
     long GetSegmentCount();
     B2Shape GetSegment(long index); //[-NEW_OBJECT]
     float GetFriction();
     void SetFriction(float friction);
     float GetRestitution();
     void SetRestitution(float restitution);
+    long GetMaterial();
+    void SetMaterial(long material);
 };
 
 [Prefix="JBox2D::"]
@@ -974,12 +1135,16 @@ interface B2Joint {
     long GetType();
     long long GetBodyIdA();
     long long GetBodyIdB();
+    long long GetWorldId();
     [Value] B2Vec2 GetLocalAnchorA();
     void SetLocalAnchorA([Const, Ref] B2Vec2 anchor);
     [Value] B2Vec2 GetLocalAnchorB();
     void SetLocalAnchorB([Const, Ref] B2Vec2 anchor);
+    [Value] B2Vec2 GetLocalAxisA();
+    void SetLocalAxisA([Const, Ref] B2Vec2 axis);
     float GetReferenceAngle();
     void SetReferenceAngle(float angle);
+    [Value] B2ConstraintTuning GetConstraintTuning();
     void SetConstraintTuning(float hertz, float dampingRatio);
     boolean GetCollideConnected();
     void SetCollideConnected(boolean collide);
@@ -990,58 +1155,111 @@ interface B2Joint {
     float GetAngularSeparation();
     void DistanceSetLength(float length);
     float DistanceGetLength();
+    float DistanceGetCurrentLength();
     void DistanceEnableSpring(boolean enabled);
+    boolean DistanceIsSpringEnabled();
     void DistanceSetSpringHertz(float hertz);
+    float DistanceGetSpringHertz();
     void DistanceSetSpringDampingRatio(float ratio);
+    float DistanceGetSpringDampingRatio();
     void DistanceEnableLimit(boolean enabled);
+    boolean DistanceIsLimitEnabled();
     void DistanceSetLengthRange(float minLength, float maxLength);
+    float DistanceGetMinLength();
+    float DistanceGetMaxLength();
     void DistanceEnableMotor(boolean enabled);
+    boolean DistanceIsMotorEnabled();
     void DistanceSetMotorSpeed(float speed);
+    float DistanceGetMotorSpeed();
     void DistanceSetMaxMotorForce(float force);
+    float DistanceGetMaxMotorForce();
+    float DistanceGetMotorForce();
     void MotorSetLinearOffset([Const, Ref] B2Vec2 offset);
+    [Value] B2Vec2 MotorGetLinearOffset();
     void MotorSetAngularOffset(float offset);
+    float MotorGetAngularOffset();
     void MotorSetMaxForce(float force);
+    float MotorGetMaxForce();
     void MotorSetMaxTorque(float torque);
+    float MotorGetMaxTorque();
     void MotorSetCorrectionFactor(float factor);
+    float MotorGetCorrectionFactor();
     void MouseSetTarget([Const, Ref] B2Vec2 target);
+    [Value] B2Vec2 MouseGetTarget();
     void MouseSetSpringHertz(float hertz);
+    float MouseGetSpringHertz();
     void MouseSetSpringDampingRatio(float ratio);
+    float MouseGetSpringDampingRatio();
     void MouseSetMaxForce(float force);
+    float MouseGetMaxForce();
     void PrismaticEnableSpring(boolean enabled);
+    boolean PrismaticIsSpringEnabled();
     void PrismaticSetSpringHertz(float hertz);
+    float PrismaticGetSpringHertz();
     void PrismaticSetSpringDampingRatio(float ratio);
+    float PrismaticGetSpringDampingRatio();
     void PrismaticSetTargetTranslation(float translation);
+    float PrismaticGetTargetTranslation();
     void PrismaticEnableLimit(boolean enabled);
+    boolean PrismaticIsLimitEnabled();
     void PrismaticSetLimits(float lower, float upper);
+    float PrismaticGetLowerLimit();
+    float PrismaticGetUpperLimit();
     void PrismaticEnableMotor(boolean enabled);
+    boolean PrismaticIsMotorEnabled();
     void PrismaticSetMotorSpeed(float speed);
+    float PrismaticGetMotorSpeed();
     void PrismaticSetMaxMotorForce(float force);
+    float PrismaticGetMaxMotorForce();
     float PrismaticGetMotorForce();
     float PrismaticGetTranslation();
     float PrismaticGetSpeed();
     void RevoluteEnableSpring(boolean enabled);
+    boolean RevoluteIsSpringEnabled();
     void RevoluteSetSpringHertz(float hertz);
+    float RevoluteGetSpringHertz();
     void RevoluteSetSpringDampingRatio(float ratio);
+    float RevoluteGetSpringDampingRatio();
     void RevoluteSetTargetAngle(float angle);
+    float RevoluteGetTargetAngle();
     void RevoluteEnableLimit(boolean enabled);
+    boolean RevoluteIsLimitEnabled();
     void RevoluteSetLimits(float lower, float upper);
+    float RevoluteGetLowerLimit();
+    float RevoluteGetUpperLimit();
     void RevoluteEnableMotor(boolean enabled);
+    boolean RevoluteIsMotorEnabled();
     void RevoluteSetMotorSpeed(float speed);
+    float RevoluteGetMotorSpeed();
     void RevoluteSetMaxMotorTorque(float torque);
+    float RevoluteGetMaxMotorTorque();
     float RevoluteGetMotorTorque();
     float RevoluteGetAngle();
     void WeldSetLinearHertz(float hertz);
+    float WeldGetLinearHertz();
     void WeldSetLinearDampingRatio(float ratio);
+    float WeldGetLinearDampingRatio();
     void WeldSetAngularHertz(float hertz);
+    float WeldGetAngularHertz();
     void WeldSetAngularDampingRatio(float ratio);
+    float WeldGetAngularDampingRatio();
     void WheelEnableSpring(boolean enabled);
+    boolean WheelIsSpringEnabled();
     void WheelSetSpringHertz(float hertz);
+    float WheelGetSpringHertz();
     void WheelSetSpringDampingRatio(float ratio);
+    float WheelGetSpringDampingRatio();
     void WheelEnableLimit(boolean enabled);
+    boolean WheelIsLimitEnabled();
     void WheelSetLimits(float lower, float upper);
+    float WheelGetLowerLimit();
+    float WheelGetUpperLimit();
     void WheelEnableMotor(boolean enabled);
+    boolean WheelIsMotorEnabled();
     void WheelSetMotorSpeed(float speed);
+    float WheelGetMotorSpeed();
     void WheelSetMaxMotorTorque(float torque);
+    float WheelGetMaxMotorTorque();
     float WheelGetMotorTorque();
 };
 
@@ -1074,6 +1292,9 @@ interface B2World {
     void EnableOneSidedPlatform(long long playerShapeId, float radius);
     void RebuildStaticTree();
     long GetAwakeBodyCount();
+    [Value] B2Profile GetProfile();
+    [Value] B2Counters GetCounters();
+    void DumpMemoryStats();
     B2Body CreateBody([Const, Ref] B2BodyDef def); //[-NEW_OBJECT]
     B2Joint CreateDistanceJoint([Const, Ref] B2DistanceJointDef def); //[-NEW_OBJECT]
     B2Joint CreateMotorJoint([Const, Ref] B2MotorJointDef def); //[-NEW_OBJECT]
@@ -1148,6 +1369,15 @@ interface B2DebugDrawImplCustom : B2DebugDrawEm {
 };
 
 [Prefix="JBox2D::"]
+interface B2Timer {
+    void B2Timer();
+    long long GetTicks();
+    void Reset();
+    float GetMilliseconds();
+    float GetMillisecondsAndReset();
+};
+
+[Prefix="JBox2D::"]
 interface B2 {
     static long StaticBody();
     static long KinematicBody();
@@ -1173,4 +1403,14 @@ interface B2 {
     static long VersionRevision();
     static void SetLengthUnitsPerMeter(float lengthUnits);
     static float GetLengthUnitsPerMeter();
+    static long GetByteCount();
+    static long long GetTicks();
+    static float GetMilliseconds(long long ticks);
+    static void Yield();
+    static long HashInit();
+    static long Hash(long hash, [Const] byte[] data, long count);
+    static boolean IsValidFloat(float value);
+    static float Atan2(float y, float x);
+    [Value] static B2CosSin ComputeCosSin(float radians);
+    [Value] static B2Rot ComputeRotationBetweenUnitVectors([Const, Ref] B2Vec2 first, [Const, Ref] B2Vec2 second);
 };

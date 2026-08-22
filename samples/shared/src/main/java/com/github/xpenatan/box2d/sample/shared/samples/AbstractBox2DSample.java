@@ -65,6 +65,8 @@ public abstract class AbstractBox2DSample implements Box2DSample {
     }
 
     protected AbstractBox2DSample(int subStepCount, float gravityX, float gravityY) {
+        // Box2D's Sample base constructor resets the shared deterministic RNG for every scene.
+        randomState = 12345;
         B2WorldDef worldDef = new B2WorldDef();
         B2Vec2 gravity = new B2Vec2(gravityX, gravityY);
         worldDef.SetGravity(gravity);
@@ -81,13 +83,7 @@ public abstract class AbstractBox2DSample implements Box2DSample {
         int subSteps = fallbackSubStepCount;
         if(settings != null) {
             if(!settingsInitialized) {
-                if(fallbackSubStepCount != DEFAULT_SUB_STEP_COUNT) {
-                    settings.setSubStepCount(fallbackSubStepCount);
-                }
-                if(initialSleepEnabled != null) {
-                    settings.setSleepEnabled(initialSleepEnabled.booleanValue());
-                }
-                settingsInitialized = true;
+                initializeSettings(settings, true);
             }
             world.EnableSleeping(settings.sleepEnabled());
             world.EnableWarmStarting(settings.warmStartingEnabled());
@@ -118,6 +114,23 @@ public abstract class AbstractBox2DSample implements Box2DSample {
     protected final void setInitialSleepEnabled(boolean enabled) {
         initialSleepEnabled = Boolean.valueOf(enabled);
         world.EnableSleeping(enabled);
+    }
+
+    @Override
+    public final void initializeSettings(Box2DSampleSettings settings, boolean selectionChange) {
+        if(settings == null) return;
+        // Scissor Lift writes its sub-step count unconditionally, including on restart.
+        if(fallbackSubStepCount != DEFAULT_SUB_STEP_COUNT) {
+            settings.setSubStepCount(fallbackSubStepCount);
+        }
+        // The matching C constructors put these changes inside `restart == false`.
+        if(selectionChange && initialSleepEnabled != null) {
+            settings.setSleepEnabled(initialSleepEnabled.booleanValue());
+        }
+        world.EnableSleeping(settings.sleepEnabled());
+        world.EnableWarmStarting(settings.warmStartingEnabled());
+        world.EnableContinuous(settings.continuousEnabled());
+        settingsInitialized = true;
     }
 
     @Override
@@ -473,8 +486,8 @@ public abstract class AbstractBox2DSample implements Box2DSample {
         B2Vec2 anchor = new B2Vec2(worldX, worldY);
         B2Vec2 localA = copyLocalPoint(bodyA, anchor);
         B2Vec2 localB = copyLocalPoint(bodyB, anchor);
-        B2Rot rotationA = bodyA.GetRotation();
-        B2Rot rotationB = bodyB.GetRotation();
+        B2Rot rotationA = copyRotation(bodyA);
+        B2Rot rotationB = copyRotation(bodyB);
         def.SetLocalAnchorA(localA);
         def.SetLocalAnchorB(localB);
         def.SetReferenceAngle(rotationB.RelativeAngle(rotationA));
@@ -493,8 +506,8 @@ public abstract class AbstractBox2DSample implements Box2DSample {
         B2Vec2 anchor = new B2Vec2(worldX, worldY);
         B2Vec2 localA = copyLocalPoint(bodyA, anchor);
         B2Vec2 localB = copyLocalPoint(bodyB, anchor);
-        B2Rot rotationA = bodyA.GetRotation();
-        B2Rot rotationB = bodyB.GetRotation();
+        B2Rot rotationA = copyRotation(bodyA);
+        B2Rot rotationB = copyRotation(bodyB);
         def.SetLocalAnchorA(localA);
         def.SetLocalAnchorB(localB);
         def.SetReferenceAngle(rotationB.RelativeAngle(rotationA));
@@ -517,8 +530,8 @@ public abstract class AbstractBox2DSample implements Box2DSample {
         B2Vec2 localA = copyLocalPoint(bodyA, anchor);
         B2Vec2 localB = copyLocalPoint(bodyB, anchor);
         B2Vec2 axis = new B2Vec2(axisX, axisY);
-        B2Rot rotationA = bodyA.GetRotation();
-        B2Rot rotationB = bodyB.GetRotation();
+        B2Rot rotationA = copyRotation(bodyA);
+        B2Rot rotationB = copyRotation(bodyB);
         B2Vec2 localAxis = rotationA.InverseRotateVector(axis);
         def.SetLocalAnchorA(localA);
         def.SetLocalAnchorB(localB);
@@ -778,6 +791,12 @@ public abstract class AbstractBox2DSample implements Box2DSample {
     protected static B2Vec2 copyLocalPoint(B2Body body, B2Vec2 worldPoint) {
         B2Vec2 value = body.GetLocalPoint(worldPoint);
         return new B2Vec2(value.GetX(), value.GetY());
+    }
+
+    /** Copies a value-returning rotation before the next binding call reuses its native scratch storage. */
+    protected static B2Rot copyRotation(B2Body body) {
+        B2Rot value = body.GetRotation();
+        return new B2Rot(value.GetCosine(), value.GetSine());
     }
 
     protected static void release(NativeObject... objects) {

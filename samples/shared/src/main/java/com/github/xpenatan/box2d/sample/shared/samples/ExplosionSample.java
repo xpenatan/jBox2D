@@ -51,8 +51,8 @@ public final class ExplosionSample extends AbstractBox2DSample {
     }
 
     @Override public void draw(Box2DSampleDraw draw) {
-        draw.circle(0, 0, radius + falloff, 0x00A0FFFF);
-        draw.circle(0, 0, radius, 0xFFD000FF);
+        draw.circle(0, 0, radius + falloff, 0x30AEBFFF);
+        draw.circle(0, 0, radius, 0xFFEE8CFF);
     }
 
     @Override public List<Box2DSampleControl> controls() {

@@ -25,6 +25,8 @@ public final class GhostBumpsSample extends AbstractBox2DSample {
 
     private void createScene() {
         if(ground != null) destroyBody(ground);
+        // The C sample clears this handle when rebuilding only the ground.
+        movingShape = null;
         ground = createStaticBody(0, 0, 0);
         float m = 1.0f / (float)Math.sqrt(2), mm = 2 * ((float)Math.sqrt(2) - 1), hx = 4, hy = .25f;
         if(useChain) {

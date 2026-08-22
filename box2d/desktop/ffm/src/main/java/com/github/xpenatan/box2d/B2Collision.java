@@ -17,13 +17,27 @@ import java.lang.invoke.MethodHandle;
 
 public final class B2Collision extends NativeObject {
 
-    static private B2DistanceOutput B2DistanceOutput_TEMP_STATIC_GEN_0;
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_0;
+
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_1;
+
+    static private B2ShapeProxy B2ShapeProxy_TEMP_STATIC_GEN_0;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_0;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_1;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_2;
+
+    static private B2AABB B2AABB_TEMP_STATIC_GEN_3;
+
+    static private B2MassData B2MassData_TEMP_STATIC_GEN_0;
+
+    static private B2MassData B2MassData_TEMP_STATIC_GEN_1;
+
+    static private B2SegmentDistanceResult B2SegmentDistanceResult_TEMP_STATIC_GEN_0;
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_0;
-
-    static private B2TOIOutput B2TOIOutput_TEMP_STATIC_GEN_0;
-
-    static private B2Transform B2Transform_TEMP_STATIC_GEN_0;
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_1;
 
@@ -31,7 +45,23 @@ public final class B2Collision extends NativeObject {
 
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_3;
 
+    static private B2Polygon B2Polygon_TEMP_STATIC_GEN_2;
+
+    static private B2DistanceOutput B2DistanceOutput_TEMP_STATIC_GEN_0;
+
     static private B2CastResult B2CastResult_TEMP_STATIC_GEN_4;
+
+    static private B2TOIOutput B2TOIOutput_TEMP_STATIC_GEN_0;
+
+    static private B2Transform B2Transform_TEMP_STATIC_GEN_0;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_5;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_6;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_7;
+
+    static private B2CastResult B2CastResult_TEMP_STATIC_GEN_8;
 
     static private B2Manifold B2Manifold_TEMP_STATIC_GEN_0;
 
@@ -85,6 +115,324 @@ public final class B2Collision extends NativeObject {
         }
     }
 
+    public static boolean IsValidRay(B2Vec2 origin, B2Vec2 translation, float maxFraction) {
+        return internal_native_IsValidRay(origin.native_address, translation.native_address, maxFraction);
+    }
+
+    public static boolean internal_native_IsValidRay(long origin_addr, long translation_addr, float maxFraction) {
+        try {
+            return (boolean) FFMHandles.internal_native_IsValidRay__JJF.invokeExact(origin_addr, translation_addr, maxFraction);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2Polygon MakeOffsetPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation) {
+        long addr = internal_native_MakeOffsetPolygon_addr(hull.native_address, position.native_address, rotation.native_address);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_0 == null)
+            B2Polygon_TEMP_STATIC_GEN_0 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_MakeOffsetPolygon_addr(long hull_addr, long position_addr, long rotation_addr) {
+        try {
+            return (long) FFMHandles.internal_native_MakeOffsetPolygon_addr__JJJ.invokeExact(hull_addr, position_addr, rotation_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2Polygon MakeOffsetRoundedPolygon(B2Hull hull, B2Vec2 position, B2Rot rotation, float radius) {
+        long addr = internal_native_MakeOffsetRoundedPolygon_addr(hull.native_address, position.native_address, rotation.native_address, radius);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_1 == null)
+            B2Polygon_TEMP_STATIC_GEN_1 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_1;
+    }
+
+    public static long internal_native_MakeOffsetRoundedPolygon_addr(long hull_addr, long position_addr, long rotation_addr, float radius) {
+        try {
+            return (long) FFMHandles.internal_native_MakeOffsetRoundedPolygon_addr__JJJF.invokeExact(hull_addr, position_addr, rotation_addr, radius);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2ShapeProxy MakeOffsetProxy(B2ShapeProxy proxy, B2Vec2 position, B2Rot rotation) {
+        long addr = internal_native_MakeOffsetProxy_addr(proxy.native_address, position.native_address, rotation.native_address);
+        if (addr == 0)
+            return B2ShapeProxy.NULL;
+        if (B2ShapeProxy_TEMP_STATIC_GEN_0 == null)
+            B2ShapeProxy_TEMP_STATIC_GEN_0 = B2ShapeProxy.native_new();
+        B2ShapeProxy_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2ShapeProxy_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_MakeOffsetProxy_addr(long proxy_addr, long position_addr, long rotation_addr) {
+        try {
+            return (long) FFMHandles.internal_native_MakeOffsetProxy_addr__JJJ.invokeExact(proxy_addr, position_addr, rotation_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2AABB ComputeCircleAABB(B2Circle circle, B2Transform transform) {
+        long addr = internal_native_ComputeCircleAABB_addr(circle.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_0 == null)
+            B2AABB_TEMP_STATIC_GEN_0 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeCircleAABB_addr(long circle_addr, long transform_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeCircleAABB_addr__JJ.invokeExact(circle_addr, transform_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2AABB ComputeCapsuleAABB(B2Capsule capsule, B2Transform transform) {
+        long addr = internal_native_ComputeCapsuleAABB_addr(capsule.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_1 == null)
+            B2AABB_TEMP_STATIC_GEN_1 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_1;
+    }
+
+    public static long internal_native_ComputeCapsuleAABB_addr(long capsule_addr, long transform_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeCapsuleAABB_addr__JJ.invokeExact(capsule_addr, transform_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2AABB ComputePolygonAABB(B2Polygon polygon, B2Transform transform) {
+        long addr = internal_native_ComputePolygonAABB_addr(polygon.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_2 == null)
+            B2AABB_TEMP_STATIC_GEN_2 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_2;
+    }
+
+    public static long internal_native_ComputePolygonAABB_addr(long polygon_addr, long transform_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ComputePolygonAABB_addr__JJ.invokeExact(polygon_addr, transform_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2AABB ComputeSegmentAABB(B2Segment segment, B2Transform transform) {
+        long addr = internal_native_ComputeSegmentAABB_addr(segment.native_address, transform.native_address);
+        if (addr == 0)
+            return B2AABB.NULL;
+        if (B2AABB_TEMP_STATIC_GEN_3 == null)
+            B2AABB_TEMP_STATIC_GEN_3 = B2AABB.native_new();
+        B2AABB_TEMP_STATIC_GEN_3.internal_reset(addr, false);
+        return B2AABB_TEMP_STATIC_GEN_3;
+    }
+
+    public static long internal_native_ComputeSegmentAABB_addr(long segment_addr, long transform_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeSegmentAABB_addr__JJ.invokeExact(segment_addr, transform_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2MassData ComputeCircleMass(B2Circle circle, float density) {
+        long addr = internal_native_ComputeCircleMass_addr(circle.native_address, density);
+        if (addr == 0)
+            return B2MassData.NULL;
+        if (B2MassData_TEMP_STATIC_GEN_0 == null)
+            B2MassData_TEMP_STATIC_GEN_0 = B2MassData.native_new();
+        B2MassData_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2MassData_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeCircleMass_addr(long circle_addr, float density) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeCircleMass_addr__JF.invokeExact(circle_addr, density);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2MassData ComputeCapsuleMass(B2Capsule capsule, float density) {
+        long addr = internal_native_ComputeCapsuleMass_addr(capsule.native_address, density);
+        if (addr == 0)
+            return B2MassData.NULL;
+        if (B2MassData_TEMP_STATIC_GEN_1 == null)
+            B2MassData_TEMP_STATIC_GEN_1 = B2MassData.native_new();
+        B2MassData_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2MassData_TEMP_STATIC_GEN_1;
+    }
+
+    public static long internal_native_ComputeCapsuleMass_addr(long capsule_addr, float density) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeCapsuleMass_addr__JF.invokeExact(capsule_addr, density);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static boolean PointInCircle(B2Vec2 point, B2Circle circle) {
+        return internal_native_PointInCircle(point.native_address, circle.native_address);
+    }
+
+    public static boolean internal_native_PointInCircle(long point_addr, long circle_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PointInCircle__JJ.invokeExact(point_addr, circle_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static boolean PointInCapsule(B2Vec2 point, B2Capsule capsule) {
+        return internal_native_PointInCapsule(point.native_address, capsule.native_address);
+    }
+
+    public static boolean internal_native_PointInCapsule(long point_addr, long capsule_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PointInCapsule__JJ.invokeExact(point_addr, capsule_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static boolean PointInPolygon(B2Vec2 point, B2Polygon polygon) {
+        return internal_native_PointInPolygon(point.native_address, polygon.native_address);
+    }
+
+    public static boolean internal_native_PointInPolygon(long point_addr, long polygon_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_PointInPolygon__JJ.invokeExact(point_addr, polygon_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2SegmentDistanceResult SegmentDistance(B2Vec2 p1, B2Vec2 q1, B2Vec2 p2, B2Vec2 q2) {
+        long addr = internal_native_SegmentDistance_addr(p1.native_address, q1.native_address, p2.native_address, q2.native_address);
+        if (addr == 0)
+            return B2SegmentDistanceResult.NULL;
+        if (B2SegmentDistanceResult_TEMP_STATIC_GEN_0 == null)
+            B2SegmentDistanceResult_TEMP_STATIC_GEN_0 = B2SegmentDistanceResult.native_new();
+        B2SegmentDistanceResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2SegmentDistanceResult_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_SegmentDistance_addr(long p1_addr, long q1_addr, long p2_addr, long q2_addr) {
+        try {
+            return (long) FFMHandles.internal_native_SegmentDistance_addr__JJJJ.invokeExact(p1_addr, q1_addr, p2_addr, q2_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2CastResult ShapeCastCircle(B2ShapeCastInput input, B2Circle circle) {
+        long addr = internal_native_ShapeCastCircle_addr(input.native_address, circle.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_0 == null)
+            B2CastResult_TEMP_STATIC_GEN_0 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ShapeCastCircle_addr(long input_addr, long circle_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ShapeCastCircle_addr__JJ.invokeExact(input_addr, circle_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2CastResult ShapeCastCapsule(B2ShapeCastInput input, B2Capsule capsule) {
+        long addr = internal_native_ShapeCastCapsule_addr(input.native_address, capsule.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_1 == null)
+            B2CastResult_TEMP_STATIC_GEN_1 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_1.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_1;
+    }
+
+    public static long internal_native_ShapeCastCapsule_addr(long input_addr, long capsule_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ShapeCastCapsule_addr__JJ.invokeExact(input_addr, capsule_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2CastResult ShapeCastSegment(B2ShapeCastInput input, B2Segment segment) {
+        long addr = internal_native_ShapeCastSegment_addr(input.native_address, segment.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_2 == null)
+            B2CastResult_TEMP_STATIC_GEN_2 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_2;
+    }
+
+    public static long internal_native_ShapeCastSegment_addr(long input_addr, long segment_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ShapeCastSegment_addr__JJ.invokeExact(input_addr, segment_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2CastResult ShapeCastPolygon(B2ShapeCastInput input, B2Polygon polygon) {
+        long addr = internal_native_ShapeCastPolygon_addr(input.native_address, polygon.native_address);
+        if (addr == 0)
+            return B2CastResult.NULL;
+        if (B2CastResult_TEMP_STATIC_GEN_3 == null)
+            B2CastResult_TEMP_STATIC_GEN_3 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_3.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_3;
+    }
+
+    public static long internal_native_ShapeCastPolygon_addr(long input_addr, long polygon_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ShapeCastPolygon_addr__JJ.invokeExact(input_addr, polygon_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2Polygon TransformPolygon(B2Transform transform, B2Polygon polygon) {
+        long addr = internal_native_TransformPolygon_addr(transform.native_address, polygon.native_address);
+        if (addr == 0)
+            return B2Polygon.NULL;
+        if (B2Polygon_TEMP_STATIC_GEN_2 == null)
+            B2Polygon_TEMP_STATIC_GEN_2 = B2Polygon.native_new();
+        B2Polygon_TEMP_STATIC_GEN_2.internal_reset(addr, false);
+        return B2Polygon_TEMP_STATIC_GEN_2;
+    }
+
+    public static long internal_native_TransformPolygon_addr(long transform_addr, long polygon_addr) {
+        try {
+            return (long) FFMHandles.internal_native_TransformPolygon_addr__JJ.invokeExact(transform_addr, polygon_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public static B2DistanceOutput ShapeDistance(B2DistanceInput input, B2SimplexCache cache) {
         long addr = internal_native_ShapeDistance_addr(input.native_address, cache.native_address);
         if (addr == 0)
@@ -103,14 +451,31 @@ public final class B2Collision extends NativeObject {
         }
     }
 
+    public static B2ShapeDistanceResult ShapeDistanceWithSimplexes(B2DistanceInput input, B2SimplexCache cache, int simplexCapacity) {
+        long addr = internal_native_ShapeDistanceWithSimplexes_addr(input.native_address, cache.native_address, simplexCapacity);
+        if (addr == 0)
+            return B2ShapeDistanceResult.NULL;
+        B2ShapeDistanceResult B2ShapeDistanceResult_NEW = B2ShapeDistanceResult.native_new();
+        B2ShapeDistanceResult_NEW.internal_reset(addr, true);
+        return B2ShapeDistanceResult_NEW;
+    }
+
+    public static long internal_native_ShapeDistanceWithSimplexes_addr(long input_addr, long cache_addr, int simplexCapacity) {
+        try {
+            return (long) FFMHandles.internal_native_ShapeDistanceWithSimplexes_addr__JJI.invokeExact(input_addr, cache_addr, simplexCapacity);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public static B2CastResult ShapeCast(B2ShapeCastPairInput input) {
         long addr = internal_native_ShapeCast_addr(input.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_0 == null)
-            B2CastResult_TEMP_STATIC_GEN_0 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_0.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_0;
+        if (B2CastResult_TEMP_STATIC_GEN_4 == null)
+            B2CastResult_TEMP_STATIC_GEN_4 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_4.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_4;
     }
 
     public static long internal_native_ShapeCast_addr(long input_addr) {
@@ -161,10 +526,10 @@ public final class B2Collision extends NativeObject {
         long addr = internal_native_RayCastCircle_addr(origin.native_address, translation.native_address, maxFraction, circle.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_1 == null)
-            B2CastResult_TEMP_STATIC_GEN_1 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_1.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_1;
+        if (B2CastResult_TEMP_STATIC_GEN_5 == null)
+            B2CastResult_TEMP_STATIC_GEN_5 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_5.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_5;
     }
 
     public static long internal_native_RayCastCircle_addr(long origin_addr, long translation_addr, float maxFraction, long circle_addr) {
@@ -179,10 +544,10 @@ public final class B2Collision extends NativeObject {
         long addr = internal_native_RayCastCapsule_addr(origin.native_address, translation.native_address, maxFraction, capsule.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_2 == null)
-            B2CastResult_TEMP_STATIC_GEN_2 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_2.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_2;
+        if (B2CastResult_TEMP_STATIC_GEN_6 == null)
+            B2CastResult_TEMP_STATIC_GEN_6 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_6.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_6;
     }
 
     public static long internal_native_RayCastCapsule_addr(long origin_addr, long translation_addr, float maxFraction, long capsule_addr) {
@@ -197,10 +562,10 @@ public final class B2Collision extends NativeObject {
         long addr = internal_native_RayCastSegment_addr(origin.native_address, translation.native_address, maxFraction, segment.native_address, oneSided);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_3 == null)
-            B2CastResult_TEMP_STATIC_GEN_3 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_3.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_3;
+        if (B2CastResult_TEMP_STATIC_GEN_7 == null)
+            B2CastResult_TEMP_STATIC_GEN_7 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_7.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_7;
     }
 
     public static long internal_native_RayCastSegment_addr(long origin_addr, long translation_addr, float maxFraction, long segment_addr, boolean oneSided) {
@@ -215,10 +580,10 @@ public final class B2Collision extends NativeObject {
         long addr = internal_native_RayCastPolygon_addr(origin.native_address, translation.native_address, maxFraction, polygon.native_address);
         if (addr == 0)
             return B2CastResult.NULL;
-        if (B2CastResult_TEMP_STATIC_GEN_4 == null)
-            B2CastResult_TEMP_STATIC_GEN_4 = B2CastResult.native_new();
-        B2CastResult_TEMP_STATIC_GEN_4.internal_reset(addr, false);
-        return B2CastResult_TEMP_STATIC_GEN_4;
+        if (B2CastResult_TEMP_STATIC_GEN_8 == null)
+            B2CastResult_TEMP_STATIC_GEN_8 = B2CastResult.native_new();
+        B2CastResult_TEMP_STATIC_GEN_8.internal_reset(addr, false);
+        return B2CastResult_TEMP_STATIC_GEN_8;
     }
 
     public static long internal_native_RayCastPolygon_addr(long origin_addr, long translation_addr, float maxFraction, long polygon_addr) {
@@ -509,7 +874,47 @@ public final class B2Collision extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_deleteNative__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2collision_deletenative", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
+        static final java.lang.invoke.MethodHandle internal_native_IsValidRay__JJF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2collision_isvalidray", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MakeOffsetPolygon_addr__JJJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_makeoffsetpolygon_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_MakeOffsetRoundedPolygon_addr__JJJF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_makeoffsetroundedpolygon_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_MakeOffsetProxy_addr__JJJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_makeoffsetproxy_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeCircleAABB_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computecircleaabb_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeCapsuleAABB_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computecapsuleaabb_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputePolygonAABB_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computepolygonaabb_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeSegmentAABB_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computesegmentaabb_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeCircleMass_addr__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computecirclemass_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeCapsuleMass_addr__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_computecapsulemass_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_PointInCircle__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2collision_pointincircle", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_PointInCapsule__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2collision_pointincapsule", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_PointInPolygon__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2collision_pointinpolygon", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_SegmentDistance_addr__JJJJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_segmentdistance_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ShapeCastCircle_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapecastcircle_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ShapeCastCapsule_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapecastcapsule_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ShapeCastSegment_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapecastsegment_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ShapeCastPolygon_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapecastpolygon_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_TransformPolygon_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_transformpolygon_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_ShapeDistance_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapedistance_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_ShapeDistanceWithSimplexes_addr__JJI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapedistancewithsimplexes_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_ShapeCast_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2collision_shapecast_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 

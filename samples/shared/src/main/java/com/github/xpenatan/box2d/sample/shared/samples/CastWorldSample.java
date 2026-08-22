@@ -174,8 +174,12 @@ public final class CastWorldSample extends AbstractBox2DSample {
 
     @Override public void mouseDown(float x, float y, int button, int modifiers) {
         if(button != 0) return;
-        if((modifiers & 1) != 0) { rotating = true; angleAnchor = x; baseAngle = angle; }
-        else { dragging = true; rayStartX = rayEndX = x; rayStartY = rayEndY = y; }
+        if(modifiers == 0 && !rotating) {
+            dragging = true; rayStartX = rayEndX = x; rayStartY = rayEndY = y;
+        }
+        else if(modifiers == 1 && !dragging) {
+            rotating = true; angleAnchor = x; baseAngle = angle;
+        }
     }
     @Override public void mouseMove(float x, float y) {
         if(dragging) { rayEndX = x; rayEndY = y; }
@@ -198,7 +202,10 @@ public final class CastWorldSample extends AbstractBox2DSample {
             if(!simple) drawCastShape(draw, fractions[i], 0xFFFF00FF);
         }
         draw.point(rayStartX, rayStartY, 5.0f, 0x00FF00FF);
-        if(!simple && hitCount == 0) drawCastShape(draw, 1.0f, castType == 1 ? 0x808080FF : 0xFFFF00FF);
+        if(!simple && hitCount == 0) {
+            if(castType == 2) drawNoHitCapsuleLikeCSource(draw);
+            else drawCastShape(draw, 1.0f, castType == 1 ? 0x808080FF : 0xFFFF00FF);
+        }
         B2Shape ignored = shapes[IGNORE_INDEX];
         if(ignored != null && ignored.IsValid()) {
             B2Vec2 position = bodies[IGNORE_INDEX].GetPosition();
@@ -233,6 +240,23 @@ public final class CastWorldSample extends AbstractBox2DSample {
             CollisionSampleSupport.drawProxy(draw, proxy, centerX, centerY, angle, color, false);
             release(proxy);
         }
+    }
+
+    /** Box2D 3.1.1's sample applies the start transform twice in this one no-hit branch. */
+    private void drawNoHitCapsuleLikeCSource(Box2DSampleDraw draw) {
+        B2Rot rotation = new B2Rot(angle);
+        float c = rotation.GetCosine(), s = rotation.GetSine();
+        float localX1 = rayStartX - 0.25f * c;
+        float localY1 = rayStartY - 0.25f * s;
+        float localX2 = rayStartX + 0.25f * c;
+        float localY2 = rayStartY + 0.25f * s;
+        float dx = rayEndX - rayStartX, dy = rayEndY - rayStartY;
+        float x1 = rayStartX + c * localX1 - s * localY1 + dx;
+        float y1 = rayStartY + s * localX1 + c * localY1 + dy;
+        float x2 = rayStartX + c * localX2 - s * localY2 + dx;
+        float y2 = rayStartY + s * localX2 + c * localY2 + dy;
+        draw.solidCapsule(x1, y1, x2, y2, castRadius, 0xFFFF00FF);
+        release(rotation);
     }
 
     @Override public List<Box2DSampleControl> controls() {

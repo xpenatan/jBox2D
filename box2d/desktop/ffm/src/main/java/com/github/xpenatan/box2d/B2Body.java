@@ -7,6 +7,7 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeString;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.ValueLayout;
 import java.lang.foreign.Linker;
@@ -16,6 +17,8 @@ import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
 
 public final class B2Body extends NativeObject {
+
+    private NativeString NativeString_TEMP_GEN_0;
 
     private B2Vec2 B2Vec2_TEMP_GEN_0;
 
@@ -36,6 +39,10 @@ public final class B2Body extends NativeObject {
     private B2Vec2 B2Vec2_TEMP_GEN_6;
 
     private B2Vec2 B2Vec2_TEMP_GEN_7;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_8;
+
+    private B2Vec2 B2Vec2_TEMP_GEN_9;
 
     private B2MassData B2MassData_TEMP_GEN_0;
 
@@ -150,6 +157,48 @@ public final class B2Body extends NativeObject {
     public static void internal_native_SetType(long this_addr, int type) {
         try {
             FFMHandles.internal_native_SetType__JI.invokeExact(this_addr, type);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public void SetName(String name) {
+        internal_native_SetName(native_address, name);
+    }
+
+    public static void internal_native_SetName(long this_addr, String name) {
+        try {
+            FFMHandles.internal_native_SetName__JLjava_lang_String_2.invokeExact(this_addr, com.github.xpenatan.jparser.runtime.helper.NativeUtils.toCString(name));
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public NativeString GetName() {
+        long addr = internal_native_GetName_addr(native_address);
+        if (addr == 0)
+            return NativeString.NULL;
+        if (NativeString_TEMP_GEN_0 == null)
+            NativeString_TEMP_GEN_0 = NativeString.native_new();
+        NativeString_TEMP_GEN_0.internal_reset(addr, false);
+        return NativeString_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetName_addr(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetName_addr__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetWorldId__J.invokeExact(this_addr);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -359,6 +408,42 @@ public final class B2Body extends NativeObject {
         }
     }
 
+    public B2Vec2 GetLocalPointVelocity(B2Vec2 localPoint) {
+        long addr = internal_native_GetLocalPointVelocity_addr(native_address, localPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_6 == null)
+            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_6;
+    }
+
+    public static long internal_native_GetLocalPointVelocity_addr(long this_addr, long localPoint_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetLocalPointVelocity_addr__JJ.invokeExact(this_addr, localPoint_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2Vec2 GetWorldPointVelocity(B2Vec2 worldPoint) {
+        long addr = internal_native_GetWorldPointVelocity_addr(native_address, worldPoint.native_address);
+        if (addr == 0)
+            return B2Vec2.NULL;
+        if (B2Vec2_TEMP_GEN_7 == null)
+            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_7;
+    }
+
+    public static long internal_native_GetWorldPointVelocity_addr(long this_addr, long worldPoint_addr) {
+        try {
+            return (long) FFMHandles.internal_native_GetWorldPointVelocity_addr__JJ.invokeExact(this_addr, worldPoint_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void ApplyForce(B2Vec2 force, B2Vec2 point, boolean wake) {
         internal_native_ApplyForce(native_address, force.native_address, point.native_address, wake);
     }
@@ -459,10 +544,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetLocalCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_6 == null)
-            B2Vec2_TEMP_GEN_6 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_6.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_6;
+        if (B2Vec2_TEMP_GEN_8 == null)
+            B2Vec2_TEMP_GEN_8 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_8.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_8;
     }
 
     public static long internal_native_GetLocalCenterOfMass_addr(long this_addr) {
@@ -477,10 +562,10 @@ public final class B2Body extends NativeObject {
         long addr = internal_native_GetWorldCenterOfMass_addr(native_address);
         if (addr == 0)
             return B2Vec2.NULL;
-        if (B2Vec2_TEMP_GEN_7 == null)
-            B2Vec2_TEMP_GEN_7 = B2Vec2.native_new();
-        B2Vec2_TEMP_GEN_7.internal_reset(addr, false);
-        return B2Vec2_TEMP_GEN_7;
+        if (B2Vec2_TEMP_GEN_9 == null)
+            B2Vec2_TEMP_GEN_9 = B2Vec2.native_new();
+        B2Vec2_TEMP_GEN_9.internal_reset(addr, false);
+        return B2Vec2_TEMP_GEN_9;
     }
 
     public static long internal_native_GetWorldCenterOfMass_addr(long this_addr) {
@@ -629,6 +714,35 @@ public final class B2Body extends NativeObject {
         }
     }
 
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    public static int internal_native_GetContactCapacity(long this_addr) {
+        try {
+            return (int) FFMHandles.internal_native_GetContactCapacity__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        long addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    public static long internal_native_GetContactData_addr(long this_addr, int capacity) {
+        try {
+            return (long) FFMHandles.internal_native_GetContactData_addr__JI.invokeExact(this_addr, capacity);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public boolean HasSupportingContact(float minimumNormalY, int capacity) {
         return internal_native_HasSupportingContact(native_address, minimumNormalY, capacity);
     }
@@ -768,6 +882,30 @@ public final class B2Body extends NativeObject {
     public static void internal_native_SetBullet(long this_addr, boolean bullet) {
         try {
             FFMHandles.internal_native_SetBullet__JZ.invokeExact(this_addr, bullet);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public void EnableContactEvents(boolean enabled) {
+        internal_native_EnableContactEvents(native_address, enabled);
+    }
+
+    public static void internal_native_EnableContactEvents(long this_addr, boolean enabled) {
+        try {
+            FFMHandles.internal_native_EnableContactEvents__JZ.invokeExact(this_addr, enabled);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public void EnableHitEvents(boolean enabled) {
+        internal_native_EnableHitEvents(native_address, enabled);
+    }
+
+    public static void internal_native_EnableHitEvents(long this_addr, boolean enabled) {
+        try {
+            FFMHandles.internal_native_EnableHitEvents__JZ.invokeExact(this_addr, enabled);
         } catch (Throwable e) {
             throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
         }
@@ -952,6 +1090,12 @@ public final class B2Body extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_SetType__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_settype", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
 
+        static final java.lang.invoke.MethodHandle internal_native_SetName__JLjava_lang_String_2 = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_setname", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetName_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getname_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetWorldId__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_getworldid", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
         static final java.lang.invoke.MethodHandle internal_native_GetPosition_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getposition_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_GetRotation_addr__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getrotation_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
@@ -977,6 +1121,10 @@ public final class B2Body extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_GetAngularVelocity__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_getangularvelocity", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_SetAngularVelocity__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_setangularvelocity", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetLocalPointVelocity_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getlocalpointvelocity_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetWorldPointVelocity_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getworldpointvelocity_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_ApplyForce__JJJZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_applyforce", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
@@ -1020,6 +1168,10 @@ public final class B2Body extends NativeObject {
 
         static final java.lang.invoke.MethodHandle internal_native_SetSleepThreshold__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_setsleepthreshold", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
+        static final java.lang.invoke.MethodHandle internal_native_GetContactCapacity__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_getcontactcapacity", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetContactData_addr__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2body_getcontactdata_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+
         static final java.lang.invoke.MethodHandle internal_native_HasSupportingContact__JFI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_hassupportingcontact", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_INT));
 
         static final java.lang.invoke.MethodHandle internal_native_IsAwake__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_isawake", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
@@ -1043,6 +1195,10 @@ public final class B2Body extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_IsBullet__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_isbullet", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_SetBullet__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_setbullet", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
+
+        static final java.lang.invoke.MethodHandle internal_native_EnableContactEvents__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_enablecontactevents", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
+
+        static final java.lang.invoke.MethodHandle internal_native_EnableHitEvents__JZ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_enablehitevents", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_BOOLEAN));
 
         static final java.lang.invoke.MethodHandle internal_native_GetShapeCount__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2body_getshapecount", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
 

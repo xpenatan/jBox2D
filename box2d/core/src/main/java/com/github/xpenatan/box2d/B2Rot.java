@@ -53,6 +53,10 @@ public final class B2Rot extends NativeObject {
     public void SetIdentity() {
     }
 
+    public boolean IsValid() {
+        return false;
+    }
+
     public void PreMultiply(B2Rot rotation) {
     }
 

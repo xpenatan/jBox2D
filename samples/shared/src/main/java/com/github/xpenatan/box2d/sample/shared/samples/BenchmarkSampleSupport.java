@@ -13,9 +13,10 @@ import com.github.xpenatan.box2d.B2Vec2;
 
 /** Construction helpers shared by the individual Java benchmark sample ports. */
 final class BenchmarkSampleSupport {
-    // This matches the official testbed's non-NDEBUG branch. The release scale can be requested for profiling.
-    static final boolean DEBUG_SIZE = !"release".equalsIgnoreCase(
-            System.getProperty("jbox2d.benchmark.size", "debug"));
+    // The original C sample runner is a Release build, so use the full NDEBUG scene sizes by default.
+    // The reduced non-NDEBUG sizes remain available for local debugging with -Djbox2d.benchmark.size=debug.
+    static final boolean DEBUG_SIZE = "debug".equalsIgnoreCase(
+            System.getProperty("jbox2d.benchmark.size", "release"));
 
     private BenchmarkSampleSupport() {
     }
@@ -72,14 +73,16 @@ final class BenchmarkSampleSupport {
         AbstractBox2DSample.release(anchorB, anchorA, def);
 
         int gridCount = DEBUG_SIZE ? 20 : 45;
+        float y = -0.2f * gridCount + 10.0f;
         for(int row = 0; row < gridCount; row++) {
-            float y = -0.2f * gridCount + 10.0f + 0.4f * row;
+            float x = -0.2f * gridCount;
             for(int column = 0; column < gridCount; column++) {
-                float x = -0.2f * gridCount + 0.4f * column;
                 B2Body item = sample.createDynamicBody(x, y, 0.0f);
                 B2Shape shape = sample.addBoxShape(item, 0.125f, 0.125f, 1.0f, 0.6f, 0.0f, 0.0f);
                 discardShape(sample, shape);
+                x += 0.4f;
             }
+            y += 0.4f;
         }
     }
 

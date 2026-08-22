@@ -46,6 +46,8 @@ final public class JNI_B2DynamicTree {
 
     public static native void internal_native_Validate(long this_addr);
 
+    public static native void internal_native_ValidateNoEnlarged(long this_addr);
+
     public static native long internal_native_Query_addr(long this_addr, long aabb_addr, long maskBits);
 
     public static native long internal_native_RayCast_addr(long this_addr, long origin_addr, long translation_addr, float maxFraction, long maskBits);

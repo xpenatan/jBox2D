@@ -2,6 +2,8 @@ package com.github.xpenatan.box2d.sample.shared.samples;
 
 import com.github.xpenatan.box2d.B2Body;
 import com.github.xpenatan.box2d.B2Joint;
+import com.github.xpenatan.box2d.B2RevoluteJointDef;
+import com.github.xpenatan.box2d.B2Vec2;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleControl;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,10 +38,23 @@ public final class CartSample extends AbstractBox2DSample {
                 100.0f, 0.6f, 0.0f, 0.0f);
         wheel1 = addDynamicCircle(-0.4f, y - 0.15f, 0.1f, 10.0f, 0.6f, 0.0f, 0.02f);
         wheel2 = addDynamicCircle(0.4f, y - 0.15f, 0.1f, 10.0f, 0.6f, 0.0f, 0.02f);
-        joint1 = addRevoluteJoint(chassis, wheel1, -0.4f, y - 0.15f, false);
+
+        B2RevoluteJointDef jointDef = new B2RevoluteJointDef();
+        B2Vec2 localAnchorA = new B2Vec2(-0.4f, -0.15f);
+        B2Vec2 localAnchorB = new B2Vec2(0.0f, 0.0f);
+        jointDef.SetBodyIdA(chassis.GetId());
+        jointDef.SetBodyIdB(wheel1.GetId());
+        jointDef.SetLocalAnchorA(localAnchorA);
+        jointDef.SetLocalAnchorB(localAnchorB);
+        joint1 = createRevoluteJoint(jointDef);
         joint1.SetConstraintTuning(jointHertz, jointDampingRatio);
-        joint2 = addRevoluteJoint(chassis, wheel2, 0.4f, y - 0.15f, false);
+
+        localAnchorA.Set(0.4f, -0.15f);
+        jointDef.SetBodyIdB(wheel2.GetId());
+        jointDef.SetLocalAnchorA(localAnchorA);
+        joint2 = createRevoluteJoint(jointDef);
         joint2.SetConstraintTuning(jointHertz, jointDampingRatio);
+        release(localAnchorB, localAnchorA, jointDef);
     }
 
     @Override

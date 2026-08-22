@@ -13,20 +13,19 @@ import com.github.xpenatan.box2d.B2SensorEvents;
 import com.github.xpenatan.box2d.B2Shape;
 import com.github.xpenatan.box2d.B2ShapeDef;
 import com.github.xpenatan.box2d.B2Vec2;
+import com.github.xpenatan.box2d.B2WorldOverlapResult;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleControl;
 import com.github.xpenatan.box2d.sample.shared.Box2DSampleDraw;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /** Java port of Box2D 3.1.1's Events / Foot Sensor sample. */
 public final class FootSensorSample extends AbstractBox2DSample {
     private static final long GROUND = 1, PLAYER = 2, FOOT = 4;
     private final B2Body player;
     private final long sensorId;
-    private final Set<Long> overlaps = new HashSet<Long>();
+    private int overlapCount;
     private boolean left;
     private boolean right;
 
@@ -58,7 +57,7 @@ public final class FootSensorSample extends AbstractBox2DSample {
         playerShape.SetFilter(playerFilter);
         release(playerFilter);
 
-        B2ShapeDef sensorDef = shapeDef(0, .3f, 0, 0);
+        B2ShapeDef sensorDef = shapeDef(1, .3f, 0, 0);
         B2Filter sensorFilter = new B2Filter();
         sensorFilter.SetCategoryBits(FOOT);
         sensorFilter.SetMaskBits(GROUND);
@@ -82,12 +81,12 @@ public final class FootSensorSample extends AbstractBox2DSample {
         B2SensorEvents events = world().GetSensorEvents();
         for(int i = 0; i < events.GetBeginCount(); i++) {
             B2SensorBeginTouchEvent e = events.GetBeginEvent(i);
-            if(e.GetSensorShapeId() == sensorId) overlaps.add(e.GetVisitorShapeId());
+            if(e.GetSensorShapeId() == sensorId) overlapCount++;
             release(e);
         }
         for(int i = 0; i < events.GetEndCount(); i++) {
             B2SensorEndTouchEvent e = events.GetEndEvent(i);
-            if(e.GetSensorShapeId() == sensorId) overlaps.remove(e.GetVisitorShapeId());
+            if(e.GetSensorShapeId() == sensorId) overlapCount--;
             release(e);
         }
         release(events);
@@ -97,8 +96,10 @@ public final class FootSensorSample extends AbstractBox2DSample {
     @Override public void keyUp(int key) { if(key == 'A') left = false; if(key == 'D') right = false; }
 
     @Override public void draw(Box2DSampleDraw draw) {
-        for(Long id : overlaps) {
-            B2Shape shape = new B2Shape(id);
+        B2Shape sensor = new B2Shape(sensorId);
+        B2WorldOverlapResult overlaps = sensor.GetSensorOverlaps();
+        for(int i = 0; i < overlaps.GetShapeCount(); i++) {
+            B2Shape shape = new B2Shape(overlaps.GetShapeId(i));
             if(shape.IsValid()) {
                 B2AABB aabb = shape.GetAABB();
                 B2Vec2 center = aabb.GetCenter();
@@ -107,9 +108,10 @@ public final class FootSensorSample extends AbstractBox2DSample {
             }
             release(shape);
         }
+        release(overlaps, sensor);
     }
 
     @Override public List<Box2DSampleControl> controls() {
-        return Collections.singletonList(Box2DSampleControl.dynamicText(() -> "count == " + overlaps.size()));
+        return Collections.singletonList(Box2DSampleControl.dynamicText(() -> "count == " + overlapCount));
     }
 }

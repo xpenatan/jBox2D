@@ -59,4 +59,24 @@ final public class JNI_B2 {
     public static native void internal_native_SetLengthUnitsPerMeter(float lengthUnits);
 
     public static native float internal_native_GetLengthUnitsPerMeter();
+
+    public static native int internal_native_GetByteCount();
+
+    public static native long internal_native_GetTicks();
+
+    public static native float internal_native_GetMilliseconds(long ticks);
+
+    public static native void internal_native_Yield();
+
+    public static native int internal_native_HashInit();
+
+    public static native int internal_native_Hash(int hash, long data_addr, int count);
+
+    public static native boolean internal_native_IsValidFloat(float value);
+
+    public static native float internal_native_Atan2(float y, float x);
+
+    public static native long internal_native_ComputeCosSin_addr(float radians);
+
+    public static native long internal_native_ComputeRotationBetweenUnitVectors_addr(long first_addr, long second_addr);
 }

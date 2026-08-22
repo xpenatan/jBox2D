@@ -82,6 +82,30 @@ public final class B2SimplexCache extends NativeObject {
         }
     }
 
+    public int GetIndexA(int index) {
+        return internal_native_GetIndexA(native_address, index);
+    }
+
+    public static int internal_native_GetIndexA(long this_addr, int index) {
+        try {
+            return (int) FFMHandles.internal_native_GetIndexA__JI.invokeExact(this_addr, index);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public int GetIndexB(int index) {
+        return internal_native_GetIndexB(native_address, index);
+    }
+
+    public static int internal_native_GetIndexB(long this_addr, int index) {
+        try {
+            return (int) FFMHandles.internal_native_GetIndexB__JI.invokeExact(this_addr, index);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     private static final class FFMHandles {
 
         static final java.lang.invoke.MethodHandle internal_native_create_addr__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2simplexcache_create_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG));
@@ -91,5 +115,9 @@ public final class B2SimplexCache extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_Clear__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2simplexcache_clear", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_GetCount__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2simplexcache_getcount", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetIndexA__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2simplexcache_getindexa", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetIndexB__JI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2simplexcache_getindexb", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
     }
 }

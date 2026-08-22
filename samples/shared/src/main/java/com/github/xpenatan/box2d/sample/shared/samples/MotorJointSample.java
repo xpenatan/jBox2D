@@ -57,8 +57,9 @@ public final class MotorJointSample extends AbstractBox2DSample {
         B2Rot rotation = new B2Rot(targetAngle);
         float c = rotation.GetCosine(), s = rotation.GetSine();
         release(rotation);
-        draw.segment(targetX, targetY, targetX + c, targetY + s, 0xFF0000FF);
-        draw.segment(targetX, targetY, targetX - s, targetY + c, 0x00FF00FF);
+        // Box2D's Draw::DrawTransform uses 0.2-meter axes.
+        draw.segment(targetX, targetY, targetX + 0.2f * c, targetY + 0.2f * s, 0xFF0000FF);
+        draw.segment(targetX, targetY, targetX - 0.2f * s, targetY + 0.2f * c, 0x00FF00FF);
     }
 
     @Override

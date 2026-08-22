@@ -7,6 +7,7 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeString;
 
 public final class B2Body extends NativeObject {
 
@@ -48,6 +49,17 @@ public final class B2Body extends NativeObject {
     }
 
     public void SetType(int type) {
+    }
+
+    public void SetName(String name) {
+    }
+
+    public NativeString GetName() {
+        return null;
+    }
+
+    public long GetWorldId() {
+        return 0;
     }
 
     public B2Vec2 GetPosition() {
@@ -96,6 +108,14 @@ public final class B2Body extends NativeObject {
     }
 
     public void SetAngularVelocity(float velocity) {
+    }
+
+    public B2Vec2 GetLocalPointVelocity(B2Vec2 localPoint) {
+        return null;
+    }
+
+    public B2Vec2 GetWorldPointVelocity(B2Vec2 worldPoint) {
+        return null;
     }
 
     public void ApplyForce(B2Vec2 force, B2Vec2 point, boolean wake) {
@@ -170,6 +190,14 @@ public final class B2Body extends NativeObject {
     public void SetSleepThreshold(float threshold) {
     }
 
+    public int GetContactCapacity() {
+        return 0;
+    }
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        return null;
+    }
+
     public boolean HasSupportingContact(float minimumNormalY, int capacity) {
         return false;
     }
@@ -210,6 +238,12 @@ public final class B2Body extends NativeObject {
     }
 
     public void SetBullet(boolean bullet) {
+    }
+
+    public void EnableContactEvents(boolean enabled) {
+    }
+
+    public void EnableHitEvents(boolean enabled) {
     }
 
     public int GetShapeCount() {

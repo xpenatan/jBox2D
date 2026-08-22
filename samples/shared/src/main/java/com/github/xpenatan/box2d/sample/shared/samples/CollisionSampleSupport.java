@@ -59,6 +59,16 @@ final class CollisionSampleSupport {
 
     static void drawProxy(Box2DSampleDraw draw, B2ShapeProxy proxy, float x, float y, float angle, int color,
             boolean indices) {
+        drawProxy(draw, proxy, x, y, angle, color, indices, true);
+    }
+
+    static void drawProxyOutline(Box2DSampleDraw draw, B2ShapeProxy proxy, float x, float y, float angle, int color,
+            boolean indices) {
+        drawProxy(draw, proxy, x, y, angle, color, indices, false);
+    }
+
+    private static void drawProxy(Box2DSampleDraw draw, B2ShapeProxy proxy, float x, float y, float angle, int color,
+            boolean indices, boolean solid) {
         int count = proxy.GetPointCount();
         float radius = proxy.GetRadius();
         B2Rot rotation = new B2Rot(angle);
@@ -71,11 +81,25 @@ final class CollisionSampleSupport {
             px[i] = x + c * point.GetX() - s * point.GetY();
             py[i] = y + s * point.GetX() + c * point.GetY();
             AbstractBox2DSample.release(point);
-            if(indices) draw.worldText(px[i] + 0.03f, py[i] + 0.03f, Integer.toString(i), 0xFFFFFFFF);
+            if(indices) draw.worldText(px[i], py[i], " " + i, 0xFFFFFFFF);
         }
         if(count == 1) {
-            if(radius > 0.0f) draw.circle(px[0], py[0], radius, color);
-            else draw.point(px[0], py[0], 6.0f, color);
+            if(radius > 0.0f) {
+                if(solid) draw.solidCircle(px[0], py[0], radius, c, s, color);
+                else draw.circle(px[0], py[0], radius, color);
+            }
+            else draw.point(px[0], py[0], 5.0f, color);
+        }
+        else if(count == 2 && radius > 0.0f && solid) {
+            draw.solidCapsule(px[0], py[0], px[1], py[1], radius, color);
+        }
+        else if(count > 2 && solid) {
+            float[] vertices = new float[2 * count];
+            for(int i = 0; i < count; i++) {
+                vertices[2 * i] = px[i];
+                vertices[2 * i + 1] = py[i];
+            }
+            draw.solidPolygon(vertices, count, radius, color);
         }
         else {
             for(int i = 0; i < count - 1; i++) draw.segment(px[i], py[i], px[i + 1], py[i + 1], color);

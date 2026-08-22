@@ -87,6 +87,9 @@ public final class B2DynamicTree extends NativeObject {
     public void Validate() {
     }
 
+    public void ValidateNoEnlarged() {
+    }
+
     public B2TreeResult Query(B2AABB aabb, long maskBits) {
         return null;
     }

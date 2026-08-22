@@ -15,7 +15,7 @@ public final class OffsetShapesSample extends AbstractBox2DSample {
     }
 
     @Override public void draw(Box2DSampleDraw draw) {
-        draw.segment(0, 0, .5f, 0, 0xFF0000FF);
-        draw.segment(0, 0, 0, .5f, 0x00FF00FF);
+        draw.segment(0, 0, .2f, 0, 0xFF0000FF);
+        draw.segment(0, 0, 0, .2f, 0x00FF00FF);
     }
 }

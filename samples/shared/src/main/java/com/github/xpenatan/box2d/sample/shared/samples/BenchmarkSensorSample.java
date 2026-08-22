@@ -102,7 +102,7 @@ public final class BenchmarkSensorSample extends AbstractBox2DSample {
             B2SensorBeginTouchEvent event = events.GetBeginEvent(i);
             long visitorId = event.GetVisitorShapeId();
             if(activeSensors.contains(event.GetSensorShapeId())) zombies.add(visitorId);
-            else setVisitorColor(visitorId, 0x00FF00FF);
+            else setVisitorColor(visitorId, 0x00FF00);
         }
         for(int i = 0; i < events.GetEndCount(); i++) {
             B2SensorEndTouchEvent event = events.GetEndEvent(i);

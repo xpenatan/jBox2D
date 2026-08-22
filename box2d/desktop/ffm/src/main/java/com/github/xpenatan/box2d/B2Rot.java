@@ -148,6 +148,18 @@ public final class B2Rot extends NativeObject {
         }
     }
 
+    public boolean IsValid() {
+        return internal_native_IsValid(native_address);
+    }
+
+    public static boolean internal_native_IsValid(long this_addr) {
+        try {
+            return (boolean) FFMHandles.internal_native_IsValid__J.invokeExact(this_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     public void PreMultiply(B2Rot rotation) {
         internal_native_PreMultiply(native_address, rotation.native_address);
     }
@@ -227,6 +239,8 @@ public final class B2Rot extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_Set__JF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2rot_set", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
 
         static final java.lang.invoke.MethodHandle internal_native_SetIdentity__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2rot_setidentity", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_IsValid__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2rot_isvalid", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_LONG));
 
         static final java.lang.invoke.MethodHandle internal_native_PreMultiply__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2rot_premultiply", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
 

@@ -7,6 +7,7 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeByteArray;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.ValueLayout;
 import java.lang.foreign.Linker;
@@ -16,6 +17,10 @@ import java.lang.foreign.MemorySegment;
 import java.lang.invoke.MethodHandle;
 
 public final class B2 extends NativeObject {
+
+    static private B2CosSin B2CosSin_TEMP_STATIC_GEN_0;
+
+    static private B2Rot B2Rot_TEMP_STATIC_GEN_0;
 
     static public final B2 NULL = B2.native_new();
 
@@ -333,6 +338,138 @@ public final class B2 extends NativeObject {
         }
     }
 
+    public static int GetByteCount() {
+        return internal_native_GetByteCount();
+    }
+
+    public static int internal_native_GetByteCount() {
+        try {
+            return (int) FFMHandles.internal_native_GetByteCount__.invokeExact();
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static long GetTicks() {
+        return internal_native_GetTicks();
+    }
+
+    public static long internal_native_GetTicks() {
+        try {
+            return (long) FFMHandles.internal_native_GetTicks__.invokeExact();
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static float GetMilliseconds(long ticks) {
+        return internal_native_GetMilliseconds(ticks);
+    }
+
+    public static float internal_native_GetMilliseconds(long ticks) {
+        try {
+            return (float) FFMHandles.internal_native_GetMilliseconds__J.invokeExact(ticks);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static void Yield() {
+        internal_native_Yield();
+    }
+
+    public static void internal_native_Yield() {
+        try {
+            FFMHandles.internal_native_Yield__.invokeExact();
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static int HashInit() {
+        return internal_native_HashInit();
+    }
+
+    public static int internal_native_HashInit() {
+        try {
+            return (int) FFMHandles.internal_native_HashInit__.invokeExact();
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static int Hash(int hash, NativeByteArray data, int count) {
+        return internal_native_Hash(hash, data.native_void_address, count);
+    }
+
+    public static int internal_native_Hash(int hash, long data_addr, int count) {
+        try {
+            return (int) FFMHandles.internal_native_Hash__IJI.invokeExact(hash, data_addr, count);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static boolean IsValidFloat(float value) {
+        return internal_native_IsValidFloat(value);
+    }
+
+    public static boolean internal_native_IsValidFloat(float value) {
+        try {
+            return (boolean) FFMHandles.internal_native_IsValidFloat__F.invokeExact(value);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static float Atan2(float y, float x) {
+        return internal_native_Atan2(y, x);
+    }
+
+    public static float internal_native_Atan2(float y, float x) {
+        try {
+            return (float) FFMHandles.internal_native_Atan2__FF.invokeExact(y, x);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2CosSin ComputeCosSin(float radians) {
+        long addr = internal_native_ComputeCosSin_addr(radians);
+        if (addr == 0)
+            return B2CosSin.NULL;
+        if (B2CosSin_TEMP_STATIC_GEN_0 == null)
+            B2CosSin_TEMP_STATIC_GEN_0 = B2CosSin.native_new();
+        B2CosSin_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2CosSin_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeCosSin_addr(float radians) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeCosSin_addr__F.invokeExact(radians);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
+    public static B2Rot ComputeRotationBetweenUnitVectors(B2Vec2 first, B2Vec2 second) {
+        long addr = internal_native_ComputeRotationBetweenUnitVectors_addr(first.native_address, second.native_address);
+        if (addr == 0)
+            return B2Rot.NULL;
+        if (B2Rot_TEMP_STATIC_GEN_0 == null)
+            B2Rot_TEMP_STATIC_GEN_0 = B2Rot.native_new();
+        B2Rot_TEMP_STATIC_GEN_0.internal_reset(addr, false);
+        return B2Rot_TEMP_STATIC_GEN_0;
+    }
+
+    public static long internal_native_ComputeRotationBetweenUnitVectors_addr(long first_addr, long second_addr) {
+        try {
+            return (long) FFMHandles.internal_native_ComputeRotationBetweenUnitVectors_addr__JJ.invokeExact(first_addr, second_addr);
+        } catch (Throwable e) {
+            throw com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.rethrow(e);
+        }
+    }
+
     private static final class FFMHandles {
 
         static final java.lang.invoke.MethodHandle internal_native_deleteNative__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_deletenative", FunctionDescriptor.ofVoid(ValueLayout.JAVA_LONG));
@@ -384,5 +521,25 @@ public final class B2 extends NativeObject {
         static final java.lang.invoke.MethodHandle internal_native_SetLengthUnitsPerMeter__F = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_setlengthunitspermeter", FunctionDescriptor.ofVoid(ValueLayout.JAVA_FLOAT));
 
         static final java.lang.invoke.MethodHandle internal_native_GetLengthUnitsPerMeter__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_getlengthunitspermeter", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetByteCount__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_getbytecount", FunctionDescriptor.of(ValueLayout.JAVA_INT));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetTicks__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_getticks", FunctionDescriptor.of(ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_GetMilliseconds__J = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_getmilliseconds", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_LONG));
+
+        static final java.lang.invoke.MethodHandle internal_native_Yield__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_yield", FunctionDescriptor.ofVoid());
+
+        static final java.lang.invoke.MethodHandle internal_native_HashInit__ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_hashinit", FunctionDescriptor.of(ValueLayout.JAVA_INT));
+
+        static final java.lang.invoke.MethodHandle internal_native_Hash__IJI = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_hash", FunctionDescriptor.of(ValueLayout.JAVA_INT, ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG, ValueLayout.JAVA_INT));
+
+        static final java.lang.invoke.MethodHandle internal_native_IsValidFloat__F = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_isvalidfloat", FunctionDescriptor.of(ValueLayout.JAVA_BOOLEAN, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_Atan2__FF = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallDefault("com_github_xpenatan_box2d_b2_atan2", FunctionDescriptor.of(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeCosSin_addr__F = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2_computecossin_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_FLOAT));
+
+        static final java.lang.invoke.MethodHandle internal_native_ComputeRotationBetweenUnitVectors_addr__JJ = com.github.xpenatan.jparser.runtime.helper.FFMDowncallHelper.downcallCritical("com_github_xpenatan_box2d_b2_computerotationbetweenunitvectors_addr", FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
     }
 }

@@ -22,6 +22,8 @@ public final class B2Shape extends NativeObject {
 
     private B2Segment B2Segment_TEMP_GEN_0;
 
+    private B2ChainSegment B2ChainSegment_TEMP_GEN_0;
+
     private B2AABB B2AABB_TEMP_GEN_0;
 
     private B2MassData B2MassData_TEMP_GEN_0;
@@ -110,6 +112,14 @@ public final class B2Shape extends NativeObject {
         return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetBodyId(this_addr);
     }
 
+    public long GetWorldId() {
+        return internal_native_GetWorldId(native_address);
+    }
+
+    public static long internal_native_GetWorldId(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetWorldId(this_addr);
+    }
+
     public boolean IsSensor() {
         return internal_native_IsSensor(native_address);
     }
@@ -164,6 +174,22 @@ public final class B2Shape extends NativeObject {
 
     public static void internal_native_SetRestitution(long this_addr, float restitution) {
         com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_SetRestitution(this_addr, restitution);
+    }
+
+    public int GetMaterial() {
+        return internal_native_GetMaterial(native_address);
+    }
+
+    public static int internal_native_GetMaterial(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetMaterial(this_addr);
+    }
+
+    public void SetMaterial(int material) {
+        internal_native_SetMaterial(native_address, material);
+    }
+
+    public static void internal_native_SetMaterial(long this_addr, int material) {
+        com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_SetMaterial(this_addr, material);
     }
 
     public B2SurfaceMaterial GetSurfaceMaterial() {
@@ -362,6 +388,28 @@ public final class B2Shape extends NativeObject {
         com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_SetSegment(this_addr, segment_addr);
     }
 
+    public B2ChainSegment GetChainSegment() {
+        long addr = internal_native_GetChainSegment_addr(native_address);
+        if (addr == 0)
+            return B2ChainSegment.NULL;
+        if (B2ChainSegment_TEMP_GEN_0 == null)
+            B2ChainSegment_TEMP_GEN_0 = B2ChainSegment.native_new();
+        B2ChainSegment_TEMP_GEN_0.internal_reset(addr, false);
+        return B2ChainSegment_TEMP_GEN_0;
+    }
+
+    public static long internal_native_GetChainSegment_addr(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetChainSegment_addr(this_addr);
+    }
+
+    public long GetParentChainId() {
+        return internal_native_GetParentChainId(native_address);
+    }
+
+    public static long internal_native_GetParentChainId(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetParentChainId(this_addr);
+    }
+
     public B2Polygon GetPolygon() {
         long addr = internal_native_GetPolygon_addr(native_address);
         if (addr == 0)
@@ -402,6 +450,27 @@ public final class B2Shape extends NativeObject {
 
     public static long internal_native_GetSensorOverlaps_addr(long this_addr) {
         return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetSensorOverlaps_addr(this_addr);
+    }
+
+    public int GetContactCapacity() {
+        return internal_native_GetContactCapacity(native_address);
+    }
+
+    public static int internal_native_GetContactCapacity(long this_addr) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetContactCapacity(this_addr);
+    }
+
+    public B2ContactDataResult GetContactData(int capacity) {
+        long addr = internal_native_GetContactData_addr(native_address, capacity);
+        if (addr == 0)
+            return B2ContactDataResult.NULL;
+        B2ContactDataResult B2ContactDataResult_NEW = B2ContactDataResult.native_new();
+        B2ContactDataResult_NEW.internal_reset(addr, true);
+        return B2ContactDataResult_NEW;
+    }
+
+    public static long internal_native_GetContactData_addr(long this_addr, int capacity) {
+        return com.github.xpenatan.box2d.natives.JNI_B2Shape.internal_native_GetContactData_addr(this_addr, capacity);
     }
 
     public B2AABB GetAABB() {

@@ -7,6 +7,7 @@
 package com.github.xpenatan.box2d;
 
 import com.github.xpenatan.jParser.api.NativeObject;
+import com.github.xpenatan.jparser.runtime.helper.NativeByteArray;
 
 public final class B2 extends NativeObject {
 
@@ -119,5 +120,44 @@ public final class B2 extends NativeObject {
 
     public static float GetLengthUnitsPerMeter() {
         return 0;
+    }
+
+    public static int GetByteCount() {
+        return 0;
+    }
+
+    public static long GetTicks() {
+        return 0;
+    }
+
+    public static float GetMilliseconds(long ticks) {
+        return 0;
+    }
+
+    public static void Yield() {
+    }
+
+    public static int HashInit() {
+        return 0;
+    }
+
+    public static int Hash(int hash, NativeByteArray data, int count) {
+        return 0;
+    }
+
+    public static boolean IsValidFloat(float value) {
+        return false;
+    }
+
+    public static float Atan2(float y, float x) {
+        return 0;
+    }
+
+    public static B2CosSin ComputeCosSin(float radians) {
+        return null;
+    }
+
+    public static B2Rot ComputeRotationBetweenUnitVectors(B2Vec2 first, B2Vec2 second) {
+        return null;
     }
 }

@@ -7,7 +7,7 @@ plugins {
 
 val box2dRuntimeName = "ffm"
 val box2dRuntimeProject = ":box2d:desktop:ffm"
-val useMavenArtifacts = rootProject.extra["jbox2dSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 
 java {
     sourceCompatibility = JavaVersion.toVersion(libs.versions.javaFfm.get())
@@ -51,7 +51,7 @@ dependencies {
 val sampleMainClass = "com.github.xpenatan.box2d.sample.fdx.desktop.Box2DFdxDesktopLauncher"
 
 fun Task.configureRuntimeInputs(providerClasspath: FileCollection) {
-    if(!useMavenArtifacts) {
+    if(!examplesUseMavenArtifacts) {
         dependsOn("$box2dRuntimeProject:jar")
     }
     inputs.files(providerClasspath)

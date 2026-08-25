@@ -3,7 +3,7 @@ jbox2dGroup = "com.github.xpenatan.jBox2D"
 jbox2dName = "jBox2D"
 jbox2dRelease = "3.1.1.0"
 jbox2dSnapshot = "-SNAPSHOT"
-jbox2dSamplesUseMavenArtifacts = "false"
+examplesUseMavenArtifacts = "true"
 jbox2dSamplesMavenVersion = "-SNAPSHOT"
 box2dSource = "3.1.1"
 

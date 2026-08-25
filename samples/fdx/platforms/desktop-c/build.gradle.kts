@@ -6,7 +6,7 @@ plugins {
 
 val box2dRuntimeName = "c"
 val box2dRuntimeProject = ":box2d:desktop:c"
-val useMavenArtifacts = rootProject.extra["jbox2dSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 
 java {
     sourceCompatibility = JavaVersion.toVersion(libs.versions.javaFfm.get())
@@ -48,7 +48,7 @@ dependencies {
 }
 
 fun Task.configureRuntimeInputs(providerClasspath: FileCollection) {
-    if(!useMavenArtifacts) {
+    if(!examplesUseMavenArtifacts) {
         dependsOn("$box2dRuntimeProject:jar")
     }
     inputs.files(providerClasspath)

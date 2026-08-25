@@ -1,18 +1,18 @@
+import java.util.Properties
+
 plugins {
     id("java")
     alias(libs.plugins.easyPublishing)
 }
 
 val jbox2dGroup = libs.versions.jbox2dGroup.get()
-val jbox2dSamplesUseMavenArtifacts = libs.versions.jbox2dSamplesUseMavenArtifacts.get().let { value ->
-    value.toBooleanStrictOrNull()
-        ?: throw GradleException(
-            "jbox2dSamplesUseMavenArtifacts in gradle/libs.versions.toml must be true or false, but was '$value'."
-        )
-}
+val examplesUseMavenArtifacts = Properties()
+    .apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
+    .getProperty("examplesUseMavenArtifacts", libs.versions.examplesUseMavenArtifacts.get())
+    .toBooleanStrict()
 val jbox2dSamplesMavenVersion = libs.versions.jbox2dSamplesMavenVersion.get()
 
-extra["jbox2dSamplesUseMavenArtifacts"] = jbox2dSamplesUseMavenArtifacts
+extra["examplesUseMavenArtifacts"] = examplesUseMavenArtifacts
 
 val jbox2dPublishedArtifacts = mapOf(
     ":box2d:core" to "core",
@@ -54,7 +54,7 @@ allprojects {
     }
 }
 
-if(jbox2dSamplesUseMavenArtifacts) {
+if(examplesUseMavenArtifacts) {
     subprojects {
         if(path.startsWith(":samples:")) {
             configurations.configureEach {

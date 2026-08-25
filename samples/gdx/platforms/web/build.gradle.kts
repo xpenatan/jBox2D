@@ -7,7 +7,7 @@ java {
     targetCompatibility = JavaVersion.toVersion(libs.versions.javaWeb.get())
 }
 
-val useMavenArtifacts = rootProject.extra["jbox2dSamplesUseMavenArtifacts"] as Boolean
+val examplesUseMavenArtifacts = rootProject.extra["examplesUseMavenArtifacts"] as Boolean
 val box2dWebRuntimeClasspath = configurations.create("box2dWebRuntimeClasspath") {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -46,7 +46,7 @@ gdxTeaVM {
     }
 }
 
-val box2dWebRuntime = if(useMavenArtifacts) {
+val box2dWebRuntime = if(examplesUseMavenArtifacts) {
     box2dWebRuntimeClasspath.incoming.files.elements.map { files ->
         files.map { zipTree(it.asFile) }
     }
@@ -69,7 +69,7 @@ fun Task.stageBox2DWebRuntime(distribution: String) {
         }
         val missing = listOf("box2d.js", "box2d.wasm").filterNot { scriptsDir.resolve(it).isFile }
         if(missing.isNotEmpty()) {
-            val sourceHint = if(useMavenArtifacts) {
+            val sourceHint = if(examplesUseMavenArtifacts) {
                 "The resolved jBox2D web-wasm Maven artifact does not contain the runtime files."
             } else {
                 "Run :box2d:builder:jParser_build_web_wasm first."

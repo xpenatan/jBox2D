@@ -99,9 +99,20 @@ Use `-Pbox2dSampleBuildType=Debug` to select another CMake build configuration, 
 By default, the samples use the jBox2D projects and native libraries built in this checkout. To run every libGDX and libfdx sample against published artifacts instead, set these versions in `gradle/libs.versions.toml`:
 
 ```toml
-jbox2dSamplesUseMavenArtifacts = "true"
+examplesUseMavenArtifacts = "true"
 jbox2dSamplesMavenVersion = "-SNAPSHOT"
 ```
+
+To override the dependency mode for one checkout without changing the version
+catalog, add the matching property to the root `local.properties` file:
+
+```properties
+examplesUseMavenArtifacts=true
+```
+
+When `local.properties` contains `examplesUseMavenArtifacts`, that value
+takes precedence. If the property or file is absent, the value from
+`gradle/libs.versions.toml` is used.
 
 Set `jbox2dSamplesMavenVersion` to a release such as `3.1.1.0` to test that release instead. Published-artifact mode does not invoke the local native builder; desktop and Android natives and the web side module are taken from the resolved Maven artifacts.
 

@@ -77,6 +77,13 @@ FdxBox2DConverter.toFdx(box2dVector, reusableFdxVector);
 FdxBox2DConverter.toBox2D(fdxVector, reusableBox2dVector);
 ```
 
+For repeated character movement, pass a live, caller-owned `B2MoverResult` as the last argument to
+`SolveMoverInto` or `SolveMoverWithSurfaceOverridesInto`. Both methods overwrite the result without
+retaining it. Read its values before reuse and call `dispose()` once when done. Never pass a null
+or disposed result. `SolveMover` and `SolveMoverWithSurfaceOverrides` still return a new owned result
+on every call. `new B2MoverResult()` reserves space for all eight planes, while a result returned by
+either of those methods can also be reused but may need to grow its plane storage.
+
 ## Samples
 
 The sample suite ports the official Box2D scenarios to Java and runs the same catalog through separate libGDX and libfdx frontends on desktop, web, and Android. The libfdx frontend supports OpenGL, WebGPU/WGPU, and Vulkan where the platform provider is available.

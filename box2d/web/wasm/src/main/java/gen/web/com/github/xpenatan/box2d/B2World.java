@@ -542,4 +542,18 @@ public final class B2World extends NativeObject {
 
     @org.teavm.jso.JSBody(params = {"this_addr", "mover_addr", "translation_addr", "velocity_addr", "collideFilter_addr", "castFilter_addr", "shapeIdA", "maxPushA", "clipVelocityA", "shapeIdB", "maxPushB", "clipVelocityB", "maxIterations"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);var returnedJSObj = jsObj.SolveMoverWithSurfaceOverrides(mover_addr, translation_addr, velocity_addr, collideFilter_addr, castFilter_addr, shapeIdA, maxPushA, clipVelocityA, shapeIdB, maxPushB, clipVelocityB, maxIterations);if(!returnedJSObj.hasOwnProperty('ptr')) return 0; return box2d.getPointer(returnedJSObj);")
     public static native int internal_native_SolveMoverWithSurfaceOverrides_addr(int this_addr, int mover_addr, int translation_addr, int velocity_addr, int collideFilter_addr, int castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations);
+
+    public void SolveMoverInto(B2Capsule mover, B2Vec2 translation, B2Vec2 velocity, B2QueryFilter collideFilter, B2QueryFilter castFilter, int maxIterations, B2MoverResult result) {
+        internal_native_SolveMoverInto(native_address, mover.native_address, translation.native_address, velocity.native_address, collideFilter.native_address, castFilter.native_address, maxIterations, result.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "mover_addr", "translation_addr", "velocity_addr", "collideFilter_addr", "castFilter_addr", "maxIterations", "result_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);jsObj.SolveMoverInto(mover_addr, translation_addr, velocity_addr, collideFilter_addr, castFilter_addr, maxIterations, result_addr);")
+    public static native void internal_native_SolveMoverInto(int this_addr, int mover_addr, int translation_addr, int velocity_addr, int collideFilter_addr, int castFilter_addr, int maxIterations, int result_addr);
+
+    public void SolveMoverWithSurfaceOverridesInto(B2Capsule mover, B2Vec2 translation, B2Vec2 velocity, B2QueryFilter collideFilter, B2QueryFilter castFilter, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations, B2MoverResult result) {
+        internal_native_SolveMoverWithSurfaceOverridesInto(native_address, mover.native_address, translation.native_address, velocity.native_address, collideFilter.native_address, castFilter.native_address, shapeIdA, maxPushA, clipVelocityA, shapeIdB, maxPushB, clipVelocityB, maxIterations, result.native_address);
+    }
+
+    @org.teavm.jso.JSBody(params = {"this_addr", "mover_addr", "translation_addr", "velocity_addr", "collideFilter_addr", "castFilter_addr", "shapeIdA", "maxPushA", "clipVelocityA", "shapeIdB", "maxPushB", "clipVelocityB", "maxIterations", "result_addr"}, script = "var jsObj = box2d.wrapPointer(this_addr, box2d.B2World);jsObj.SolveMoverWithSurfaceOverridesInto(mover_addr, translation_addr, velocity_addr, collideFilter_addr, castFilter_addr, shapeIdA, maxPushA, clipVelocityA, shapeIdB, maxPushB, clipVelocityB, maxIterations, result_addr);")
+    public static native void internal_native_SolveMoverWithSurfaceOverridesInto(int this_addr, int mover_addr, int translation_addr, int velocity_addr, int collideFilter_addr, int castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations, int result_addr);
 }

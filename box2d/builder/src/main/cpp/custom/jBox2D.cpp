@@ -1052,7 +1052,14 @@ long long B2WorldOverlapResult::GetShapeId(int index) const {
 int B2WorldOverlapResult::GetNodeVisits() const { return nodeVisits; }
 int B2WorldOverlapResult::GetLeafVisits() const { return leafVisits; }
 
-B2MoverResult::B2MoverResult() : translation(), clippedVelocity(), iterationCount(0) {}
+static constexpr int moverPlaneCapacity = 8;
+
+B2MoverResult::B2MoverResult() : B2MoverResult(moverPlaneCapacity) {}
+B2MoverResult::B2MoverResult(int initialCapacity) : translation(), clippedVelocity(), iterationCount(0) {
+    if(initialCapacity > 0) {
+        planes.reserve(initialCapacity);
+    }
+}
 B2Vec2 B2MoverResult::GetTranslation() const { return translation; }
 B2Vec2 B2MoverResult::GetClippedVelocity() const { return clippedVelocity; }
 int B2MoverResult::GetIterationCount() const { return iterationCount; }
@@ -1884,7 +1891,6 @@ float B2World::CastMover(const B2Capsule& mover, const B2Vec2& translation, cons
 
 struct MoverPlaneContext {
     std::vector<b2CollisionPlane>* planes;
-    int capacity;
     long long shapeIdA;
     float maxPushA;
     bool clipVelocityA;
@@ -1895,7 +1901,7 @@ struct MoverPlaneContext {
 
 static bool moverPlaneCallback(b2ShapeId shapeId, const b2PlaneResult* planeResult, void* context) {
     MoverPlaneContext* planeContext = static_cast<MoverPlaneContext*>(context);
-    if(planeResult->hit && static_cast<int>(planeContext->planes->size()) < planeContext->capacity) {
+    if(planeResult->hit && static_cast<int>(planeContext->planes->size()) < moverPlaneCapacity) {
         float maxPush = FLT_MAX;
         bool clipVelocity = true;
         long long storedShapeId = static_cast<long long>(b2StoreShapeId(shapeId));
@@ -1915,8 +1921,9 @@ static bool moverPlaneCallback(b2ShapeId shapeId, const b2PlaneResult* planeResu
 B2MoverResult* B2World::SolveMover(const B2Capsule& mover, const B2Vec2& translation,
                                    const B2Vec2& velocity, const B2QueryFilter& collideFilter,
                                    const B2QueryFilter& castFilter, int maxIterations) const {
-    return SolveMoverWithSurfaceOverrides(mover, translation, velocity, collideFilter, castFilter,
-                                          0, FLT_MAX, true, 0, FLT_MAX, true, maxIterations);
+    B2MoverResult* result = new B2MoverResult(0);
+    SolveMoverInto(mover, translation, velocity, collideFilter, castFilter, maxIterations, *result);
+    return result;
 }
 
 B2MoverResult* B2World::SolveMoverWithSurfaceOverrides(
@@ -1924,24 +1931,43 @@ B2MoverResult* B2World::SolveMoverWithSurfaceOverrides(
     const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
     long long shapeIdA, float maxPushA, bool clipVelocityA,
     long long shapeIdB, float maxPushB, bool clipVelocityB, int maxIterations) const {
-    B2MoverResult* result = new B2MoverResult();
+    B2MoverResult* result = new B2MoverResult(0);
+    SolveMoverWithSurfaceOverridesInto(mover, translation, velocity, collideFilter, castFilter,
+                                       shapeIdA, maxPushA, clipVelocityA, shapeIdB, maxPushB, clipVelocityB,
+                                       maxIterations, *result);
+    return result;
+}
+
+void B2World::SolveMoverInto(
+    const B2Capsule& mover, const B2Vec2& translation, const B2Vec2& velocity,
+    const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
+    int maxIterations, B2MoverResult& result) const {
+    SolveMoverWithSurfaceOverridesInto(mover, translation, velocity, collideFilter, castFilter,
+                                       0, FLT_MAX, true, 0, FLT_MAX, true, maxIterations, result);
+}
+
+void B2World::SolveMoverWithSurfaceOverridesInto(
+    const B2Capsule& mover, const B2Vec2& translation, const B2Vec2& velocity,
+    const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
+    long long shapeIdA, float maxPushA, bool clipVelocityA,
+    long long shapeIdB, float maxPushB, bool clipVelocityB, int maxIterations, B2MoverResult& result) const {
+    result.iterationCount = 0;
     b2Capsule current = mover.value;
     b2Vec2 start = current.center1;
     b2Vec2 target = b2Add(start, translation.value);
     int iterationLimit = std::max(1, std::min(maxIterations, 20));
-    constexpr int planeCapacity = 8;
 
     for(int iteration = 0; iteration < iterationLimit; ++iteration) {
-        result->planes.clear();
-        MoverPlaneContext context{&result->planes, planeCapacity,
+        result.planes.clear();
+        MoverPlaneContext context{&result.planes,
                                   shapeIdA, maxPushA, clipVelocityA,
                                   shapeIdB, maxPushB, clipVelocityB};
         b2World_CollideMover(m_worldId, &current, collideFilter.value, moverPlaneCallback, &context);
 
         b2Vec2 desired = b2Sub(target, current.center1);
-        b2PlaneSolverResult solve = b2SolvePlanes(desired, result->planes.data(),
-                                                   static_cast<int>(result->planes.size()));
-        result->iterationCount += solve.iterationCount;
+        b2PlaneSolverResult solve = b2SolvePlanes(desired, result.planes.data(),
+                                                   static_cast<int>(result.planes.size()));
+        result.iterationCount += solve.iterationCount;
         float fraction = b2World_CastMover(m_worldId, &current, solve.translation, castFilter.value);
         b2Vec2 delta = b2MulSV(fraction, solve.translation);
         current.center1 = b2Add(current.center1, delta);
@@ -1952,12 +1978,12 @@ B2MoverResult* B2World::SolveMoverWithSurfaceOverrides(
         }
     }
 
-    result->translation.value = b2Sub(current.center1, start);
-    result->clippedVelocity.value = result->planes.empty()
+    result.translation.value = b2Sub(current.center1, start);
+    result.clippedVelocity.value = result.planes.empty()
         ? velocity.value
-        : b2ClipVector(velocity.value, result->planes.data(), static_cast<int>(result->planes.size()));
-    return result;
+        : b2ClipVector(velocity.value, result.planes.data(), static_cast<int>(result.planes.size()));
 }
+
 b2WorldId B2World::GetHandle() const { return m_worldId; }
 
 B2Timer::B2Timer() : m_ticks(b2GetTicks()) {}

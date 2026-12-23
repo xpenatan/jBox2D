@@ -117,4 +117,8 @@ final public class JNI_B2World {
     public static native long internal_native_SolveMover_addr(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, int maxIterations);
 
     public static native long internal_native_SolveMoverWithSurfaceOverrides_addr(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations);
+
+    public static native void internal_native_SolveMoverInto(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, int maxIterations, long result_addr);
+
+    public static native void internal_native_SolveMoverWithSurfaceOverridesInto(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations, long result_addr);
 }

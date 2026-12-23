@@ -542,4 +542,18 @@ public final class B2World extends NativeObject {
 
     @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_solvemoverwithsurfaceoverrides_addr")
     public static native long internal_native_SolveMoverWithSurfaceOverrides_addr(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations);
+
+    public void SolveMoverInto(B2Capsule mover, B2Vec2 translation, B2Vec2 velocity, B2QueryFilter collideFilter, B2QueryFilter castFilter, int maxIterations, B2MoverResult result) {
+        internal_native_SolveMoverInto(native_address, mover.native_address, translation.native_address, velocity.native_address, collideFilter.native_address, castFilter.native_address, maxIterations, result.native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_solvemoverinto")
+    public static native void internal_native_SolveMoverInto(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, int maxIterations, long result_addr);
+
+    public void SolveMoverWithSurfaceOverridesInto(B2Capsule mover, B2Vec2 translation, B2Vec2 velocity, B2QueryFilter collideFilter, B2QueryFilter castFilter, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations, B2MoverResult result) {
+        internal_native_SolveMoverWithSurfaceOverridesInto(native_address, mover.native_address, translation.native_address, velocity.native_address, collideFilter.native_address, castFilter.native_address, shapeIdA, maxPushA, clipVelocityA, shapeIdB, maxPushB, clipVelocityB, maxIterations, result.native_address);
+    }
+
+    @org.teavm.interop.Import(name = "com_github_xpenatan_box2d_b2world_solvemoverwithsurfaceoverridesinto")
+    public static native void internal_native_SolveMoverWithSurfaceOverridesInto(long this_addr, long mover_addr, long translation_addr, long velocity_addr, long collideFilter_addr, long castFilter_addr, long shapeIdA, float maxPushA, boolean clipVelocityA, long shapeIdB, float maxPushB, boolean clipVelocityB, int maxIterations, long result_addr);
 }

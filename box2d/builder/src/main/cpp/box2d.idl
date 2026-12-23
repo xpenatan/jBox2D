@@ -1318,6 +1318,8 @@ interface B2World {
     float CastMover([Const, Ref] B2Capsule mover, [Const, Ref] B2Vec2 translation, [Const, Ref] B2QueryFilter filter);
     B2MoverResult SolveMover([Const, Ref] B2Capsule mover, [Const, Ref] B2Vec2 translation, [Const, Ref] B2Vec2 velocity, [Const, Ref] B2QueryFilter collideFilter, [Const, Ref] B2QueryFilter castFilter, long maxIterations); //[-NEW_OBJECT]
     B2MoverResult SolveMoverWithSurfaceOverrides([Const, Ref] B2Capsule mover, [Const, Ref] B2Vec2 translation, [Const, Ref] B2Vec2 velocity, [Const, Ref] B2QueryFilter collideFilter, [Const, Ref] B2QueryFilter castFilter, long long shapeIdA, float maxPushA, boolean clipVelocityA, long long shapeIdB, float maxPushB, boolean clipVelocityB, long maxIterations); //[-NEW_OBJECT]
+    void SolveMoverInto([Const, Ref] B2Capsule mover, [Const, Ref] B2Vec2 translation, [Const, Ref] B2Vec2 velocity, [Const, Ref] B2QueryFilter collideFilter, [Const, Ref] B2QueryFilter castFilter, long maxIterations, [Ref] B2MoverResult result);
+    void SolveMoverWithSurfaceOverridesInto([Const, Ref] B2Capsule mover, [Const, Ref] B2Vec2 translation, [Const, Ref] B2Vec2 velocity, [Const, Ref] B2QueryFilter collideFilter, [Const, Ref] B2QueryFilter castFilter, long long shapeIdA, float maxPushA, boolean clipVelocityA, long long shapeIdB, float maxPushB, boolean clipVelocityB, long maxIterations, [Ref] B2MoverResult result);
 };
 
 [Prefix="JBox2D::"]

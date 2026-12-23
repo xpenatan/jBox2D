@@ -497,6 +497,50 @@ public class Box2DJniSmokeTest {
     }
 
     @Test
+    public void reuseMoverResultAcrossContactsAndFreeMotion() throws Exception {
+        loadBox2D();
+        B2World world = new B2World();
+        B2BodyDef bodyDef = new B2BodyDef();
+        B2ShapeDef shapeDef = new B2ShapeDef();
+        B2Body ground = world.CreateBody(bodyDef);
+        B2Shape floor = ground.CreatePolygonShape(shapeDef, B2Polygon.CreateBox(6f, 0.5f));
+        B2Vec2 bottom = new B2Vec2(0f, 0.99f);
+        B2Vec2 top = new B2Vec2(0f, 1.59f);
+        B2Capsule mover = new B2Capsule(bottom, top, 0.5f);
+        B2Vec2 delta = new B2Vec2(0.2f, -0.2f);
+        B2Vec2 velocity = new B2Vec2(2f, -2f);
+        B2QueryFilter filter = new B2QueryFilter();
+        B2MoverResult result = new B2MoverResult();
+        B2MoverResult original = null;
+        try {
+            original = world.SolveMover(mover, delta, velocity, filter, filter, 1);
+            world.SolveMoverInto(mover, delta, velocity, filter, filter, 1, result);
+            assertEquals(1, result.GetPlaneCount());
+            assertEquals(original.GetPlanePush(0), result.GetPlanePush(0), 0f);
+            assertEquals(0f, result.GetClippedVelocity().GetY(), 0f);
+
+            world.SolveMoverWithSurfaceOverridesInto(mover, delta, velocity, filter, filter,
+                    floor.GetId(), 0.025f, false, 0L, 0f, true, 1, result);
+            assertEquals(0.025f, result.GetPlanePush(0), 0f);
+            assertEquals(velocity.GetY(), result.GetClippedVelocity().GetY(), 0f);
+            assertTrue(result.GetIterationCount() > 0);
+
+            filter.SetMaskBits(0L);
+            world.SolveMoverInto(mover, delta, velocity, filter, filter, 5, result);
+            assertEquals(0, result.GetPlaneCount());
+            assertEquals(0, result.GetIterationCount());
+            assertEquals(delta.GetY(), result.GetTranslation().GetY(), 0.0001f);
+            assertEquals(velocity.GetY(), result.GetClippedVelocity().GetY(), 0f);
+            assertEquals(1, original.GetPlaneCount());
+            assertEquals(0f, original.GetClippedVelocity().GetY(), 0f);
+        }
+        finally {
+            world.Destroy();
+            dispose(original, result, filter, velocity, delta, mover, top, bottom, floor, ground, shapeDef, bodyDef, world);
+        }
+    }
+
+    @Test
     public void everyOfficialSampleConstructsStepsAndDisposes() throws Exception {
         loadBox2D();
 

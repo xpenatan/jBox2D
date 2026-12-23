@@ -1094,6 +1094,10 @@ public:
     B2Vec2 clippedVelocity;
     int iterationCount;
     std::vector<b2CollisionPlane> planes;
+
+private:
+    friend class B2World;
+    explicit B2MoverResult(int initialCapacity);
 };
 
 class B2BodyMoveEvent {
@@ -1640,6 +1644,14 @@ public:
         const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
         long long shapeIdA, float maxPushA, bool clipVelocityA,
         long long shapeIdB, float maxPushB, bool clipVelocityB, int maxIterations) const;
+    void SolveMoverInto(const B2Capsule& mover, const B2Vec2& translation, const B2Vec2& velocity,
+                        const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
+                        int maxIterations, B2MoverResult& result) const;
+    void SolveMoverWithSurfaceOverridesInto(
+        const B2Capsule& mover, const B2Vec2& translation, const B2Vec2& velocity,
+        const B2QueryFilter& collideFilter, const B2QueryFilter& castFilter,
+        long long shapeIdA, float maxPushA, bool clipVelocityA,
+        long long shapeIdB, float maxPushB, bool clipVelocityB, int maxIterations, B2MoverResult& result) const;
     b2WorldId GetHandle() const;
 private:
     static bool ParityCustomFilterCallback(b2ShapeId shapeIdA, b2ShapeId shapeIdB, void* context);
